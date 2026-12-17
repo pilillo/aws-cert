@@ -1,0 +1,32 @@
+# https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html fetched 2026-12-14
+Archive Amazon EBS snapshots - Amazon EBS
+View a markdown version of this page Archive Amazon EBS snapshots - Amazon EBS Documentation Amazon EBS User Guide Quotas
+§ Archive Amazon EBS snapshots
+Amazon EBS Snapshots Archive is a storage tier that you can use for low-cost, long-term storage
+of your rarely-accessed snapshots that do not need frequent or fast retrieval. By default, when you create a snapshot, it is stored in the Amazon EBS Snapshot Standard tier
+( standard tier ). Snapshots stored in the standard tier are incremental. This means
+that only the blocks on the volume that have changed after your most recent snapshot are saved. When you archive a snapshot, the incremental snapshot is converted to a full snapshot, and it is
+moved from the standard tier to the Amazon EBS Snapshots Archive tier ( archive tier ).
+Full snapshots include all of the blocks that were written to the volume at the time when the snapshot
+was created. When you need to access an archived snapshot, you can restore it from the archive tier to the
+standard tier, and then use it in the same way that you use any other snapshot in your account. Amazon EBS Snapshots Archive offers up to 75 percent lower snapshot storage costs for snapshots
+that you plan to store for 90 days or longer and that you rarely need to access. Some typical use cases include:
+Archiving the only snapshot of a volume, such as end-of-project snapshots
+Archiving full, point-in-time incremental snapshots for compliance reasons.
+Archiving monthly, quarterly, or yearly incremental snapshots.
+§ Topics
+Quotas Considerations and limitations Pricing and billing Guidelines and best practices Required permissions Archive a snapshot Restore an archived snapshot Modify the restore period View archived snapshots Monitor snapshot archiving
+§ Quotas
+This section describes the default quotas for archived and in-progress snapshots.
+Quota
+Default quota
+Archived snapshots per volume
+25
+Concurrent in-progress snapshot archives per account
+25
+Concurrent in-progress snapshot restores per account
+5
+If you need more than the default limits, complete the Support Center
+Create
+case form to request a limit increase.
+Document Conventions Use shared snapshots Considerations and limitations Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

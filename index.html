@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint trainers for AWS Certification exams</title>
+<meta name="description" content="Free study trainers for AWS certifications: short illustrated lessons, 10-question sprints with explanations, spaced repetition and timed mock exams weighted like the real ones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f0f0ec);--mute:light-dark(#585854,#a8a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c2c2bd,#3d3d3a);--card:light-dark(#fff,#222221);--y:#ffe600}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:48px 20px 64px}
+h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.course{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--card);padding:22px;text-decoration:none;color:inherit;transition:transform .12s ease,border-color .12s ease}
+a.course:hover,a.course:focus-visible{border-color:var(--ink);transform:translateY(-2px);outline:none}
+.code{display:inline-block;align-self:flex-start;background:var(--y);color:#111;font-weight:800;font-size:13px;letter-spacing:.06em;padding:3px 8px}
+.course h2{font-size:21px;font-weight:800;margin:0;line-height:1.25}
+.course p{margin:0;color:var(--mute);font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:500;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.go{font-weight:600}
+.soon{background:var(--plane);border-style:dashed}
+.soon .code{background:var(--line);color:var(--ink)}
+h3{font-size:18px;font-weight:800;margin:44px 0 10px}
+ul{padding-left:20px;margin:0;color:var(--mute)}
+li{margin:4px 0}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Sprint trainers for AWS Certification exams</h1>
+<p class="lede">Free, original study trainers for AWS certification exams. Learn each topic in a 3–5 minute lesson, test it in a 10-question sprint, see why each answer is right or wrong, and let missed questions come back on a spaced schedule. A mock exam reproduces the real exam's length, timing and domain weights.</p>
+
+<div class="grid">
+  <a class="course" href="solution-architect/">
+    <span class="code">SAA-C03</span>
+    <h2>Solutions Architect – Associate</h2>
+    <p>Design secure, resilient, high-performing and cost-optimized architectures. Written for readers new to AWS.</p>
+    <div class="stats"><span>34 lessons</span><span>341 questions</span><span>65-question mock · 130 min</span></div>
+    <span class="go">Start studying →</span>
+  </a>
+  <div class="course soon" aria-label="More certifications planned">
+    <span class="code">NEXT</span>
+    <h2>More certifications</h2>
+    <p>Other AWS exams will be added here as separate trainers, each in its own folder.</p>
+  </div>
+</div>
+
+<h3>How every trainer works</h3>
+<ul>
+  <li>Short illustrated lessons, grouped by exam domain, each ending with a quiz on the same topic.</li>
+  <li>10-question sprints with an explanation after every answer; misses return on a spaced schedule.</li>
+  <li>Topic mastery bars and one-card cheat sheets per topic.</li>
+  <li>A timed mock exam with the real exam's question count, duration and domain weights.</li>
+  <li>Progress is saved only in your browser. No accounts, no tracking.</li>
+</ul>
+
+<footer>All questions and lessons are original practice material written from the public AWS documentation; facts are checked automatically against downloaded official pages. Not affiliated with or endorsed by Amazon Web Services. AWS and the AWS certification names are trademarks of Amazon.com, Inc. or its affiliates. Licenses: <a href="NOTICE.md">NOTICE</a>.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html fetched 2026-12-14
+Types of Reserved Instances (offering classes) - Amazon Elastic Compute Cloud
+View a markdown version of this page Types of Reserved Instances (offering classes) - Amazon Elastic Compute Cloud Documentation Amazon EC2 User Guide Differences between Standard and Convertible Reserved Instances
+§ Types of Reserved Instances (offering classes)
+The offering class of a Reserved Instance is either Standard or Convertible. A Standard Reserved Instance
+provides a more significant discount than a Convertible Reserved Instance, but you can't exchange a
+Standard Reserved Instance. You can exchange Convertible Reserved Instances. You can modify Standard and
+Convertible Reserved Instances. The configuration of a Reserved Instance comprises a single instance type, platform, scope, and
+tenancy over a term. If your computing needs change, you might be able to modify or
+exchange your Reserved Instance.
+§ Differences between Standard and Convertible Reserved Instances
+The following are the differences between Standard and Convertible Reserved Instances.
+Standard Reserved Instance
+Convertible Reserved Instance
+Modify Reserved Instances
+Some attributes can be modified. For more information, see Modify Reserved Instances .
+Some attributes can be modified. For more information, see Modify Reserved Instances .
+Exchange Reserved Instances
+Can't be exchanged.
+Can be exchanged during the term for another Convertible Reserved Instance with new
+attributes, including instance family, instance type, platform,
+scope, or tenancy. For more information, see Exchange Convertible Reserved Instances .
+Sell in the Reserved Instance Marketplace
+Can be sold in the Reserved Instance Marketplace.
+Can't be sold in the Reserved Instance Marketplace.
+Buy in the Reserved Instance Marketplace
+Can be bought in the Reserved Instance Marketplace.
+Can't be bought in the Reserved Instance Marketplace.
+Document Conventions Regional and zonal Reserved Instances (scope) How Reserved Instance discounts are applied Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

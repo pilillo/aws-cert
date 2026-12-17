@@ -1,0 +1,27 @@
+# https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html fetched 2026-12-17
+What Is the AWS Serverless Application Repository? - AWS Serverless Application Repository
+View a markdown version of this page What Is the AWS Serverless Application Repository? - AWS Serverless Application Repository Documentation AWS Serverless Application Repository Developer Guide Next Steps
+§ What Is the AWS Serverless Application Repository?
+The AWS Serverless Application Repository makes it easy for developers and enterprises to quickly find, deploy, and
+publish serverless applications in the AWS Cloud. For more information about serverless
+applications, see Serverless Computing and
+Applications on the AWS website. You can easily publish applications, sharing them publicly with the community at large, or
+privately within your team or across your organization. To publish a serverless application
+(or app), you can use the AWS Management Console, the AWS SAM command line interface (AWS SAM CLI), or AWS
+SDKs to upload your code. Along with your code, you upload a simple manifest file, also
+known as an AWS Serverless Application Model (AWS SAM) template. For more information about AWS SAM, see the AWS Serverless Application Model Developer Guide . The AWS Serverless Application Repository is deeply integrated with the AWS Lambda console. This integration means that
+developers of all levels can get started with serverless computing without needing to learn
+anything new. You can use category keywords to browse for applications such as web and
+mobile backends, data processing applications, or chatbots. You can also search for
+applications by name, publisher, or event source. To use an application, you simply choose
+it, configure any required fields, and deploy it with a few clicks. In this guide, you can learn about the two ways to work with the AWS Serverless Application Repository:
+Publishing Applications – Configure and
+upload applications to make them available to other developers, and publish new
+versions of applications.
+Deploying Applications – Browse for
+applications and view information about them, including source code and readme
+files. Also install, configure, and deploy applications of your choosing.
+§ Next Steps
+For a tutorial about publishing a sample application to the AWS Serverless Application Repository, see Quick Start: Publishing Applications .
+For instructions about deploying applications from the AWS Serverless Application Repository, see How to Deploy Applications .
+Document Conventions Quick Start: Publishing Applications Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

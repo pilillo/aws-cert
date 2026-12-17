@@ -1,0 +1,92 @@
+# https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html fetched 2026-12-14
+IAM database authentication for MariaDB, MySQL, and PostgreSQL - Amazon Relational Database Service
+View a markdown version of this page IAM database authentication for MariaDB, MySQL, and PostgreSQL - Amazon Relational Database Service Documentation Amazon RDS User Guide Region and version availability CLI and SDK support Limitations Recommendations Unsupported AWS global condition context keys
+§ IAM database authentication for MariaDB, MySQL, and PostgreSQL
+You can authenticate to your DB
+instance
+using AWS Identity and Access Management (IAM) database authentication. IAM database authentication works with
+MariaDB, MySQL,
+and PostgreSQL. With this authentication method, you don't
+need to use a password when you connect to a DB instance .
+Instead, you use an authentication token. An authentication token is a unique string of characters that
+Amazon RDS
+generates on request. Authentication tokens are generated using AWS Signature Version 4.
+Each token has a lifetime of 15 minutes. You don't need to store user credentials in
+the database, because authentication is managed externally using IAM. You can also still
+use standard database authentication. The token is only used for authentication and doesn't
+affect the session after it is established. IAM database authentication provides the following benefits:
+Network traffic to and from the database is encrypted using Secure Socket Layer (SSL)
+or Transport Layer Security (TLS). For more information about using SSL/TLS with
+Amazon RDS ,
+see Using SSL/TLS to encrypt a connection to a DB instance or cluster .
+You can use IAM to centrally manage access to your database resources, instead of
+managing access individually on each DB instance .
+For applications running on Amazon EC2, you can use profile credentials specific to
+your EC2 instance to access your database instead of a password, for greater
+security.
+In general, consider using IAM database authentication when you don't want to manage usernames and passwords directly in your application code. The Amazon Web Services (AWS) JDBC Driver supports IAM database authentication. For more information, see
+AWS
+IAM Authentication Plugin in the Amazon Web Services (AWS) JDBC Driver GitHub repository . The Amazon Web Services (AWS) Python Driver supports IAM database authentication. For more information, see
+AWS IAM Authentication Plugin in the Amazon Web Services (AWS) Python Driver GitHub
+repository . Navigate through the following topics to learn the process to set IAM for DB authentication:
+Enabling and disabling IAM database authentication
+Creating and using an IAM policy for IAM database access
+Creating a database account using IAM authentication
+Connecting to your DB instance using IAM authentication
+§ Region and version availability
+Feature availability and support varies across specific versions of each database engine.
+For more information on engine, version, and Region availability with Amazon RDS and IAM database authentication, see
+Supported Regions and DB engines for IAM database authentication in Amazon RDS .
+§ CLI and SDK support
+IAM database authentication is available for the AWS CLI
+and for the following language-specific AWS SDKs:
+AWS SDK for .NET
+AWS SDK for C++
+AWS SDK for Go
+AWS SDK for Java
+AWS SDK for JavaScript
+AWS SDK for PHP
+AWS SDK for Python (Boto3)
+AWS SDK for Ruby
+§ Limitations for IAM database authentication
+When using IAM database authentication, the following limitations apply:
+Currently, IAM database authentication doesn't support all global condition context keys.
+For more information about global condition context keys, see AWS global condition context keys in the
+IAM User Guide .
+For PostgreSQL, if the IAM role ( rds_iam ) is added to a user (including
+the RDS master user), IAM authentication takes precedence over password authentication,
+so the user must log in as an IAM user.
+For PostgreSQL, Amazon RDS does not support enabling both IAM
+and Kerberos authentication methods at the same time.
+You cannot use a custom Route 53 DNS record instead of the DB instance endpoint to generate the authentication token.
+CloudWatch and CloudTrail don't log IAM authentication. These services do not track generate-db-auth-token
+API calls that authorize the IAM role to enable database connection.
+IAM DB authentication requires compute resources on the database instance . You must have between 300 and 1000 MiB
+extra memory on your database for reliable connectivity.
+To see the memory needed for your workload, compare the RES column for RDS processes in the Enhanced Monitoring processlist
+before and after enabling IAM DB authentication.
+See Viewing OS metrics in the RDS console .
+If you are using a burstable class instance, avoid running out of memory by reducing
+the memory used by other parameters like buffers and cache by the same amount.
+IAM DB authentication is not supported for RDS on Outposts for any engine.
+§ Recommendations for IAM database authentication
+We recommend the following when using IAM database authentication:
+The size of an IAM database authentication token depends on many things including the number of IAM tags,
+IAM service policies, ARN lengths, as well as other IAM and database properties. The minimum size of this token is
+generally about 1 KB but can be larger. Since this token is used as the password in the connection string to the database
+using IAM authentication, you should ensure that your database driver (for example, ODBC) and/or any tools do not limit or otherwise
+truncate this token due to its size. A truncated token will cause the authentication validation done by the database and IAM to fail.
+If you are using temporary credentials when creating an IAM database
+authentication token, the temporary credentials must still be valid when using
+the IAM database authentication token to make a connection request.
+§ Unsupported AWS global condition context keys
+IAM database authentication does not support the following subset of AWS global condition context keys.
+aws:Referer
+aws:SourceIp
+aws:SourceVpc
+aws:SourceVpce
+aws:UserAgent
+aws:VpcSourceIp
+For more information, see AWS global condition context keys in the
+IAM User Guide .
+Document Conventions Cross-service confused deputy prevention Enabling and disabling Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

@@ -1,0 +1,621 @@
+[
+ {
+  "id": "foundations",
+  "title": "AWS foundations: Regions, AZs and shared responsibility",
+  "domain": "secure",
+  "topic": "iam",
+  "minutes": 4,
+  "file": "01-foundations.md",
+  "keys": [
+   "shared responsibility",
+   "root",
+   "region",
+   "availability zone",
+   "patch"
+  ]
+ },
+ {
+  "id": "iam",
+  "title": "IAM: users, groups, roles and policy evaluation",
+  "domain": "secure",
+  "topic": "iam",
+  "minutes": 5,
+  "file": "02-iam.md",
+  "keys": [
+   "deny",
+   "group",
+   "instance profile",
+   "permissions boundar",
+   "access keys",
+   "access analyzer",
+   "policy"
+  ]
+ },
+ {
+  "id": "multi-account",
+  "title": "Organizations, SCPs, Identity Center and Cognito",
+  "domain": "secure",
+  "topic": "iam",
+  "minutes": 5,
+  "file": "03-multi-account.md",
+  "keys": [
+   "scp",
+   "organization",
+   "control tower",
+   "identity center",
+   "cognito",
+   "directory",
+   "ad connector",
+   "external id",
+   "cross-account",
+   "management account",
+   "trust"
+  ]
+ },
+ {
+  "id": "vpc-basics",
+  "title": "VPC basics: subnets, routes, internet and NAT gateways",
+  "domain": "secure",
+  "topic": "netsec",
+  "minutes": 5,
+  "file": "04-vpc-basics.md",
+  "keys": [
+   "subnet",
+   "route",
+   "nat",
+   "internet gateway",
+   "/24",
+   "cidr"
+  ]
+ },
+ {
+  "id": "vpc-security",
+  "title": "Security groups, NACLs and VPC endpoints",
+  "domain": "secure",
+  "topic": "netsec",
+  "minutes": 5,
+  "file": "05-vpc-security.md",
+  "keys": [
+   "security group",
+   "nacl",
+   "network acl",
+   "ephemeral",
+   "endpoint",
+   "privatelink",
+   "flow logs"
+  ]
+ },
+ {
+  "id": "hybrid-protection",
+  "title": "VPN, Direct Connect, WAF and Shield",
+  "domain": "secure",
+  "topic": "netsec",
+  "minutes": 5,
+  "file": "06-hybrid-protection.md",
+  "keys": [
+   "vpn",
+   "direct connect",
+   "waf",
+   "shield",
+   "ddos",
+   "sql injection",
+   "network firewall",
+   "rate-based"
+  ]
+ },
+ {
+  "id": "encryption",
+  "title": "Encryption and secrets: KMS, CloudHSM, ACM, Secrets Manager",
+  "domain": "secure",
+  "topic": "data",
+  "minutes": 5,
+  "file": "07-encryption.md",
+  "keys": [
+   "kms",
+   "key",
+   "cloudhsm",
+   "acm",
+   "certificate",
+   "secrets manager",
+   "parameter store",
+   "rotat"
+  ]
+ },
+ {
+  "id": "data-protection",
+  "title": "Protecting data: S3 security, Object Lock, backups",
+  "domain": "secure",
+  "topic": "data",
+  "minutes": 5,
+  "file": "08-data-protection.md",
+  "keys": [
+   "object lock",
+   "replication",
+   "presigned",
+   "macie",
+   "guardduty",
+   "config",
+   "cloudtrail",
+   "backup",
+   "securetransport",
+   "inspector"
+  ]
+ },
+ {
+  "id": "sqs",
+  "title": "Decoupling with queues: Amazon SQS",
+  "domain": "resilient",
+  "topic": "decouple",
+  "minutes": 5,
+  "file": "09-sqs.md",
+  "keys": [
+   "sqs",
+   "queue",
+   "visibility",
+   "fifo",
+   "dead-letter",
+   "long polling",
+   "backlog",
+   "amazon mq"
+  ]
+ },
+ {
+  "id": "events-apis",
+  "title": "SNS, EventBridge, Step Functions and API Gateway",
+  "domain": "resilient",
+  "topic": "decouple",
+  "minutes": 5,
+  "file": "10-events-apis.md",
+  "keys": [
+   "sns",
+   "fan-out",
+   "filter policy",
+   "eventbridge",
+   "step functions",
+   "workflow",
+   "api gateway",
+   "usage plan",
+   "throttl",
+   "cach"
+  ]
+ },
+ {
+  "id": "lambda",
+  "title": "Serverless compute: AWS Lambda",
+  "domain": "resilient",
+  "topic": "serverless",
+  "minutes": 5,
+  "file": "11-lambda.md",
+  "keys": [
+   "lambda",
+   "concurrency",
+   "cold start",
+   "memory",
+   "timeout",
+   "rds proxy"
+  ]
+ },
+ {
+  "id": "containers",
+  "title": "Containers: ECS, EKS, Fargate and ECR",
+  "domain": "resilient",
+  "topic": "serverless",
+  "minutes": 4,
+  "file": "12-containers.md",
+  "keys": [
+   "container",
+   "ecs",
+   "eks",
+   "fargate",
+   "kubernetes",
+   "task role"
+  ]
+ },
+ {
+  "id": "managed-services",
+  "title": "Purpose-built managed services: AI, transfer, hybrid",
+  "domain": "resilient",
+  "topic": "serverless",
+  "minutes": 4,
+  "file": "13-managed-services.md",
+  "keys": [
+   "transcribe",
+   "comprehend",
+   "textract",
+   "rekognition",
+   "polly",
+   "transfer family",
+   "sftp",
+   "outposts",
+   "wavelength"
+  ]
+ },
+ {
+  "id": "high-availability",
+  "title": "High availability: load balancers, Auto Scaling, Route 53",
+  "domain": "resilient",
+  "topic": "hadr",
+  "minutes": 5,
+  "file": "14-high-availability.md",
+  "keys": [
+   "route 53",
+   "health check",
+   "alias",
+   "weighted",
+   "failover routing",
+   "single instance",
+   "quota",
+   "x-ray",
+   "availability zone",
+   "legacy"
+  ]
+ },
+ {
+  "id": "disaster-recovery",
+  "title": "Disaster recovery: RPO, RTO and the four strategies",
+  "domain": "resilient",
+  "topic": "hadr",
+  "minutes": 5,
+  "file": "15-disaster-recovery.md",
+  "keys": [
+   "rpo",
+   "rto",
+   "pilot light",
+   "warm standby",
+   "backup and restore",
+   "active-active",
+   "point in time",
+   "retention"
+  ]
+ },
+ {
+  "id": "dns",
+  "title": "DNS with Route 53: zones, records, hybrid DNS",
+  "domain": "resilient",
+  "topic": "hadr",
+  "minutes": 4,
+  "file": "31-dns.md",
+  "keys": [
+   "hosted zone",
+   "resolver",
+   "ttl",
+   "inbound",
+   "outbound",
+   "dns",
+   "cname"
+  ]
+ },
+ {
+  "id": "monitoring",
+  "title": "Monitoring and audit: CloudWatch, CloudTrail, Config",
+  "domain": "resilient",
+  "topic": "monitor",
+  "minutes": 5,
+  "file": "29-monitoring.md",
+  "keys": [
+   "cloudwatch",
+   "alarm",
+   "cloudtrail",
+   "config",
+   "log",
+   "metric",
+   "eventbridge rule",
+   "agent",
+   "recover"
+  ]
+ },
+ {
+  "id": "operations",
+  "title": "Operating at scale: Systems Manager, CloudFormation, Beanstalk",
+  "domain": "resilient",
+  "topic": "monitor",
+  "minutes": 4,
+  "file": "30-operations.md",
+  "keys": [
+   "session manager",
+   "patch",
+   "systems manager",
+   "bastion",
+   "cloudformation",
+   "beanstalk",
+   "worker",
+   "trusted advisor"
+  ]
+ },
+ {
+  "id": "s3",
+  "title": "Amazon S3: object storage that scales",
+  "domain": "perform",
+  "topic": "storage",
+  "minutes": 5,
+  "file": "16-s3.md",
+  "keys": [
+   "s3",
+   "prefix",
+   "multipart",
+   "transfer acceleration",
+   "event notification",
+   "read-after-write",
+   "upload"
+  ]
+ },
+ {
+  "id": "block-file",
+  "title": "Block and file storage: EBS, EFS, FSx, Storage Gateway",
+  "domain": "perform",
+  "topic": "storage",
+  "minutes": 5,
+  "file": "17-block-file.md",
+  "keys": [
+   "ebs",
+   "gp3",
+   "io2",
+   "st1",
+   "instance store",
+   "efs",
+   "fsx",
+   "gateway",
+   "lustre",
+   "smb",
+   "nfs"
+  ]
+ },
+ {
+  "id": "s3-advanced",
+  "title": "Advanced S3: access points, CORS, batch jobs, Storage Lens",
+  "domain": "perform",
+  "topic": "storage",
+  "minutes": 4,
+  "file": "32-s3-advanced.md",
+  "keys": [
+   "access point",
+   "cors",
+   "batch operations",
+   "storage lens",
+   "multi-region access",
+   "inventory",
+   "mfa delete"
+  ]
+ },
+ {
+  "id": "ec2",
+  "title": "EC2: instance families, placement and hibernation",
+  "domain": "perform",
+  "topic": "compute",
+  "minutes": 4,
+  "file": "18-ec2.md",
+  "keys": [
+   "placement",
+   "cluster",
+   "spread",
+   "partition",
+   "hibernat",
+   "family",
+   "compute optimizer",
+   "memory optimized",
+   "vertical"
+  ]
+ },
+ {
+  "id": "autoscaling",
+  "title": "Scaling compute: Auto Scaling policies",
+  "domain": "perform",
+  "topic": "compute",
+  "minutes": 4,
+  "file": "19-autoscaling.md",
+  "keys": [
+   "target tracking",
+   "scheduled",
+   "predictive",
+   "warm pool",
+   "lifecycle hook",
+   "application auto scaling",
+   "requestcount"
+  ]
+ },
+ {
+  "id": "relational",
+  "title": "Relational databases: RDS, Aurora, replicas, proxies",
+  "domain": "perform",
+  "topic": "databases",
+  "minutes": 5,
+  "file": "20-relational.md",
+  "keys": [
+   "rds",
+   "aurora",
+   "multi-az",
+   "read replica",
+   "global database",
+   "serverless v2",
+   "encrypt"
+  ]
+ },
+ {
+  "id": "nosql-cache",
+  "title": "DynamoDB, ElastiCache and purpose-built databases",
+  "domain": "perform",
+  "topic": "databases",
+  "minutes": 5,
+  "file": "21-nosql-cache.md",
+  "keys": [
+   "dynamodb",
+   "dax",
+   "elasticache",
+   "session",
+   "cache",
+   "neptune",
+   "documentdb",
+   "ttl",
+   "global tables",
+   "valkey"
+  ]
+ },
+ {
+  "id": "edge-network",
+  "title": "CloudFront, Global Accelerator, peering and Transit Gateway",
+  "domain": "perform",
+  "topic": "edge",
+  "minutes": 5,
+  "file": "22-edge-network.md",
+  "keys": [
+   "cloudfront",
+   "global accelerator",
+   "peering",
+   "transit gateway",
+   "load balancer",
+   "privatelink",
+   "cidr",
+   "signed"
+  ]
+ },
+ {
+  "id": "streaming",
+  "title": "Streaming data: Kinesis, Firehose, MSK",
+  "domain": "perform",
+  "topic": "analytics",
+  "minutes": 4,
+  "file": "23-streaming.md",
+  "keys": [
+   "kinesis",
+   "shard",
+   "firehose",
+   "stream",
+   "partition key",
+   "replay"
+  ]
+ },
+ {
+  "id": "data-lakes",
+  "title": "Data lakes: Glue, Athena, Lake Formation, EMR, Redshift",
+  "domain": "perform",
+  "topic": "analytics",
+  "minutes": 5,
+  "file": "24-data-lakes.md",
+  "keys": [
+   "athena",
+   "glue",
+   "lake formation",
+   "parquet",
+   "emr",
+   "quick",
+   "crawler",
+   "columns"
+  ]
+ },
+ {
+  "id": "migration",
+  "title": "Moving data and apps: DataSync, Snow, DMS, MGN",
+  "domain": "perform",
+  "topic": "analytics",
+  "minutes": 4,
+  "file": "25-migration-transfer.md",
+  "keys": [
+   "datasync",
+   "snow",
+   "dms",
+   "sct",
+   "migrat",
+   "rehost",
+   "tb"
+  ]
+ },
+ {
+  "id": "cost-storage",
+  "title": "Cost-optimized storage: S3 classes, lifecycle, EBS",
+  "domain": "cost",
+  "topic": "coststorage",
+  "minutes": 5,
+  "file": "26-cost-storage.md",
+  "keys": [
+   "storage class",
+   "lifecycle",
+   "glacier",
+   "intelligent-tiering",
+   "standard-ia",
+   "one zone",
+   "gp3",
+   "snapshot",
+   "requester pays"
+  ]
+ },
+ {
+  "id": "cost-compute",
+  "title": "Cost-optimized compute: purchase options and cost tools",
+  "domain": "cost",
+  "topic": "costcompute",
+  "minutes": 5,
+  "file": "27-cost-compute.md",
+  "keys": [
+   "savings plan",
+   "spot",
+   "reserved",
+   "on-demand",
+   "budgets",
+   "cost explorer",
+   "cost allocation",
+   "dedicated host",
+   "compute optimizer"
+  ]
+ },
+ {
+  "id": "cost-network",
+  "title": "Cost-optimized networks and databases",
+  "domain": "cost",
+  "topic": "costnetwork",
+  "minutes": 5,
+  "file": "28-cost-network.md",
+  "keys": [
+   "nat",
+   "data transfer",
+   "endpoint",
+   "direct connect",
+   "peering",
+   "throttl",
+   "dynamodb",
+   "license"
+  ]
+ },
+ {
+  "id": "security-services",
+  "title": "Security services in practice: detect, investigate, harden, prove",
+  "domain": "secure",
+  "topic": "data",
+  "minutes": 5,
+  "file": "33-security-services.md",
+  "keys": [
+   "guardduty",
+   "inspector",
+   "macie",
+   "security hub",
+   "detective",
+   "artifact",
+   "audit manager",
+   "firewall manager",
+   "imds",
+   "instance connect",
+   "integrity",
+   "encryption by default",
+   "encrypted read replica",
+   "blue/green"
+  ]
+ },
+ {
+  "id": "governance-tools",
+  "title": "Governance and management tools: Service Catalog, License Manager, Health and observability",
+  "domain": "resilient",
+  "topic": "monitor",
+  "minutes": 4,
+  "file": "34-governance-tools.md",
+  "keys": [
+   "service catalog",
+   "launch constraint",
+   "license manager",
+   "aws health",
+   "health dashboard",
+   "prometheus",
+   "grafana",
+   "proton",
+   "well-architected tool"
+  ]
+ }
+]

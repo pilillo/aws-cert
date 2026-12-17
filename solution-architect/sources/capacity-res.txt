@@ -1,0 +1,165 @@
+# https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html fetched 2026-12-14
+Reserve compute capacity with EC2 On-Demand Capacity Reservations - Amazon Elastic Compute Cloud
+View a markdown version of this page Reserve compute capacity with EC2 On-Demand Capacity Reservations - Amazon Elastic Compute Cloud Documentation Amazon EC2 User Guide Differences between Capacity Reservations, Reserved Instances, and Savings Plans Supported platforms Quotas Limitations
+§ Reserve compute capacity with EC2 On-Demand Capacity Reservations
+Amazon EC2 Capacity Reservations allow you to reserve compute capacity for your Amazon EC2 instances in a specific
+Availability Zone for any duration. If you have strict capacity requirements for current or
+future business-critical workloads that require a certain level of long or short-term
+capacity assurance, we recommend that you create a Capacity Reservation to help ensure that you always have
+access to Amazon EC2 capacity when you need it, for as long as you need it. You can create a Capacity Reservation at any time, and you can choose when it starts. You can request a
+Capacity Reservation for immediate use or you can request a Capacity Reservation for a future date.
+If you request a Capacity Reservation for immediate use , the Capacity Reservation
+becomes available for use immediately and there is no term commitment. You can
+modify the Capacity Reservation at any time, and you can cancel it at any time to release the
+reserved capacity and to stop incurring charges.
+If you request a future-dated Capacity Reservation , you specify
+when you need the capacity and how long you commit to keeping it. At the specified
+future date, the Capacity Reservation becomes available for use and billing starts. During the
+commitment duration, you can't decrease the instance count or commitment duration
+below your initial commitment. You can cancel the Capacity Reservation, but a cancellation charge
+might apply depending on when you cancel. Before the capacity is delivered, you
+can postpone the start date. Additional commitment might be required. After the
+commitment duration elapses, you can modify the Capacity Reservation in any way or cancel it
+without charge.
+Capacity Reservations can only be used by instances that match their attributes. By default, Capacity Reservations
+automatically match new instances and running instances that have matching attributes
+(instance type, platform, Availability Zone, and tenancy). This means that any instance with
+matching attributes automatically runs in the Capacity Reservation. However, you can also target a Capacity Reservation for
+specific workloads. This allows you to explicitly control which instances are allowed to run
+in that reserved capacity. You can also specify that instances will only run in a Capacity Reservation or
+Capacity Reservation Resource Group. Important Future-dated Capacity Reservations are for helping you launch and cover incremental instances, and not
+to cover existing running instances. If you need to cover existing running instances,
+use Capacity Reservations that start immediately instead. All supported Amazon EC2 instances with matching attributes, that is instance type, platform, Availability Zone,
+and tenancy, are eligible to run in a Capacity Reservation. The Amazon EC2 instance can be launched by you ( non-managed instances ) or on
+your behalf by an AWS service ( managed instances ). This is particularly true for open Capacity Reservations, which
+automatically match with any running instances that have matching attributes. For example,
+managed instances launched on your behalf by the following services are eligible to run in
+Capacity Reservations that you create and manage.
+Amazon EC2 Auto Scaling
+Amazon ECS
+Amazon EKS
+Amazon EMR
+AWS Batch
+AWS Elastic Beanstalk
+AWS ParallelCluster
+AWS Parallel Computing Service (AWS PCS)
+§ Contents
+Concepts for Amazon EC2 Capacity Reservations Differences between Capacity Reservations, Reserved Instances, and Savings Plans Supported platforms Quotas Limitations Capacity Reservation pricing and billing Create a Capacity Reservation View the state of a Capacity Reservation Launch instances into an existing Capacity Reservation Modify a Capacity Reservation Modify the Capacity Reservation settings of your instance Move capacity between Capacity Reservations Split off capacity from an existing Capacity Reservation Cancel a Capacity Reservation Use Capacity Reservations with placement groups Capacity Reservations in Local Zones Capacity Reservations in Wavelength Zones Capacity Reservations on AWS Outposts Shared Capacity Reservations Capacity Reservation Fleets Monitor Capacity Reservations usage with CloudWatch metrics Monitor Capacity Reservation underutilization Monitor state changes for future-dated Capacity Reservations Interruptible Capacity Reservations
+§ Differences between Capacity Reservations, Reserved Instances, and Savings Plans
+The following table highlights key differences between Capacity Reservations, Reserved Instances, and Savings Plans:
+Capacity Reservations
+Zonal Reserved Instances
+Regional Reserved Instances
+Savings Plans
+Term
+No commitment required for immediate-use Capacity Reservations. They can be
+created, modified, and canceled as needed.
+With future-dated Capacity Reservations, you specify a commitment duration for
+which you commit to keeping the capacity in your account. You can
+cancel at any time; a cancellation charge might apply during the
+commitment duration.
+Requires a fixed one-year or three-year
+commitment
+Capacity benefit
+Capacity reserved in a specific Availability
+Zone.
+No capacity reserved.
+Billing discount
+No billing discount. †
+Provides a billing discount.
+Instance Limits
+Your On-Demand Instance limits per Region apply.
+Default is 20 per Availability Zone. You can request a limit
+increase.
+Default is 20 per Region. You can request a limit increase.
+No limit.
+† You can combine Capacity Reservations with Savings Plans or Regional Reserved Instances to receive a
+discount.
+For more information, see the following:
+Reserved Instances for Amazon EC2 overview
+Savings Plans User
+Guide
+§ Supported platforms
+You must create the Capacity Reservation with the correct platform to ensure that it properly matches
+with your instances. Capacity Reservations support the following values for
+platform :
+Linux/UNIX
+Linux with SQL Server Standard
+Linux with SQL Server Web
+Linux with SQL Server Enterprise
+SUSE Linux
+Red Hat Enterprise
+Linux
+RHEL with SQL Server Standard
+RHEL with SQL Server Enterprise
+RHEL with SQL Server Web
+RHEL with HA
+RHEL with HA and SQL Server Standard
+RHEL with HA and SQL Server Enterprise
+Ubuntu Pro
+Windows
+Windows with SQL Server
+Windows with SQL Server Web
+Windows with SQL Server Standard
+Windows with SQL Server Enterprise
+To ensure that an instance runs in a specific Capacity Reservation, the platform of the Capacity Reservation must
+match the platform of the AMI used to launch the instance. For Linux AMIs, it is
+important to check whether the AMI platform uses the general value
+Linux/UNIX or a more specific value like SUSE
+Linux .
+§ Console
+§ To check the AMI platform
+Open the Amazon EC2 console at
+https://console.aws.amazon.com/ec2/ .
+In the navigation pane, choose AMIs .
+Select the AMI.
+On the Details tab, note the value of Platform
+details .
+§ AWS CLI
+§ To check the AMI platform
+Use the describe-images command and check the value of
+PlatformDetails .
+aws ec2 describe-images \
+--image-ids ami-0abcdef1234567890 \
+--query Images[*].PlatformDetails
+The following is example output.
+[
+"Linux/UNIX"
+]
+§ PowerShell
+§ To check the AMI platform
+Use the Get-EC2Image
+cmdlet and check the value of PlatformDetails .
+(Get-EC2Image -ImageId ami-0abcdef1234567890 ).PlatformDetails
+The following is example output.
+Linux/UNIX
+§ Quotas
+The number of instances for which you are allowed to reserve capacity is based on your
+account's On-Demand Instance quota. You can reserve capacity for as many instances as that quota
+allows, minus the number of instances that are already running.
+Capacity Reservations in the assessing , scheduled , pending ,
+active , and delayed state count towards your On-Demand Instance
+quota.
+§ Limitations
+Before you create Capacity Reservations, take note of the following limitations and
+restrictions.
+Active and unused Capacity Reservations count toward your On-Demand Instance limits.
+Capacity Reservations are not transferable from one AWS account to another. However, you can
+share Capacity Reservations with other AWS accounts. For more information, see Shared Capacity Reservations .
+Zonal Reserved Instance billing discounts do not apply to Capacity Reservations.
+Capacity Reservations can be created in cluster placement groups. Spread and partition
+placement groups are not supported.
+Capacity Reservations can't be used with Dedicated Hosts. Capacity Reservations can be used with Dedicated Instances.
+[Windows instances] Capacity Reservations can't be used with Bring Your Own License
+(BYOL).
+[Red Hat instances] Capacity Reservations can be used with Bring Your Own License
+(BYOL).
+Capacity Reservations do not ensure that a hibernated instance can resume after you try to
+start it.
+You can request future-dated Capacity Reservations for an instance count with a minimum of 32 vCPUs. For
+example, if you request a future-dated Capacity Reservation for m5.xlarge
+instances, you must request at least 8 instances ( 8 * m5.xlarge = 32
+vCPUs ).
+You can request future-dated Capacity Reservations for instance types in the following families:
+C, G, I, M, R, T, U, and X.
+Document Conventions Capacity Reservations Concepts Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

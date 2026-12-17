@@ -1,0 +1,90 @@
+# https://docs.aws.amazon.com/ebs/latest/userguide/ebs-attaching-volume.html fetched 2026-12-14
+Attach an Amazon EBS volume to an Amazon EC2 instance - Amazon EBS
+View a markdown version of this page Attach an Amazon EBS volume to an Amazon EC2 instance - Amazon EBS Documentation Amazon EBS User Guide
+§ Attach an Amazon EBS volume to an Amazon EC2 instance
+You can attach an available EBS volume to one or more of your instances that is in the
+same Availability Zone as the volume. For information about adding EBS volumes to your instance at launch, see
+instance block device mapping .
+§ Considerations
+The maximum number of Amazon EBS volumes that you can attach to an instance depends on the
+instance type. If you exceed the volume attachment limit for an instance type, the attachment
+request fails with the AttachmentLimitExceeded error. For more information,
+see Instance
+volume limits .
+You can attach volumes to instances that are in the same Availability Zone only.
+Multi-Attach enabled volumes can be attached to up to 16 instances. For more
+information, see Attach an EBS volume to multiple EC2 instances using Multi-Attach .
+If the volume has an AWS Marketplace product code:
+You can attach it to a stopped instance only.
+You must be subscribed to the AWS Marketplace code that is on the volume.
+The instance's configuration, such as its type and operating system, must support
+that specific AWS Marketplace code. For example, you cannot take a volume from a Windows
+instance and attach it to a Linux instance.
+AWS Marketplace codes are copied from the volume to the instance.
+This device name you specify is used by Amazon EC2. The block device driver can mount the
+device with a device name that is different from the one you specify. For more information,
+see Device
+names for volumes on Amazon EC2 instances .
+In some cases, a volume other than the volume attached to /dev/xvda
+or /dev/sda can become the root volume for the instance. This can happen
+if you attach the root volume of another instance, or a volume created from the
+snapshot of a root volume, to an instance with an existing root volume. For more
+information, see
+Boot from the wrong volume .
+Some instance types support more than one EBS card. You can select the EBS card
+for the volume to be attached to by specifying the EBS card index. For instances support
+multiple EBS cards, see
+EBS cards .
+Your root volume must be attached to EBS card index 0 .
+For the instances that support multiple EBS cards, If you do not specify
+the EBS card index, your volume will be attached to EBS card index 0 .
+When configuring your EC2 instances for high-performance workloads, it is
+essential to balance EBS volumes across EBS cards based on performance requirements,
+to avoid running into performance limits on any of the EBS cards.
+The volume attachment limit for an instance type is spread equally across
+each EBS card. For example, on an EC2 instance that supports 128 volume attachments
+with 2 EBS cards, each EBS card can support up to 64 volume attachments. If you
+exceed the EBS card attachment limit, the request fails with
+the CardAttachmentLimitExceeded error.
+Each attachment of a volume has its own TrimState , which reflects the
+volume's TrimOnAttach value when that attachment was made and doesn't
+change for the life of the attachment. For more information, see Amazon EBS volumes TRIM support .
+§ Console
+§ To attach an EBS volume to an instance
+Open the Amazon EC2 console at
+https://console.aws.amazon.com/ec2/ .
+In the navigation pane, choose Volumes .
+Select the volume to attach and choose Actions , Attach
+volume .
+For Instance , enter the ID of the instance or select
+the instance from the list of options.
+For Device name , do one of the following:
+For a root volume, select the required device name from the Reserved
+for root volume section of the list. Typically /dev/sda1 or
+/dev/xvda for Linux instances depending on the AMI, or /dev/sda1
+for Windows instances.
+For data volumes, select an available device name from the Recommended for
+data volumes section of the list.
+To use a custom device name, select Specify a custom device name
+and then enter the device name to use.
+Choose Attach volume .
+Connect to the instance and mount the volume. For more information, see Make an Amazon EBS volume available for use .
+§ AWS CLI
+§ To attach an EBS volume to an instance
+Use the attach-volume command.
+The following example attaches the specified volume to the specified instance using the
+specified device name.
+aws ec2 attach-volume \
+--volume-id vol-01234567890abcdef \
+--instance-id i-1234567890abcdef0 \
+--device /dev/sdf
+§ PowerShell
+§ To attach an EBS volume to an instance
+Use the Add-EC2Volume cmdlet.
+The following example attaches the specified volume to the specified instance using the
+specified device name.
+Add-EC2Volume `
+-VolumeId vol-01234567890abcdef `
+-InstanceId i-1234567890abcdef0 `
+-Device /dev/sdf
+Document Conventions Copy a volume Attach a volume to multiple instances Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

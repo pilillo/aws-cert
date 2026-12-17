@@ -1,0 +1,17 @@
+# https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html fetched 2026-12-14
+Amazon Redshift Spectrum - Amazon Redshift
+View a markdown version of this page Amazon Redshift Spectrum - Amazon Redshift Documentation Amazon Redshift Database Developer Guide
+Amazon Redshift will no longer support the use of Python UDFs after June 30, 2026.
+We will start enforcing it in phases. For more information on the details of Python end of life
+and migration options, see the
+blog post
+that was published on June 30, 2025.
+§ Amazon Redshift Spectrum
+This section describes how to use Redshift Spectrum to efficiently read data from Amazon S3. Using Amazon Redshift Spectrum, you can efficiently query and retrieve structured and semi-structured
+data from files in Amazon S3 without having to load the data into Amazon Redshift tables. Redshift Spectrum
+queries employ massive parallelism to run very fast against large datasets. Much of the
+processing occurs in the Redshift Spectrum layer, and most of the data remains in Amazon S3.
+Multiple clusters can concurrently query the same dataset in Amazon S3 without the need to make
+copies of the data for each cluster.
+§ Topics
+Amazon Redshift Spectrum overview Getting started with Amazon Redshift Spectrum Query Amazon S3 Tables from Amazon Redshift IAM policies for Amazon Redshift Spectrum Redshift Spectrum and AWS Lake Formation Data files for queries in Amazon Redshift Spectrum External schemas in Amazon Redshift Spectrum External tables for Redshift Spectrum Using Apache Iceberg tables with Amazon Redshift Amazon Redshift Spectrum query performance Data handling options Example: Performing correlated subqueries in Redshift Spectrum Metrics in Amazon Redshift Spectrum Query troubleshooting in Amazon Redshift Spectrum Tutorial: Querying nested data with Amazon Redshift Spectrum Document Conventions Deregister from Amazon Redshift federated permissions Amazon Redshift Spectrum overview Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

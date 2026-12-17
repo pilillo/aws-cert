@@ -1,0 +1,14 @@
+# https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html fetched 2026-12-17
+Pricing for NAT gateways - Amazon Virtual Private Cloud
+View a markdown version of this page Pricing for NAT gateways - Amazon Virtual Private Cloud Documentation Amazon VPC User Guide
+§ Pricing for NAT gateways
+When you provision a NAT gateway, you are charged for each hour that your NAT gateway is
+available and each gigabyte of data that it processes. For more information, see Amazon VPC Pricing .
+The following strategies can help you reduce the data transfer charges for your NAT gateway:
+If your AWS resources send or receive a significant volume of traffic across
+Availability Zones, ensure that the resources are in the same Availability Zone as the NAT
+gateway. Alternatively, create a NAT gateway in each Availability Zone with resources.
+If most traffic through your NAT gateway is to AWS services that support interface
+endpoints or gateway endpoints, consider creating an interface endpoint or gateway endpoint
+for these services. For more information about the potential cost savings, see AWS PrivateLink pricing .
+Document Conventions Troubleshooting NAT instances Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

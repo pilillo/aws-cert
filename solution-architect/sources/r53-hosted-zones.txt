@@ -1,0 +1,11 @@
+# https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-working-with.html fetched 2026-12-14
+Working with hosted zones - Amazon Route 53
+View a markdown version of this page Working with hosted zones - Amazon Route 53 Documentation Amazon Route 53 Developer Guide
+§ Working with hosted zones
+A hosted zone is a container for records. Records hold information about how to route traffic for a domain,
+such as example.com, and its subdomains (acme.example.com, zenith.example.com). A hosted zone has the same name as its domain.
+There are two types:
+Public hosted zones contain records that specify how you want to route traffic on the internet.
+For more information, see Working with public hosted zones . Private hosted zones contain records that specify how you want to route traffic in an Amazon VPC.
+For more information, see Working with private hosted zones . Every public and private hosted zone also has a tier, which determines the features that are available for the zone.
+For more information, see Hosted zone tiers and Hosted zone features . Document Conventions Routing traffic for subdomains Working with public hosted zones Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

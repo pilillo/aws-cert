@@ -1,0 +1,24 @@
+# https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html fetched 2026-12-14
+Backup retention period - Amazon Relational Database Service
+View a markdown version of this page Backup retention period - Amazon Relational Database Service Documentation Amazon RDS User Guide
+§ Backup retention period
+You can set the backup retention period when you create or restore a DB instance or Multi-AZ DB cluster.
+If you create a DB instance using the Amazon RDS API or the AWS CLI and if you don't set
+the backup retention period, the default backup retention period is one day.
+If you create a DB instance using the console, the default backup retention period is
+seven days. After you create a DB instance or cluster, you can modify the backup retention period.
+You can set the backup retention period of a DB instance to between 0 and 35 days. Setting the backup
+retention period to 0 disables automated backups. However, you can't set the backup retention period
+to 0 for a DB instance that has one or more read replicas. This restriction applies whether the read
+replicas are in the same AWS Region or in a different AWS Region. To disable automated backups
+on a source DB instance, first promote or delete all of its read replicas. For a Multi-AZ DB cluster, you can set the
+backup retention period to between 1 and 35 days, so you can't disable automated backups. Manual snapshot limits (100 per
+Region) don't apply to automated backups. During restore operations, you have the option to specify a backup retention
+period for your DB instance or Multi-AZ DB cluster. When you don't explicitly set this value, the
+restored database inherits the backup retention period from the source snapshot or
+instance. Note that this inheritance behavior is unique to restore operations—when
+creating a new database, the system applies default retention periods instead. Important An outage occurs if you change the backup retention period of a DB instance from 0 to a nonzero value or
+from a nonzero value to 0. RDS doesn't include time spent in the stopped state when the
+backup retention period is calculated. Automated backups aren't created while a DB instance or cluster is stopped.
+Backups can be retained longer than the backup retention period if a DB instance has been
+stopped. Document Conventions Managing automated backups Enabling automated backups Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

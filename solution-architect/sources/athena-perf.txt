@@ -1,0 +1,11 @@
+# https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html fetched 2026-12-14
+Optimize Athena performance - Amazon Athena
+View a markdown version of this page Optimize Athena performance - Amazon Athena Documentation Amazon Athena User Guide
+§ Optimize Athena performance
+This topic provides general information and specific suggestions for improving the
+performance of your Athena queries, and how to work around errors related to limits and
+resource usage. Broadly speaking, optimizations can be grouped into service, query, and data structure
+categories. Decisions made at the service level, on how you write your queries, and on how
+you structure your data and tables can all influence performance.
+§ Topics
+Optimize service use Optimize queries Optimize data Use columnar storage formats Use partitioning and bucketing Partition your data Use partition projection with Amazon Athena Prevent Amazon S3 throttling Additional resources Document Conventions Athena capacity reservation APIs Optimize service use Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

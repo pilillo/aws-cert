@@ -1,0 +1,11 @@
+# https://docs.aws.amazon.com/athena/latest/ug/connect-to-a-data-source.html fetched 2026-12-14
+Create a data source connection - Amazon Athena
+View a markdown version of this page Create a data source connection - Amazon Athena Documentation Amazon Athena User Guide
+§ Create a data source connection
+To use an Athena data source connector, you create the AWS Glue connection that stores the
+connection information about the connector and your data source. When you create the
+connection, you give the data source a name that you will use to reference your data source
+in your SQL queries. You can create and configure a data source connection in Athena by using the console or the CreateDataCatalog
+API operations.
+§ Topics
+Permissions to create and use a data source in Athena Use the Athena console to connect to a data source Use the AWS Serverless Application Repository to deploy a data source connector Create a VPC for a data source connector or AWS Glue connection Pull ECR images to your AWS account Register your connection as a Glue Data Catalog Enable cross-account federated queries Update a data source connector Document Conventions Workday Live Data Query Permissions Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

@@ -1,0 +1,14 @@
+# https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithConnections.html fetched 2026-12-14
+Direct Connect dedicated and hosted connections - AWS Direct Connect
+View a markdown version of this page Direct Connect dedicated and hosted connections - AWS Direct Connect Documentation AWS Direct Connect User Guide
+§ Direct Connect dedicated and hosted connections
+Direct Connect enables you to establish a dedicated network connection between your network and
+one of the Direct Connect locations. There are two types of connections:
+Dedicated Connection : A physical Ethernet connection associated with a single customer.
+Customers can request a dedicated connection through the Direct Connect console,
+the CLI, or the API. For more information, see Dedicated connections .
+Hosted Connection : A physical Ethernet connection that an AWS Direct Connect Partner provisions on behalf
+of a customer. Customers request a hosted connection by contacting a partner in the
+AWS Direct Connect Partner Program, who provisions the connection. For more information, see Hosted connections .
+§ Topics
+Dedicated connections Hosted connections Delete a connection Update a connection View connection details Document Conventions Get started with MACsec on a dedicated connection Dedicated connections Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

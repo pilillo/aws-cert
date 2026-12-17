@@ -1,0 +1,61 @@
+# https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html fetched 2026-12-14
+AWS Certificate Manager exportable public certificates - AWS Certificate Manager
+View a markdown version of this page AWS Certificate Manager exportable public certificates - AWS Certificate Manager Documentation AWS Certificate Manager (ACM) User Guide Benefits How ACM exportable public certificates works Security considerations Limitations Pricing Best practices
+§ AWS Certificate Manager exportable public certificates
+AWS Certificate Manager exportable public certificates lets you provision, manage, and deploy SSL/TLS certificates anywhere - including Amazon EC2
+instances, containers, and on-premises hosts. This feature extends ACM issued public
+certificates beyond integrated AWS services, giving you centralized control over
+certificates across your entire infrastructure.
+§ Benefits
+The following outlines benefits of ACM exportable public certificates:
+Simplified Certificate Management : Centrally manage
+certificates for all your resources with ACM.
+Faster Certificate Issuance : Access and use certificates
+in less time.
+Automated Renewals : ACM automatically handles
+certificate renewals and notifies you when new certificates are ready for
+deployment. For more information, see Amazon EventBridge support for ACM .
+Cost Effective : Exportable public certificates are
+available at no additional charge.
+Flexible Deployment : Use certificates with any server or
+application that supports standard SSL/TLS
+certificates .
+§ How ACM exportable public certificates works
+The following outlines how ACM exportable public certificates work:
+Request an exportable certificate through ACM for your domain.
+Validate domain ownership using DNS validation.
+Export the certificate, private key, and certificate chain.
+Deploy the certificate to your server or application.
+ACM manages renewals and sends notifications when new certificates are
+available.
+§ Security considerations
+The following are security considerations when using ACM exportable public certificates. For more
+information, see Data protection in AWS Certificate Manager .
+Protect exported private keys using secure storage and access controls.
+Use ACM's revocation feature if you suspect key compromise.
+Implement proper key rotation procedures when deploying renewed
+certificates.
+§ Limitations
+The following are some ACM certificate limitations:
+Certificates have a 198 days validity period.
+ACM renews certificates set to expire 45 days before their expiration date.
+You must manage the deployment process for exported certificates.
+§ Pricing
+Exportable public SSL/TLS certificates that you create with AWS Certificate Manager are available
+at no additional charge, including when you renew them. For the latest ACM pricing
+information, see the AWS Certificate Manager Service
+Pricing page on the AWS website.
+§ Best practices
+The following are some best practices when using ACM certificates:
+Once a certificate is renewed, you should begin using it immediately.
+Test and implement automated deployment processes for renewed
+certificates.
+Monitor certificate deployments using Amazon EventBridge metrics and alarms .
+If your organization uses certificate inventory, use it to check that every
+exported ACM certificate across your organization has monitoring and alarms
+before it expires. The inventory doesn't scan your hosts to check whether you
+replaced an exported certificate there. If you run the AWS Workload
+Credentials Provider, it reports the hosts where it deploys a certificate. For
+more information, see How certificate inventory observes certificates and Certificate and TLS endpoint telemetry .
+Document Conventions Request a public
+certificate Export certificate Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

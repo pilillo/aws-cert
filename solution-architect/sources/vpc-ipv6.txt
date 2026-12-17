@@ -1,0 +1,15 @@
+# https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html fetched 2026-12-14
+IPv6 support for your VPC - Amazon Virtual Private Cloud
+View a markdown version of this page IPv6 support for your VPC - Amazon Virtual Private Cloud Documentation Amazon VPC User Guide
+§ IPv6 support for your VPC
+If you have an existing VPC that supports IPv4 only, and resources in your subnet that are configured to use IPv4 only, you can add IPv6 support for your VPC and resources. Your VPC can operate in dual-stack mode — your resources can communicate over IPv4, or IPv6, or both. IPv4 and IPv6 communication are independent of each other. You cannot disable IPv4 support for your VPC and subnets; this is the default IP
+addressing system for Amazon VPC and Amazon EC2.
+§ Considerations
+There is no migration path from IPv4-only subnets to IPv6-only subnets.
+This example assumes that you have an existing VPC with public and private
+subnets. For information about creating a new VPC for use with IPv6, see
+Create a VPC .
+Before you begin using IPv6, ensure that you have read the features of IPv6
+addressing for Amazon VPC: Compare IPv4 and IPv6 .
+§ Contents
+Add IPv6 support for your VPC Example dual-stack VPC configuration Document Conventions Subscribe to notifications Add IPv6 support for your VPC Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

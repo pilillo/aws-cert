@@ -1,0 +1,48 @@
+# https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html fetched 2026-12-14
+Rules in Amazon EventBridge - Amazon EventBridge
+View a markdown version of this page Rules in Amazon EventBridge - Amazon EventBridge Documentation Amazon EventBridge User Guide Rules that match on event data Rules that run on a schedule Managed rules
+§ Rules in Amazon EventBridge
+You specify what EventBridge does with the events delivered to each event bus. To do
+this, you create rules . A rule specifies which
+events to send to which targets for processing. A single
+rule can send an event to multiple targets, which then run in parallel. You can create two types of rules: rules that match on event data as events are delivered, and rules that run on a defined schedule.
+In addition, certain AWS services may create and manage rules in your account as well.
+§ Rules that match on event data
+You can create rules that match against incoming events based on event data
+criteria (called an event pattern ). An event
+pattern defines the event structure and the fields that a rule
+matches. If an event matches the criteria defined in the event pattern, EventBridge sends it to the target(s) you specify.
+EventBridge provides two rule builder modes for creating event-pattern rules in the console:
+Enhanced Builder – A visual canvas for
+building rules and targets. Drag and drop events and targets to construct your
+rule without writing JSON directly. For more information, see
+Creating rules (Enhanced Builder) .
+Advanced Builder – JSON patterns and
+configuration for rules and targets. Provides direct access to the full event
+pattern syntax and target configuration options. For more information, see
+Creating rules (Advanced Builder) .
+§ Rules that run on a schedule
+Note Scheduled rules are a legacy feature of EventBridge. EventBridge
+offers a more flexible and powerful way to create, run, and manage scheduled tasks
+centrally, at scale: EventBridge Scheduler. With EventBridge Scheduler, you can create schedules using cron
+and rate expressions for recurring patterns, or configure one-time invocations. You can set
+up flexible time windows for delivery, define retry limits, and set the maximum retention
+time for failed API invocations. Scheduler is highly customizable, and offers improved scalability over scheduled rules, with a wider set of target API operations and AWS services.
+We recommend that you use Scheduler to invoke targets on a schedule. For more information, see Create a schedule or the EventBridge Scheduler User Guide .
+You can also create rules that sends events to the specified targets at specified
+intervals. For example, to periodically run an Lambda function, you can
+create a rule to run on a schedule.
+For more information, see Creating a scheduled rule (legacy) in Amazon EventBridge .
+§ Rules managed by AWS services
+In addition to the rules you create, AWS services can create and manage
+EventBridge rules in your AWS account that are needed for
+certain functions in those services. These are called managed
+rules .
+When a service creates a managed rule, it can also create an IAM policy that grants permission to that service to
+create the rule. IAM policies created this way are scoped narrowly with resource-level
+permissions to allow the creation of only the necessary rules.
+You can delete managed rules by using the Force delete option,
+but you should only delete them if you're sure that the other service no longer needs
+the rule. Otherwise, deleting a managed rule causes the features that rely on it to stop
+working.
+Document Conventions EventBridge events Creating rules (Enhanced Builder) Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

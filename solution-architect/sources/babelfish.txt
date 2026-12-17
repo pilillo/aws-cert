@@ -1,0 +1,24 @@
+# https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html fetched 2026-12-14
+Using Babelfish for Aurora PostgreSQL - Amazon Aurora
+View a markdown version of this page Using Babelfish for Aurora PostgreSQL - Amazon Aurora Documentation Amazon RDS User Guide for Aurora
+§ Using Babelfish for Aurora PostgreSQL
+Babelfish for Aurora PostgreSQL extends your Aurora PostgreSQL DB cluster with the ability to accept database
+connections from SQL Server clients. With Babelfish, applications that were
+originally built for SQL Server can work directly with Aurora PostgreSQL with few code changes
+compared to a traditional migration and without changing database drivers. For more
+information about migrating, see Migrating a SQL Server database to Babelfish for Aurora PostgreSQL . Babelfish provides an additional endpoint for an Aurora PostgreSQL database cluster
+that allows it to understand the SQL Server wire-level protocol and commonly used SQL Server
+statements. Client applications that use the Tabular Data Stream (TDS) wire protocol can
+connect natively to the TDS listener port on Aurora PostgreSQL. To learn more about TDS, see
+[MS-TDS]: Tabular Data Stream Protocol on the Microsoft website. Note Babelfish for Aurora PostgreSQL supports TDS versions 7.1 through 7.4. Babelfish also provides access to data using the PostgreSQL connection. By default,
+both SQL dialects supported by Babelfish are available through their native wire
+protocols at the following ports:
+SQL Server dialect (T-SQL), clients connect to port 1433.
+PostgreSQL dialect (PL/pgSQL), clients connect to port 5432.
+Babelfish runs the Transact-SQL (T-SQL) language with some differences. For more
+information, see Differences between Babelfish for Aurora PostgreSQL and SQL Server . In the following sections, you can find information about setting up and using a
+Babelfish for Aurora PostgreSQL DB cluster. For information about managing Babelfish version updates, see Managing Babelfish for Aurora PostgreSQL version updates . For information about Active Directory and Kerberos security for Babelfish, see Setting up Kerberos authentication using Active Directory security groups for Babelfish .
+§ Topics
+Babelfish limitations Understanding Babelfish architecture and configuration Creating a Babelfish for Aurora PostgreSQL DB cluster Migrating a SQL Server database to Babelfish for Aurora PostgreSQL Database authentication with Babelfish for Aurora PostgreSQL Connecting to a Babelfish DB cluster Working with Babelfish Troubleshooting Babelfish Managing Babelfish for Aurora PostgreSQL version updates Babelfish for Aurora PostgreSQL reference Document Conventions Managing TOAST OID
+contention Babelfish
+limitations Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

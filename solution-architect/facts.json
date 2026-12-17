@@ -1,0 +1,2783 @@
+{
+ "sources": {
+  "exam": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
+  "exam-d1": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
+  "exam-d2": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+  "exam-d3": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+  "exam-d4": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
+  "iam-eval": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+  "iam-bp": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+  "iam-roles": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+  "iam-root": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+  "iam-boundaries": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+  "scp": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+  "control-tower": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+  "identity-center": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+  "cognito": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+  "sg": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+  "nacl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+  "nacl-basics": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-basics.html",
+  "nat": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+  "nat-basics": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+  "nat-compare": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html",
+  "subnets": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+  "vpc-cidr": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html",
+  "igw": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+  "gw-endpoints": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+  "privatelink": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+  "peering": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html",
+  "tgw": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+  "vpn": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+  "dx": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+  "dx-resiliency": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html",
+  "shield": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html",
+  "waf": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html",
+  "guardduty": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+  "macie": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+  "inspector": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+  "kms-concepts": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+  "kms-rotate": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+  "kms-delete": "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html",
+  "kms-policy": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+  "cloudhsm": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+  "acm-regions": "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
+  "acm-renewal": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+  "secrets-rotate": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+  "ssm-params": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+  "s3-encryption": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+  "s3-default-enc": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html",
+  "s3-object-lock": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+  "s3-versioning": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+  "s3-bpa": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+  "s3-presigned": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+  "s3-replication": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+  "backup": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+  "sqs-visibility": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+  "sqs-quotas": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html",
+  "sqs-fifo-quotas": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-fifo.html",
+  "sqs-types": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
+  "sqs-polling": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html",
+  "sqs-dlq": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+  "sqs-delay": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html",
+  "sns-fanout": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+  "sns-filter": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html",
+  "eventbridge": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+  "sfn-types": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+  "apigw-quotas": "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html",
+  "apigw-throttle": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+  "apigw-cache": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
+  "lambda-quotas": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+  "lambda-memory": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+  "lambda-concurrency": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+  "lambda-vpc": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html",
+  "fargate": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+  "ecs-launch": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-launch-type-comparison.html",
+  "ecs-iam-task": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html",
+  "eks": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+  "r53-routing": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+  "r53-alias": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html",
+  "r53-failover": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+  "dr-options": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+  "dr-objectives": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+  "regions-azs": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+  "rds-multiaz": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+  "rds-multiaz-cluster": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html",
+  "rds-replicas": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+  "rds-backups": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+  "rds-backup-retention": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+  "rds-storage-autoscale": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html",
+  "rds-proxy": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+  "rds-encryption": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+  "aurora-overview": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.html",
+  "aurora-storage": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+  "aurora-replication": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+  "aurora-global": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+  "aurora-serverless": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+  "ddb-quotas": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html",
+  "ddb-capacity": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+  "ddb-dax": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+  "ddb-global": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
+  "ddb-ttl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html",
+  "ddb-streams": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+  "ddb-pitr": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html",
+  "elasticache-engine": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html",
+  "elasticache-strategies": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+  "ebs-types": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+  "ebs-gp": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+  "ebs-piops": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html",
+  "ebs-hdd": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+  "ebs-multiattach": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html",
+  "ebs-snapshots": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
+  "ebs-archive": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html",
+  "instance-store": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+  "efs": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+  "efs-classes": "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html",
+  "efs-perf": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+  "fsx-lustre": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+  "fsx-windows": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+  "fsx-ontap": "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html",
+  "storage-gateway": "https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html",
+  "s3-classes": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+  "s3-lifecycle": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+  "s3-intelligent": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+  "s3-mpu": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+  "s3-perf": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+  "s3-welcome": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+  "s3-objects": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html",
+  "s3-ta": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+  "s3-requester": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+  "s3-restore": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+  "s3-events": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+  "ec2-types": "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html",
+  "placement": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html",
+  "spot-interrupt": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html",
+  "spot": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+  "hibernate": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html",
+  "ec2-purchasing": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+  "ri-types": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
+  "capacity-res": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+  "dedicated": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+  "asg-policies": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html",
+  "asg-target": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+  "asg-health": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html",
+  "asg-predictive": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
+  "asg-hooks": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html",
+  "asg-warm": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html",
+  "elb": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+  "alb": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+  "alb-listeners": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html",
+  "nlb": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+  "gwlb": "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
+  "alb-sticky": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html",
+  "cloudfront-oac": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+  "cloudfront-https": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html",
+  "cloudfront-expire": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+  "cloudfront-signed": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html",
+  "cloudfront-functions": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html",
+  "global-accel": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+  "ga-howitworks": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+  "kds-concepts": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+  "kds-quotas": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html",
+  "kds-retention": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+  "firehose": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+  "athena": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+  "athena-perf": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html",
+  "glue": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+  "glue-crawler": "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html",
+  "lakeformation": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+  "emr": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
+  "redshift": "https://docs.aws.amazon.com/redshift/latest/gsg/new-user-serverless.html",
+  "redshift-spectrum": "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html",
+  "opensearch": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+  "quick": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+  "msk": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html",
+  "datasync": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+  "snowball": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html",
+  "transfer": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+  "dms": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+  "sct": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+  "mgn": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html",
+  "savings-plans": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+  "sp-types": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+  "budgets": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+  "cost-explorer": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+  "cur": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+  "cost-tags": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+  "compute-optimizer": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+  "consolidated-billing": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+  "cloudtrail": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+  "config": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+  "cloudwatch-metrics": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
+  "xray": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
+  "outposts": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+  "batch": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+  "elasticache-redis": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+  "ram": "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
+  "cloudformation": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+  "ddb-constraints": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
+  "nat-regional": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html",
+  "dt-charges": "https://docs.aws.amazon.com/cur/latest/userguide/cur-data-transfers-charges.html",
+  "dx-encryption": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html",
+  "dx-macsec": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html",
+  "s3-repl-req": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html",
+  "instance-store-life": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
+  "hibernate-prereq": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html",
+  "acm-export": "https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html",
+  "shield-std": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html",
+  "s3-batch-repl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html",
+  "cw-alarms": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+  "cw-composite": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html",
+  "cw-logs": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+  "cw-logs-retention": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html",
+  "cw-logs-insights": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
+  "cw-subscriptions": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html",
+  "cw-agent": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+  "cw-metric-streams": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html",
+  "cw-ec2-metrics": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html",
+  "ec2-recover": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html",
+  "cloudtrail-events": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+  "cloudtrail-insights": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-insights-events-with-cloudtrail.html",
+  "config-rules": "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html",
+  "config-remediation": "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html",
+  "ssm": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+  "ssm-session": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+  "ssm-patch": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+  "ssm-run": "https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html",
+  "r53-hosted-zones": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-working-with.html",
+  "r53-private": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html",
+  "r53-health": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html",
+  "r53-resolver": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
+  "r53-ttl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-values-basic.html",
+  "r53-registrar": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-transfer-to-route-53.html",
+  "s3-access-points": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html",
+  "s3-mrap": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html",
+  "s3-object-lambda": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html",
+  "s3-cors": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html",
+  "s3-access-logs": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html",
+  "s3-batch-ops": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html",
+  "s3-storage-lens": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html",
+  "s3-mfa-delete": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html",
+  "glacier-vault-lock": "https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html",
+  "alb-sni": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html",
+  "alb-tg": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+  "rds-custom": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html",
+  "aurora-endpoints": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html",
+  "aurora-clone": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html",
+  "babelfish": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html",
+  "aurora-autoscaling": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html",
+  "rds-events": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.overview.html",
+  "timestream": "https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html",
+  "kendra": "https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html",
+  "personalize": "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html",
+  "comprehend-medical": "https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-welcome.html",
+  "lambda-snapstart": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html",
+  "athena-federated": "https://docs.aws.amazon.com/athena/latest/ug/connect-to-a-data-source.html",
+  "secrets-multiregion": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/create-manage-multi-region-secrets.html",
+  "kms-multiregion": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+  "ami-share": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-explicit.html",
+  "tag-policies": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html",
+  "iam-password": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
+  "ebs-delete-term": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-attaching-volume.html",
+  "vpn-cloudhub": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPN_CloudHub.html",
+  "dx-gateway": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html",
+  "dx-connections": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithConnections.html",
+  "tgw-ecmp": "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpn-attachments.html",
+  "traffic-mirroring": "https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html",
+  "ses": "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
+  "pinpoint": "https://docs.aws.amazon.com/pinpoint/latest/userguide/welcome.html",
+  "eb-schema": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-schema.html",
+  "eb-rules": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html",
+  "cw-container-insights": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html",
+  "cw-contributor": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContributorInsights.html",
+  "trusted-advisor": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+  "well-architected": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+  "cost-anomaly": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
+  "edr": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+  "beanstalk": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+  "beanstalk-worker": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features-managing-env-tiers.html",
+  "fsx-lustre-deploy": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html",
+  "cloudfront-invalidation": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html",
+  "cloudfront-geo": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html",
+  "flink": "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html",
+  "kms-quotas": "https://docs.aws.amazon.com/kms/latest/developerguide/requests-per-second.html",
+  "s3-bucket-keys": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html",
+  "s3-events-perms": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html",
+  "spot-fleet-alloc": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-allocation-strategy.html",
+  "eni": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html",
+  "tgw-vpn": "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpn-attachments.html",
+  "vpn-ecmp": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html",
+  "dms-multiaz": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_ReplicationInstance.html",
+  "aurora-mysql-migrate": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.html",
+  "aurora-xtrabackup": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.ExtMySQL.S3.html",
+  "rds-iam-auth": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html",
+  "rds-stop": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html",
+  "elasticache-auth": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html",
+  "ddb-export": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html",
+  "ddb-import": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.HowItWorks.html",
+  "cw-metric-filters": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
+  "r53-health-how": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html",
+  "alb-xff": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html",
+  "nlb-tg": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html",
+  "vpn-route-prop": "https://docs.aws.amazon.com/vpn/latest/s2svpn/SetUpVPNConnections.html",
+  "peering-sg": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-security-groups.html",
+  "aurora-backup": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html",
+  "vpc-ipv6": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html",
+  "vpc-cidr-add": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
+  "sqs-policies": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-basic-examples-of-sqs-policies.html",
+  "sqs-sse": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html",
+  "cloudfront-vpc-origins": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html",
+  "data-pipeline": "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html",
+  "app-discovery": "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+  "audit-manager": "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html",
+  "security-hub": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+  "artifact": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+  "detective": "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+  "guardduty-sources": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html",
+  "guardduty-eventbridge": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html",
+  "inspector-what": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+  "fms": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+  "fms-prereq": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-prereq.html",
+  "ct-integrity": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html",
+  "ebs-default-enc": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+  "rds-enc": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+  "rds-snap-copy": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html",
+  "imdsv2": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
+  "imds-retrieval": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html",
+  "abac": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html",
+  "instance-connect": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html",
+  "eks-options": "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html",
+  "ecs-anywhere": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html",
+  "license-manager": "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+  "amp": "https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html",
+  "grafana": "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html",
+  "service-catalog": "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+  "sc-launch": "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/constraints-launch.html",
+  "health": "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+  "health-dashboard": "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
+  "data-exchange": "https://docs.aws.amazon.com/data-exchange/latest/userguide/what-is.html",
+  "sar": "https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html",
+  "appflow": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+  "user-data": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
+  "image-builder": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html",
+  "efa": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html",
+  "burstable-unlimited": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html",
+  "ec2-states": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
+  "ec2-public-ip": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html",
+  "pricing-calculator": "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+  "lambda-arch": "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html",
+  "sp-recommend": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-recommendations.html",
+  "egress-only": "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html",
+  "kms-cross-account": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+  "endpoint-policy": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html",
+  "sg-rules": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+  "client-vpn": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
+  "cognito-identity": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html",
+  "kvs": "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html",
+  "device-farm": "https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html",
+  "nat-pricing": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+  "peering-pricing": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+  "interface-endpoint": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html",
+  "eip": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+ },
+ "facts": [
+  {
+   "claim": "Exam duration 130 minutes",
+   "source": "exam-page",
+   "in": [
+    "**65 questions in 130 minutes**"
+   ],
+   "verified": "2026-12-14",
+   "check": "The exam page gives the exam duration as 130 minutes."
+  },
+  {
+   "claim": "65 questions: 50 scored + 15 unscored",
+   "source": "exam",
+   "quote": "The exam includes 50 questions that affect your score. ... The exam includes 15 unscored questions",
+   "in": [
+    "50 scored and 15 unscored questions"
+   ]
+  },
+  {
+   "claim": "Pass mark 720 on a 100-1,000 scale",
+   "source": "exam",
+   "quote": "scaled score of 100–1,000. The minimum passing score is 720",
+   "in": [
+    "scaled score from 100 to 1,000; the minimum passing score is 720"
+   ]
+  },
+  {
+   "claim": "50 scored + 15 unscored",
+   "source": "exam",
+   "quote": "The exam includes 15 unscored questions",
+   "in": [
+    "50 scored and 15 unscored questions"
+   ]
+  },
+  {
+   "claim": "Domain weights 30/26/24/20",
+   "source": "exam",
+   "quote": "Design Secure Architectures (30% of scored content) ... Design Resilient Architectures (26% of scored content) ... Design High-Performing Architectures (24% of scored content) ... Design Cost-Optimized Architectures (20% of scored content)",
+   "in": [
+    "weighted 30% secure, 26% resilient, 24% high-performing and 20% cost-optimized"
+   ],
+   "gap": 200
+  },
+  {
+   "claim": "Explicit deny overrides allow",
+   "source": "iam-eval",
+   "quote": "An explicit deny in either of these policies overrides the allow",
+   "in": [
+    "An explicit Deny in any policy beats any number of Allows"
+   ]
+  },
+  {
+   "claim": "SCPs don't grant permissions",
+   "source": "scp",
+   "quote": "SCPs do not grant permissions to the IAM users and IAM roles in your organization",
+   "in": [
+    "SCPs **never grant** permissions"
+   ]
+  },
+  {
+   "claim": "SCPs don't affect management account",
+   "source": "scp",
+   "quote": "SCPs don't affect users or roles in the management account",
+   "in": [
+    "SCPs **don't affect the management account**",
+    "SCPs don't affect users or roles in the management account"
+   ]
+  },
+  {
+   "claim": "Subnet size /28 to /16",
+   "source": "vpc-cidr",
+   "quote": "between a /28 netmask and /16 netmask",
+   "in": [
+    "Subnet sizes go from `/28` to `/16`"
+   ]
+  },
+  {
+   "claim": "First four and last IP reserved",
+   "source": "vpc-cidr",
+   "quote": "The first four IP addresses and the last IP address in each subnet CIDR block are not available",
+   "in": [
+    "**the first four IP addresses and the last IP address** of every subnet",
+    "first four IP addresses and the last IP address of every subnet"
+   ]
+  },
+  {
+   "claim": "Security groups are stateful",
+   "source": "sg",
+   "quote": "Security groups are stateful",
+   "in": [
+    "**Stateful**: if a request is allowed out"
+   ]
+  },
+  {
+   "claim": "NACL stateless, lowest rule first",
+   "source": "nacl-basics",
+   "quote": "starting with the lowest numbered rule",
+   "in": [
+    "evaluated **in order of rule number, lowest first**"
+   ]
+  },
+  {
+   "claim": "NACLs stateless",
+   "source": "nacl-basics",
+   "quote": "NACLs are stateless",
+   "in": [
+    "NACL: subnet level, <b>stateless</b>"
+   ]
+  },
+  {
+   "claim": "NAT gateway is zonal",
+   "source": "nat-basics",
+   "quote": "Each NAT gateway is created in a specific Availability Zone and implemented with redundancy in that zone",
+   "in": [
+    "**managed and redundant inside one AZ**"
+   ]
+  },
+  {
+   "claim": "Regional NAT gateway expands across AZs",
+   "source": "nat-regional",
+   "quote": "A regional NAT gateway automatically expands across Availability Zones based on your workload presence",
+   "in": [
+    "**regional NAT gateway** automatically expands across the AZs"
+   ]
+  },
+  {
+   "claim": "Gateway endpoints for S3 and DynamoDB",
+   "source": "gw-endpoints",
+   "quote": "Gateway VPC endpoints provide reliable connectivity to Amazon S3 and DynamoDB without requiring an internet gateway or a NAT device",
+   "in": [
+    "for **S3 and DynamoDB only**"
+   ]
+  },
+  {
+   "claim": "Gateway endpoints no additional charge",
+   "source": "gw-endpoints",
+   "quote": "There is no additional charge for using gateway endpoints",
+   "in": [
+    "**No additional charge.**",
+    "Gateway VPC endpoints for S3 and DynamoDB have no additional charge"
+   ]
+  },
+  {
+   "claim": "Peering not transitive",
+   "source": "peering",
+   "quote": "VPC peering does not support transitive peering relationships",
+   "in": [
+    "**Not transitive**"
+   ]
+  },
+  {
+   "claim": "Peering requires non-overlapping CIDRs",
+   "source": "peering",
+   "quote": "You cannot create a VPC peering connection between VPCs that have matching or overlapping IPv4 or IPv6 CIDR",
+   "in": [
+    "CIDRs **must not overlap**"
+   ]
+  },
+  {
+   "claim": "VPN has two tunnels",
+   "source": "vpn",
+   "quote": "Each VPN connection includes two VPN tunnels",
+   "in": [
+    "Each connection has **two tunnels** for redundancy"
+   ]
+  },
+  {
+   "claim": "Transit Gateway is a hub",
+   "source": "tgw",
+   "quote": "AWS Transit Gateway is a network transit hub used to interconnect virtual private clouds (VPCs) and on-premises networks",
+   "in": [
+    "a regional **hub** that connects"
+   ]
+  },
+  {
+   "claim": "GWLB uses GENEVE 6081",
+   "source": "gwlb",
+   "quote": "using the GENEVE protocol on port 6081",
+   "in": [
+    "using GENEVE on port 6081"
+   ]
+  },
+  {
+   "claim": "NLB static IP per AZ",
+   "source": "nlb",
+   "quote": "Each load balancer node in the Availability Zone uses this network interface to get a static IP address",
+   "in": [
+    "a **static IP per AZ**"
+   ]
+  },
+  {
+   "claim": "ALB is layer 7",
+   "source": "alb",
+   "quote": "An Application Load Balancer functions at the application layer, the seventh layer",
+   "in": [
+    "**Application Load Balancer (ALB)** — layer 7"
+   ]
+  },
+  {
+   "claim": "NLB layer 4 millions rps",
+   "source": "nlb",
+   "quote": "functions at the fourth layer of the Open Systems Interconnection (OSI) model. It can handle millions of requests per second",
+   "in": [
+    "millions of requests per second, and a **static IP per AZ**"
+   ]
+  },
+  {
+   "claim": "Global Accelerator two static IPv4",
+   "source": "global-accel",
+   "quote": "For IPv4, Global Accelerator provides two static IPv4 addresses",
+   "in": [
+    "**two static anycast IPv4 addresses**"
+   ]
+  },
+  {
+   "claim": "Alias at zone apex",
+   "source": "r53-alias",
+   "quote": "Unlike a CNAME record, you can create an alias record at the top node of a DNS namespace, also known as the zone apex",
+   "in": [
+    "work at the **zone apex**"
+   ]
+  },
+  {
+   "claim": "Partition placement: 7 per AZ",
+   "source": "placement",
+   "quote": "A partition placement group supports a maximum of seven partitions per Availability Zone",
+   "in": [
+    "**up to seven partitions per AZ**"
+   ]
+  },
+  {
+   "claim": "KMS deletion waiting 7-30 days default 30",
+   "source": "kms-delete",
+   "quote": "requires you to set a waiting period of 7 – 30 days. The default waiting period is 30 days",
+   "in": [
+    "**waiting period of 7–30 days; the default is 30 days**",
+    "KMS requires a waiting period of 7–30 days and defaults to 30 days"
+   ]
+  },
+  {
+   "claim": "KMS rotation default 365 days",
+   "source": "kms-rotate",
+   "quote": "the default value is 365 days",
+   "in": [
+    "every year by default (365 days)",
+    "Automatic rotation defaults to 365 days"
+   ]
+  },
+  {
+   "claim": "AWS managed keys rotated yearly",
+   "source": "kms-rotate",
+   "quote": "AWS KMS always rotates the key material for AWS managed KMS keys every year",
+   "in": [
+    "AWS rotates them every year"
+   ]
+  },
+  {
+   "claim": "ACM for CloudFront in us-east-1",
+   "source": "acm-regions",
+   "quote": "To use an ACM certificate with CloudFront, you must request or import the certificate in the US East (N. Virginia) region",
+   "in": [
+    "**To use an ACM certificate with CloudFront, request or import it in US East (N. Virginia), `us-east-1`**",
+    "requested or imported in us-east-1"
+   ]
+  },
+  {
+   "claim": "Secrets Manager managed rotation without Lambda",
+   "source": "secrets-rotate",
+   "quote": "Managed rotation doesn't use a Lambda function",
+   "in": [
+    "managed rotation for services such as RDS, or rotation by a Lambda function"
+   ]
+  },
+  {
+   "claim": "Object Lock is WORM",
+   "source": "s3-object-lock",
+   "quote": "Object Lock uses a write-once-read-many (WORM) model",
+   "in": [
+    "**write-once-read-many (WORM)** model"
+   ]
+  },
+  {
+   "claim": "S3 replication 15 minutes with RTC",
+   "source": "s3-replication",
+   "quote": "Replicate objects within 15 minutes",
+   "in": [
+    "S3 RTC for a 15-minute replication SLA"
+   ]
+  },
+  {
+   "claim": "SQS visibility default 30 s",
+   "source": "sqs-visibility",
+   "quote": "The default visibility timeout for a queue is 30 seconds",
+   "in": [
+    "**Default 30 seconds, maximum 12 hours.**",
+    "The default visibility timeout is 30 seconds"
+   ]
+  },
+  {
+   "claim": "SQS visibility max 12 hours",
+   "source": "sqs-visibility",
+   "quote": "the visibility timeout has a maximum limit of 12 hours",
+   "in": [
+    "**Default 30 seconds, maximum 12 hours.**"
+   ]
+  },
+  {
+   "claim": "SQS retention 4 days, 1 min to 14 days",
+   "source": "sqs-quotas",
+   "quote": "By default, a message is retained for 4 days. The minimum is 60 seconds (1 minute). The maximum is 1,209,600 seconds (14 days)",
+   "in": [
+    "**default 4 days**, from 1 minute up to **14 days**"
+   ]
+  },
+  {
+   "claim": "SQS max message 1 MiB",
+   "source": "sqs-quotas",
+   "quote": "The maximum is 1,048,576 bytes (1 MiB)",
+   "in": [
+    "**Maximum message size**: **1 MiB**",
+    "SQS messages are limited to 1 MiB"
+   ]
+  },
+  {
+   "claim": "Long polling max 20 s",
+   "source": "sqs-polling",
+   "quote": "The maximum long polling wait time is 20 seconds",
+   "in": [
+    "`ReceiveMessage` waits up to **20 seconds**"
+   ]
+  },
+  {
+   "claim": "Delay 0 to 15 min",
+   "source": "sqs-delay",
+   "quote": "The default (minimum) delay for a queue is 0 seconds. The maximum is 15 minutes",
+   "in": [
+    "**0 seconds (default) up to 15 minutes**"
+   ]
+  },
+  {
+   "claim": "maxReceiveCount definition",
+   "source": "sqs-dlq",
+   "quote": "The maxReceiveCount is the number of times a consumer can receive a message from a source queue before it is moved to a dead-letter queue",
+   "in": [
+    "maxReceiveCount is the number of receives before SQS moves the message to the dead-letter queue"
+   ]
+  },
+  {
+   "claim": "Standard at-least-once",
+   "source": "sqs-types",
+   "quote": "At-least-once delivery – Guaranteed at-least-once delivery",
+   "in": [
+    "**at-least-once** (rare duplicates)"
+   ]
+  },
+  {
+   "claim": "FIFO exactly-once processing",
+   "source": "sqs-types",
+   "quote": "Exactly-once processing – FIFO queues deliver each message once",
+   "in": [
+    "**exactly-once processing** (deduplication)"
+   ]
+  },
+  {
+   "claim": "Step Functions Standard up to one year, exactly-once",
+   "source": "sfn-types",
+   "quote": "Standard Workflows are ideal for long-running (up to one year), durable, and auditable workflows",
+   "in": [
+    "up to **one year**, **exactly-once** execution"
+   ]
+  },
+  {
+   "claim": "Express up to five minutes at-least-once",
+   "source": "sfn-types",
+   "quote": "They can run for up to five minutes. Express Workflows use an at-least-once model",
+   "in": [
+    "up to **five minutes**, **at-least-once**"
+   ]
+  },
+  {
+   "claim": "API Gateway 10,000 rps account throttle",
+   "source": "apigw-quotas",
+   "quote": "10,000 requests per second (RPS) with an additional burst capacity",
+   "in": [
+    "(**10,000 requests per second** by default, with burst capacity)"
+   ]
+  },
+  {
+   "claim": "API Gateway cache TTL",
+   "source": "apigw-cache",
+   "quote": "The default TTL value for API caching is 300 seconds. The maximum TTL value is 3600 seconds",
+   "in": [
+    "**default TTL 300 seconds, maximum 3600 seconds**",
+    "default 300 seconds, maximum 3600 seconds"
+   ]
+  },
+  {
+   "claim": "EventBridge Scheduler",
+   "source": "eventbridge",
+   "quote": "EventBridge Scheduler , a serverless scheduler",
+   "in": [
+    "**EventBridge Scheduler** runs tasks on a schedule"
+   ]
+  },
+  {
+   "claim": "SNS filter policy",
+   "source": "sns-filter",
+   "quote": "a subscriber must assign a filter policy to the topic subscription",
+   "in": [
+    "a **filter policy** on a subscription"
+   ]
+  },
+  {
+   "claim": "Lambda memory 128-10,240 MB",
+   "source": "lambda-memory",
+   "quote": "You can configure memory between 128 MB and 10,240 MB in 1-MB increments",
+   "in": [
+    "128 MB to 10,240 MB, in 1-MB increments"
+   ]
+  },
+  {
+   "claim": "1,769 MB = 1 vCPU",
+   "source": "lambda-memory",
+   "quote": "At 1,769 MB, a function has the equivalent of one vCPU",
+   "in": [
+    "1,769 MB ≈ one vCPU"
+   ]
+  },
+  {
+   "claim": "CPU proportional to memory",
+   "source": "lambda-memory",
+   "quote": "Lambda allocates CPU power in proportion to the amount of memory configured",
+   "in": [
+    "allocated in proportion to memory",
+    "Lambda allocates CPU power in proportion to configured memory"
+   ]
+  },
+  {
+   "claim": "Lambda timeout 1,800 s",
+   "source": "lambda-quotas",
+   "quote": "Function timeout 1,800 seconds (30 minutes)",
+   "in": [
+    "1,800 seconds (30 minutes)"
+   ]
+  },
+  {
+   "claim": "Lambda 1,000 concurrent default",
+   "source": "lambda-quotas",
+   "quote": "Concurrent executions 1,000",
+   "in": [
+    "1,000 concurrent executions per Region, can be increased"
+   ]
+  },
+  {
+   "claim": "Lambda /tmp 512 MB-10,240 MB",
+   "source": "lambda-quotas",
+   "quote": "/tmp directory storage Between 512 MB and 10,240 MB",
+   "in": [
+    "| `/tmp` storage | 512 MB to 10,240 MB |"
+   ]
+  },
+  {
+   "claim": "Lambda container image 10 GB",
+   "source": "lambda-quotas",
+   "quote": "Container image code package size 10 GB",
+   "in": [
+    "| Container image | up to 10 GB |"
+   ]
+  },
+  {
+   "claim": "RDS retention 0-35, defaults 1 (API) / 7 (console)",
+   "source": "rds-backup-retention",
+   "quote": "the default backup retention period is one day. If you create a DB instance using the console, the default backup retention period is seven days",
+   "in": [
+    "default is **7 days** in the console and **1 day** via API/CLI",
+    "the default backup retention period is one day (the console default is seven days)"
+   ]
+  },
+  {
+   "claim": "RDS retention 0 to 35 days",
+   "source": "rds-backup-retention",
+   "quote": "You can set the backup retention period of a DB instance to between 0 and 35 days",
+   "in": [
+    "Retention **0 to 35 days** (0 disables them)"
+   ]
+  },
+  {
+   "claim": "Multi-AZ DB cluster two readable standbys",
+   "source": "rds-multiaz-cluster",
+   "quote": "with two readable replica DB instances",
+   "in": [
+    "a writer plus **two readable standbys** in three AZs"
+   ]
+  },
+  {
+   "claim": "Read replicas asynchronous",
+   "source": "rds-replicas",
+   "quote": "Amazon RDS copies them asynchronously to the read replica",
+   "in": [
+    "**asynchronous** copies that serve **read traffic**"
+   ]
+  },
+  {
+   "claim": "Aurora data across three AZs",
+   "source": "aurora-storage",
+   "quote": "A cluster volume consists of copies of the data across three Availability Zones",
+   "in": [
+    "keeps **copies of the data across three AZs**"
+   ]
+  },
+  {
+   "claim": "Aurora up to 15 replicas",
+   "source": "aurora-replication",
+   "quote": "An Aurora DB cluster can contain up to 15 Aurora Replicas",
+   "in": [
+    "**Up to 15 Aurora Replicas**"
+   ]
+  },
+  {
+   "claim": "Aurora Global up to 10 secondary Regions",
+   "source": "aurora-global",
+   "quote": "up to 10 read-only secondary AWS Regions",
+   "in": [
+    "**up to 10 read-only secondary Regions**",
+    "replicas in up to 10 secondary Regions"
+   ]
+  },
+  {
+   "claim": "RDS Proxy pools connections",
+   "source": "rds-proxy",
+   "quote": "RDS Proxy establishes a database connection pool and reuses connections in this pool",
+   "in": [
+    "keeps a **pool of database connections**"
+   ]
+  },
+  {
+   "claim": "DynamoDB item max 400 KB",
+   "source": "ddb-constraints",
+   "quote": "maximum item size of 400 KB",
+   "in": [
+    "items can be up to **400 KB**"
+   ]
+  },
+  {
+   "claim": "DAX microseconds",
+   "source": "ddb-dax",
+   "quote": "response times in microseconds",
+   "in": [
+    "for **microsecond** reads"
+   ]
+  },
+  {
+   "claim": "TTL deletes without consuming writes",
+   "source": "ddb-ttl",
+   "quote": "DynamoDB automatically deletes expired items within a few days of their expiration time, without consuming write throughput",
+   "in": [
+    "deleted automatically within a few days, **without consuming write throughput**"
+   ]
+  },
+  {
+   "claim": "PITR 35 days",
+   "source": "ddb-pitr",
+   "quote": "provide up to 35 days of recovery points at a per second granularity",
+   "in": [
+    "restore to any second in the last **35 days**",
+    "up to **35 days** of recovery points, per-second granularity"
+   ]
+  },
+  {
+   "claim": "S3 objects up to 50 TB",
+   "source": "s3-objects",
+   "quote": "Objects can range in size from zero to 50 TB",
+   "in": [
+    "Objects range from zero bytes to about **50 TB**"
+   ]
+  },
+  {
+   "claim": "Multipart from 100 MB",
+   "source": "s3-mpu",
+   "quote": "It's a best practice to use multipart upload for objects that are 100 MB or larger",
+   "in": [
+    "**multipart upload** for objects of **100 MB or larger**"
+   ]
+  },
+  {
+   "claim": "S3 strong consistency",
+   "source": "s3-welcome",
+   "quote": "Amazon S3 provides strong read-after-write consistency for PUT and DELETE requests of objects in your Amazon S3 bucket in all AWS Regions",
+   "in": [
+    "**Strong read-after-write consistency** for PUT and DELETE"
+   ]
+  },
+  {
+   "claim": "S3 request rates per prefix",
+   "source": "s3-perf",
+   "quote": "at least 3,500 PUT/COPY/POST/DELETE or 11,000 GET/HEAD requests per second per partitioned prefix",
+   "in": [
+    "at least **3,500 PUT/COPY/POST/DELETE** and **11,000 GET/HEAD requests per second per partitioned prefix**"
+   ]
+  },
+  {
+   "claim": "Transfer Acceleration uses edge locations",
+   "source": "s3-ta",
+   "quote": "Transfer Acceleration takes advantage of the globally distributed edge locations in Amazon CloudFront",
+   "in": [
+    "routes uploads through CloudFront **edge locations**"
+   ]
+  },
+  {
+   "claim": "gp3 baseline 3,000 IOPS",
+   "source": "ebs-gp",
+   "quote": "gp3 volumes deliver a consistent baseline IOPS performance of 3,000 IOPS, which is included with the price of storage",
+   "in": [
+    "baseline 3,000 IOPS and 125 MiB/s included"
+   ]
+  },
+  {
+   "claim": "gp3 up to 80,000 IOPS",
+   "source": "ebs-gp",
+   "quote": "You can provision additional IOPS (up to a maximum of 80,000)",
+   "in": [
+    "provision up to 80,000 IOPS and 2,000 MiB/s"
+   ]
+  },
+  {
+   "claim": "io2 Block Express 256,000 IOPS",
+   "source": "ebs-piops",
+   "quote": "provisioned IOPS up to 256,000 at an IOPS:GiB ratio of 1,000:1, throughput up to 4,000 MiB/s",
+   "in": [
+    "up to 256,000 IOPS, 4,000 MiB/s, 64 TiB"
+   ]
+  },
+  {
+   "claim": "st1 not bootable",
+   "source": "ebs-hdd",
+   "quote": "Bootable st1 volumes are not supported",
+   "in": [
+    "cannot be a boot volume"
+   ]
+  },
+  {
+   "claim": "sc1 not bootable",
+   "source": "ebs-hdd",
+   "quote": "Bootable sc1 volumes are not supported",
+   "in": [
+    "st1/sc1 HDD: not bootable"
+   ]
+  },
+  {
+   "claim": "Multi-Attach io1/io2",
+   "source": "ebs-multiattach",
+   "quote": "attach a single Provisioned IOPS SSD ( io2 , io1 )",
+   "in": [
+    "one **io1/io2** volume attached to several instances"
+   ]
+  },
+  {
+   "claim": "Snapshots incremental",
+   "source": "ebs-snapshots",
+   "quote": "A snapshot is an incremental backup",
+   "in": [
+    "**EBS snapshots** are **incremental**"
+   ]
+  },
+  {
+   "claim": "Snapshot archive up to 75% for 90+ days",
+   "source": "ebs-archive",
+   "quote": "up to 75 percent lower snapshot storage costs for snapshots that you plan to store for 90 days or longer",
+   "in": [
+    "cuts storage costs up to 75% for snapshots kept 90 days or more"
+   ]
+  },
+  {
+   "claim": "EFS supports NFSv4",
+   "source": "efs",
+   "quote": "supports the Network File System version 4 (NFSv4.1 and NFSv4.0) protocol",
+   "in": [
+    "**NFS** file system that thousands"
+   ]
+  },
+  {
+   "claim": "EFS Elastic throughput for spiky",
+   "source": "efs-perf",
+   "quote": "Elastic throughput is the best throughput mode for spiky or unpredictable workloads",
+   "in": [
+    "**Elastic** (recommended for spiky or unpredictable workloads)"
+   ]
+  },
+  {
+   "claim": "EFS General Purpose recommended",
+   "source": "efs-perf",
+   "quote": "we recommend always using General Purpose performance mode",
+   "in": [
+    "**General Purpose** (lowest latency, recommended)"
+   ]
+  },
+  {
+   "claim": "FSx Lustre for ML/HPC",
+   "source": "fsx-lustre",
+   "quote": "machine learning, high performance computing (HPC), video processing, and financial modeling",
+   "in": [
+    "**HPC, ML training, video processing**"
+   ]
+  },
+  {
+   "claim": "FSx ONTAP multiprotocol",
+   "source": "fsx-ontap",
+   "quote": "Network File System (NFS), Server Message Block (SMB), Internet Small Computer Systems Interface (iSCSI)",
+   "in": [
+    "NFS + SMB + iSCSI from one system"
+   ]
+  },
+  {
+   "claim": "Hibernation saves RAM to EBS root",
+   "source": "hibernate",
+   "quote": "Hibernation saves the contents from the instance memory (RAM) to your Amazon Elastic Block Store (Amazon EBS) root volume",
+   "in": [
+    "saves the contents of **RAM to the encrypted EBS root volume**"
+   ]
+  },
+  {
+   "claim": "Spot two-minute warning",
+   "source": "spot-interrupt",
+   "quote": "you do not receive a two-minute warning because the hibernation process begins immediately",
+   "in": [
+    "**two-minute warning**",
+    "Spot Instances get a two-minute interruption notice (except when hibernation"
+   ]
+  },
+  {
+   "claim": "Target tracking recommended",
+   "source": "asg-policies",
+   "quote": "We strongly recommend that you use target tracking scaling policies",
+   "in": [
+    "**Target tracking** (recommended)"
+   ]
+  },
+  {
+   "claim": "Shard 1 MB/s or 1,000 records/s write, 2 MB/s read",
+   "source": "kds-quotas",
+   "quote": "Each shard can support up to 1 MB/sec or 1,000 records/sec write throughput or up to 2 MB/sec or 2,000 records/sec read throughput",
+   "in": [
+    "**1 MB/s or 1,000 records/s of writes** and **2 MB/s of reads**"
+   ]
+  },
+  {
+   "claim": "KDS retention 24 h default up to 365 days",
+   "source": "kds-retention",
+   "quote": "A Kinesis data stream stores records from 24 hours by default, up to 8760 hours (365 days)",
+   "in": [
+    "**24 hours by default, up to 365 days**",
+    "24 hours by default, up to 365 days"
+   ]
+  },
+  {
+   "claim": "Athena serverless pay per query",
+   "source": "athena",
+   "quote": "serverless, so there is no infrastructure to set up or manage, and you pay only for the queries you run",
+   "in": [
+    "**Serverless SQL queries directly on data in S3**"
+   ]
+  },
+  {
+   "claim": "Lake Formation fine-grained",
+   "source": "lakeformation",
+   "quote": "fine-grained access control for your data lake data on Amazon Simple Storage Service (Amazon S3)",
+   "in": [
+    "central **fine-grained permissions**"
+   ]
+  },
+  {
+   "claim": "Quick evolved from QuickSight",
+   "source": "quick",
+   "quote": "AWS Quick evolved from Amazon QuickSight",
+   "in": [
+    "it evolved from **Amazon QuickSight**"
+   ]
+  },
+  {
+   "claim": "Snowball Edge closed to new customers",
+   "source": "snowball",
+   "quote": "AWS Snowball Edge is no longer available to new customers",
+   "in": [
+    "**AWS Snowball Edge is no longer available to new customers**"
+   ]
+  },
+  {
+   "claim": "DataSync sources",
+   "source": "datasync",
+   "quote": "Network File System (NFS) Server Message Block (SMB) Hadoop Distributed File Systems (HDFS) Object storage",
+   "in": [
+    "(**NFS, SMB, HDFS, object storage**)"
+   ]
+  },
+  {
+   "claim": "Transfer Family protocols",
+   "source": "transfer",
+   "quote": "fully managed support for the transfer of files over SFTP, AS2, FTPS, FTP",
+   "in": [
+    "managed **SFTP, FTPS, FTP and AS2** endpoints"
+   ]
+  },
+  {
+   "claim": "DMS heterogeneous",
+   "source": "dms",
+   "quote": "AWS DMS supports fully heterogeneous data migrations",
+   "in": [
+    "**heterogeneous** (Oracle → Aurora PostgreSQL)"
+   ]
+  },
+  {
+   "claim": "S3 class table: IA 30 days 128 KB",
+   "source": "s3-classes",
+   "quote": "S3 Standard-IA ( STANDARD_IA ) ... 30 days 128 KB",
+   "in": [
+    "| **Standard-IA** | infrequent (about monthly), needs fast access | 30 days |"
+   ]
+  },
+  {
+   "claim": "Glacier IR 90 days",
+   "source": "s3-classes",
+   "quote": "S3 Glacier Instant Retrieval ( GLACIER_IR ) Long-lived, archive data accessed once a quarter with millisecond access ... 90 days",
+   "in": [
+    "| **Glacier Instant Retrieval** | about once a quarter, needs ms access | 90 days |"
+   ]
+  },
+  {
+   "claim": "Glacier FR 90 days",
+   "source": "s3-classes",
+   "quote": "S3 Glacier Flexible Retrieval ( GLACIER ) ... 90 days",
+   "in": [
+    "| **Glacier Flexible Retrieval** | about once a year | 90 days |"
+   ]
+  },
+  {
+   "claim": "Deep Archive 180 days",
+   "source": "s3-classes",
+   "quote": "S3 Glacier Deep Archive ( DEEP_ARCHIVE ) ... 180 days",
+   "in": [
+    "| **Glacier Deep Archive** | less than once a year | 180 days |",
+    "Deep Archive has a 180-day minimum storage duration"
+   ]
+  },
+  {
+   "claim": "One Zone-IA one AZ",
+   "source": "s3-classes",
+   "quote": "S3 One Zone-IA ( ONEZONE_IA ) Recreatable, infrequently accessed data",
+   "in": [
+    "| **One Zone-IA** | infrequent, **re-creatable** data | 30 days |"
+   ]
+  },
+  {
+   "claim": "IA min billable 128 KB",
+   "source": "s3-classes",
+   "quote": "If an object is less than 128 KB, Amazon S3 charges you for 128 KB",
+   "in": [
+    "bill a **minimum object size of 128 KB**"
+   ]
+  },
+  {
+   "claim": "Glacier FR restore times",
+   "source": "s3-restore",
+   "quote": "S3 Glacier Flexible Retrieval or S3 Intelligent-Tiering Archive Access 1–5 minutes Minutes–5 hours 3–5 hours 5–12 hours",
+   "in": [
+    "**Expedited 1–5 minutes, Standard 3–5 hours, Bulk 5–12 hours**"
+   ]
+  },
+  {
+   "claim": "Deep Archive restore times",
+   "source": "s3-restore",
+   "quote": "S3 Glacier Deep Archive or S3 Intelligent-Tiering Deep Archive Access Not available 9-12 hours Within 12 hours Within 48 hours",
+   "in": [
+    "Standard within 12 hours, Bulk within 48 hours; no Expedited"
+   ]
+  },
+  {
+   "claim": "Intelligent-Tiering 30/90 days",
+   "source": "s3-intelligent",
+   "quote": "moves objects to the Infrequent Access tier when they haven't been accessed for 30 consecutive days. After 90 days of no access, the objects are moved to the Archive Instant Access tier",
+   "in": [
+    "after **30 consecutive days** without access and to Archive Instant Access after **90 days**"
+   ]
+  },
+  {
+   "claim": "Savings Plans 1 or 3 years",
+   "source": "savings-plans",
+   "quote": "for a one or three year period",
+   "in": [
+    "for **one or three years**"
+   ]
+  },
+  {
+   "claim": "Compute SP up to 66%, applies to Fargate and Lambda",
+   "source": "sp-types",
+   "quote": "Compute Savings Plans provide the most flexibility and prices that are up to 66% off of On-Demand rates",
+   "in": [
+    "up to 66% off On-Demand"
+   ]
+  },
+  {
+   "claim": "Compute SP Fargate and Lambda",
+   "source": "sp-types",
+   "quote": "They also apply to your Fargate and Lambda usage",
+   "in": [
+    "also to **Fargate and Lambda**"
+   ]
+  },
+  {
+   "claim": "EC2 Instance SP up to 72%",
+   "source": "sp-types",
+   "quote": "EC2 Instance Savings Plans provide savings up to 72% off On-Demand, in exchange for a commitment to a specific instance family in a chosen AWS Region",
+   "in": [
+    "up to 72% off, for **one instance family in one Region**"
+   ]
+  },
+  {
+   "claim": "Standard RI can't be exchanged",
+   "source": "ri-types",
+   "quote": "A Standard Reserved Instance provides a more significant discount than a Convertible Reserved Instance, but you can't exchange a Standard Reserved Instance",
+   "in": [
+    "**Standard RIs** give the bigger discount but can't be exchanged"
+   ]
+  },
+  {
+   "claim": "Capacity Reservations no discount",
+   "source": "capacity-res",
+   "quote": "Capacity reserved in a specific Availability Zone. No capacity reserved. Billing discount No billing discount",
+   "in": [
+    "**no billing discount** by themselves"
+   ]
+  },
+  {
+   "claim": "Dedicated Hosts BYOL",
+   "source": "dedicated",
+   "quote": "They allow you to use your existing per-socket, per-core, or per-VM software licenses",
+   "in": [
+    "for **bring-your-own-license** software licensed per socket/core"
+   ]
+  },
+  {
+   "claim": "Budgets actual and forecasted alerts",
+   "source": "budgets",
+   "quote": "You can choose to be alerted for both actual (after accruing) and forecasted (before accruing) spends",
+   "in": [
+    "**alerts** on actual or forecasted spend"
+   ]
+  },
+  {
+   "claim": "Cost Explorer 13 months",
+   "source": "cost-explorer",
+   "quote": "You can view data for up to the last 13 months",
+   "in": [
+    "up to 13 months back"
+   ]
+  },
+  {
+   "claim": "CUR most comprehensive",
+   "source": "cur",
+   "quote": "contains the most comprehensive set of cost and usage data available",
+   "in": [
+    "the most detailed billing data",
+    "The Cost and Usage Report contains the most comprehensive cost and usage data"
+   ]
+  },
+  {
+   "claim": "Cost allocation tags must be activated",
+   "source": "cost-tags",
+   "quote": "After you activate cost allocation tags, AWS uses the cost allocation tags to organize your resource costs",
+   "in": [
+    "**activate** the tags to split costs"
+   ]
+  },
+  {
+   "claim": "Consolidated billing shares discounts",
+   "source": "consolidated-billing",
+   "quote": "This shares the volume pricing discounts, Reserved Instance discounts, and Savings Plans",
+   "in": [
+    "volume discounts, RIs and Savings Plans shared across accounts"
+   ]
+  },
+  {
+   "claim": "Cross-AZ transfer charged each direction",
+   "source": "dt-charges",
+   "quote": "you're charged for both inbound and outbound traffic in a data transfer within an AWS Region",
+   "in": [
+    "EC2 traffic **across Availability Zones** in the same Region is charged **in each direction**"
+   ]
+  },
+  {
+   "claim": "Intelligent-Tiering: objects under 128 KB not monitored",
+   "source": "s3-classes",
+   "quote": "Objects less than 128KB are not monitored and always stored in the Frequent Access tier",
+   "in": [
+    "Objects under 128 KB aren't monitored"
+   ]
+  },
+  {
+   "claim": "Unanswered scored incorrect, no penalty for guessing",
+   "source": "exam",
+   "quote": "Unanswered questions are scored as incorrect; there is no penalty for guessing",
+   "in": [
+    "Unanswered questions count as wrong, so always answer"
+   ]
+  },
+  {
+   "claim": "DX not encrypted by default",
+   "source": "dx-encryption",
+   "quote": "AWS Direct Connect does not encrypt your traffic that is in transit by default",
+   "in": [
+    "Traffic on DX is **not encrypted by default**",
+    "Direct Connect traffic isn't encrypted by default"
+   ]
+  },
+  {
+   "claim": "MACsec on DX",
+   "source": "dx-macsec",
+   "quote": "MAC Security (MACsec)",
+   "in": [
+    "or MACsec on supported dedicated connections"
+   ]
+  },
+  {
+   "claim": "Shield Standard automatic, no additional cost",
+   "source": "shield-std",
+   "quote": "All AWS customers benefit from the automatic protection of Shield Standard, at no additional",
+   "in": [
+    "**Shield Standard**: automatic, **no extra cost**"
+   ]
+  },
+  {
+   "claim": "Replication needs versioning on both",
+   "source": "s3-repl-req",
+   "quote": "Both source and destination buckets must have versioning enabled",
+   "in": [
+    "require **versioning on source and destination**",
+    "Replication needs versioning on source and destination"
+   ]
+  },
+  {
+   "claim": "Batch Replication for existing objects",
+   "source": "s3-batch-repl",
+   "quote": "Replicating existing objects with Batch Replication",
+   "in": [
+    "use S3 Batch Replication for existing ones"
+   ]
+  },
+  {
+   "claim": "SSE-S3 base encryption",
+   "source": "s3-default-enc",
+   "quote": "Amazon S3 now applies server-side encryption with Amazon S3 managed keys (SSE-S3) as the base level of encryption for every bucket",
+   "in": [
+    "**SSE-S3** is the default"
+   ]
+  },
+  {
+   "claim": "SCPs affect member root",
+   "source": "scp",
+   "quote": "SCPs affect all users and roles in attached accounts, including the root user",
+   "in": [
+    "SCPs affect **every user and role in member accounts, including their root user**"
+   ]
+  },
+  {
+   "claim": "Control Tower control kinds",
+   "source": "control-tower",
+   "quote": "Three kinds of controls exist: preventive , detective , and proactive",
+   "in": [
+    "**preventive** (for example SCPs), **detective** (for example AWS Config rules) and **proactive**"
+   ]
+  },
+  {
+   "claim": "Identity Center rename",
+   "source": "identity-center",
+   "quote": "On July 26, 2022, AWS Single Sign-On was renamed to AWS IAM Identity Center",
+   "in": [
+    "AWS Single Sign-On was renamed IAM Identity Center in 2022"
+   ]
+  },
+  {
+   "claim": "ACM exportable certs",
+   "source": "acm-export",
+   "quote": "exportable public certificates lets you provision, manage, and deploy SSL/TLS certificates anywhere - including Amazon EC2",
+   "in": [
+    "**exportable public certificates** for servers such as EC2"
+   ]
+  },
+  {
+   "claim": "ACM managed renewal",
+   "source": "acm-renewal",
+   "quote": "ACM provides managed renewal for your Amazon-issued SSL/TLS certificates",
+   "in": [
+    "provides **managed renewal**"
+   ]
+  },
+  {
+   "claim": "CloudHSM single-tenant",
+   "source": "cloudhsm",
+   "quote": "We offer HSMs that are standards-compliant, single-tenant",
+   "in": [
+    "**dedicated, single-tenant hardware security modules**"
+   ]
+  },
+  {
+   "claim": "GuardDuty data sources",
+   "source": "guardduty",
+   "quote": "AWS CloudTrail management events, VPC flow logs (from Amazon EC2 instances), and DNS logs",
+   "in": [
+    "analyses CloudTrail, VPC Flow Logs and DNS logs"
+   ]
+  },
+  {
+   "claim": "Macie ML and pattern matching",
+   "source": "macie",
+   "quote": "discovers sensitive data by using machine learning and pattern matching",
+   "in": [
+    "Macie uses machine learning and pattern matching to find sensitive data in S3"
+   ]
+  },
+  {
+   "claim": "ALB Lambda targets",
+   "source": "alb",
+   "quote": "Support for registering Lambda functions as targets",
+   "in": [
+    "targets can be instances, IPs, Lambda functions or containers"
+   ]
+  },
+  {
+   "claim": "API Gateway 429",
+   "source": "apigw-throttle",
+   "quote": "Clients may receive 429 Too Many Requests error responses",
+   "in": [
+    "Throttled clients get HTTP 429"
+   ]
+  },
+  {
+   "claim": "Hibernation root volume encrypted",
+   "source": "hibernate-prereq",
+   "quote": "The root volume must be encrypted",
+   "in": [
+    "**RAM to the encrypted EBS root volume**"
+   ]
+  },
+  {
+   "claim": "Instance store lifetime",
+   "source": "instance-store-life",
+   "quote": "the data does not persist if the instance is stopped, hibernated, or terminated",
+   "in": [
+    "data is lost when the instance is stopped, hibernated or terminated"
+   ]
+  },
+  {
+   "claim": "WAF resources",
+   "source": "waf",
+   "quote": "Amazon CloudFront distribution Amazon API Gateway REST API Application Load Balancer",
+   "in": [
+    "in front of **CloudFront, ALB, API Gateway, AppSync and Cognito user pools**"
+   ]
+  },
+  {
+   "claim": "NAT gateway hourly + per GB",
+   "source": "nat-pricing",
+   "quote": "you are charged for each hour that your NAT gateway is available and each gigabyte of data that it processes",
+   "in": [
+    "billed **per hour** and **per GB processed**",
+    "NAT gateway: billed per hour + per GB processed"
+   ]
+  },
+  {
+   "claim": "Peering cross-AZ data charged",
+   "source": "peering-pricing",
+   "quote": "Charges apply for data transfer over VPC peering connections that cross Availability Zones",
+   "in": [
+    "**VPC peering** (you pay for data that crosses AZs)"
+   ]
+  },
+  {
+   "claim": "Interface endpoints hourly per AZ",
+   "source": "privatelink-pricing",
+   "in": [
+    "billed for each hour in each AZ plus per GB processed",
+    "billed for each hour in each AZ they're provisioned"
+   ],
+   "verified": "2026-12-14",
+   "check": "The PrivateLink pricing page bills interface endpoints for each hour they are provisioned in each Availability Zone, plus data processed."
+  },
+  {
+   "claim": "Transit Gateway attachments and traffic",
+   "source": "tgw",
+   "quote": "You are charged hourly for each attachment on a transit gateway, and you are charged for the amount of traffic processed on the transit gateway",
+   "in": [
+    "charged per attachment-hour and for the traffic it processes"
+   ]
+  },
+  {
+   "claim": "VPN per connection-hour",
+   "source": "vpn",
+   "quote": "You are charged for each VPN connection hour that your VPN connection is provisioned and available",
+   "in": [
+    "billed per VPN connection-hour plus data transfer"
+   ]
+  },
+  {
+   "claim": "EC2 basic 5 min / detailed 1 min",
+   "source": "cw-ec2-metrics",
+   "quote": "If you've enabled detailed monitoring, each default metric data point covers the next minute",
+   "in": [
+    "detailed monitoring** sends them every **1 minute**"
+   ]
+  },
+  {
+   "claim": "CloudWatch Logs kept indefinitely",
+   "source": "cw-logs-retention",
+   "quote": "By default, log data is stored in CloudWatch Logs indefinitely",
+   "in": [
+    "By default log data is kept **indefinitely**"
+   ]
+  },
+  {
+   "claim": "Subscriptions destinations",
+   "source": "cw-subscriptions",
+   "quote": "delivered to other services such as an Amazon Kinesis stream, an Amazon Data Firehose stream, or AWS Lambda",
+   "in": [
+    "stream log events in real time to Kinesis Data Streams, Data Firehose or Lambda"
+   ]
+  },
+  {
+   "claim": "Metric streams near-real-time",
+   "source": "cw-metric-streams",
+   "quote": "continually stream CloudWatch metrics to a destination of your choice, with near-real-time delivery",
+   "in": [
+    "push metrics continuously, with near-real-time delivery"
+   ]
+  },
+  {
+   "claim": "EC2 recovery mechanisms",
+   "source": "ec2-recover",
+   "quote": "simplified automatic recovery and Amazon CloudWatch action based recovery",
+   "in": [
+    "(simplified automatic recovery, or a CloudWatch alarm action)"
+   ]
+  },
+  {
+   "claim": "CloudTrail 90 days event history",
+   "source": "cloudtrail-events",
+   "quote": "immutable record of the past 90 days of management events in an AWS Region",
+   "in": [
+    "keeps the past **90 days of management events** per Region"
+   ]
+  },
+  {
+   "claim": "CloudTrail Insights unusual activity",
+   "source": "cloudtrail-insights",
+   "quote": "identify and respond to unusual activity associated with API call rates and API error rates",
+   "in": [
+    "detects **unusual activity** in API call rates and error rates"
+   ]
+  },
+  {
+   "claim": "Config remediation via SSM Automation",
+   "source": "config-remediation",
+   "quote": "AWS Config applies remediation using AWS Systems Manager Automation documents",
+   "in": [
+    "using **Systems Manager Automation documents**"
+   ]
+  },
+  {
+   "claim": "Contributor Insights top-N",
+   "source": "cw-contributor",
+   "quote": "top-N contributors",
+   "in": [
+    "(top-N contributors, e.g. the IPs generating the most traffic)"
+   ]
+  },
+  {
+   "claim": "Session Manager no ports/bastions/keys",
+   "source": "ssm-session",
+   "quote": "without the need to open inbound ports, maintain bastion hosts, or manage SSH keys",
+   "in": [
+    "**without opening inbound ports, maintaining bastion hosts or managing SSH keys**"
+   ]
+  },
+  {
+   "claim": "Patch Manager",
+   "source": "ssm-patch",
+   "quote": "Patch Manager automates the process of patching managed nodes with both security-related updates and other types of updates",
+   "in": [
+    "automates patching with security and other updates"
+   ]
+  },
+  {
+   "claim": "Run Command",
+   "source": "ssm-run",
+   "quote": "you can remotely and securely manage the configuration of your managed nodes",
+   "in": [
+    "run scripts or commands remotely and securely"
+   ]
+  },
+  {
+   "claim": "Beanstalk worker long-running tasks",
+   "source": "beanstalk-worker",
+   "quote": "A long-running task is anything that substantially increases the time it takes to complete a request, such as processing images or videos, sending email",
+   "in": [
+    "**long-running or background tasks** (image processing, sending email"
+   ]
+  },
+  {
+   "claim": "Trusted Advisor recommendations",
+   "source": "trusted-advisor",
+   "quote": "makes recommendations when opportunities exist to save money, improve system availability and performance, or help close security",
+   "in": [
+    "recommends ways to **save money, improve availability and performance, and close security gaps**"
+   ]
+  },
+  {
+   "claim": "Private hosted zone in VPCs",
+   "source": "r53-private",
+   "quote": "respond to DNS queries for a domain and its subdomains within one or more VPCs",
+   "in": [
+    "answers queries only **from within the VPCs you associate with it**"
+   ]
+  },
+  {
+   "claim": "Calculated health checks",
+   "source": "r53-health",
+   "quote": "health checks that monitor other health checks (calculated health checks)",
+   "in": [
+    "**Calculated** health checks combine the results of other health checks"
+   ]
+  },
+  {
+   "claim": "CloudWatch alarm health checks",
+   "source": "r53-health",
+   "quote": "Health checks that monitor CloudWatch alarms",
+   "in": [
+    "**CloudWatch alarm** health checks follow an alarm's state"
+   ]
+  },
+  {
+   "claim": "Resolver outbound endpoint",
+   "source": "r53-resolver",
+   "quote": "The outbound endpoint forwards the query to the on-premises DNS resolver",
+   "in": [
+    "queries from the VPC for on-premises domains are forwarded **out**"
+   ]
+  },
+  {
+   "claim": "Resolver inbound endpoint",
+   "source": "r53-resolver",
+   "quote": "points queries to dev.example.com to an inbound endpoint",
+   "in": [
+    "on-premises DNS servers forward queries for AWS-hosted names"
+   ]
+  },
+  {
+   "claim": "Access points named endpoints",
+   "source": "s3-access-points",
+   "quote": "Access points are named network endpoints that are attached to a data source",
+   "in": [
+    "named network endpoints attached to a bucket"
+   ]
+  },
+  {
+   "claim": "MRAP global endpoint",
+   "source": "s3-mrap",
+   "quote": "provides a global endpoint that applications can use to fulfill requests from S3 buckets that are located in multiple",
+   "in": [
+    "provide **one global endpoint** for buckets in several Regions"
+   ]
+  },
+  {
+   "claim": "Object Lambda availability",
+   "source": "s3-object-lambda",
+   "quote": "As of November 7th, 2025, S3 Object Lambda is available only to existing customers",
+   "in": [
+    "since November 7, 2025 it is available only to existing customers"
+   ]
+  },
+  {
+   "claim": "CORS definition",
+   "source": "s3-cors",
+   "quote": "defines a way for client web applications that are loaded in one domain to interact with resources in a different domain",
+   "in": [
+    "lets a web page loaded from one domain call resources in another"
+   ]
+  },
+  {
+   "claim": "MFA delete bucket owner",
+   "source": "s3-mfa-delete",
+   "quote": "the bucket owner must include two forms of authentication in any request to delete a version or change the versioning state",
+   "in": [
+    "the **bucket owner** must supply MFA to permanently delete a version or change the versioning state"
+   ]
+  },
+  {
+   "claim": "Vault Lock immutable",
+   "source": "glacier-vault-lock",
+   "quote": "After a Vault Lock policy is locked, the policy can no longer be changed or deleted",
+   "in": [
+    "once locked it **can't be changed or deleted**"
+   ]
+  },
+  {
+   "claim": "Glacier vault service closed",
+   "source": "glacier-vault-lock",
+   "quote": "Amazon Glacier (original standalone vault-based service) is no longer accepting new customers",
+   "in": [
+    "That standalone vault service no longer accepts new customers"
+   ]
+  },
+  {
+   "claim": "Batch Operations on lists",
+   "source": "s3-batch-ops",
+   "quote": "S3 Batch Operations can perform a single operation on lists of Amazon S3 objects that you specify",
+   "in": [
+    "performs one operation on a **list of objects**"
+   ]
+  },
+  {
+   "claim": "Storage Lens org-wide",
+   "source": "s3-storage-lens",
+   "quote": "gain organization-wide visibility into object storage and activity",
+   "in": [
+    "**organization-wide visibility** into storage use and activity"
+   ]
+  },
+  {
+   "claim": "ALB cross-zone always on",
+   "source": "elb",
+   "quote": "With Application Load Balancers, cross-zone load balancing is always enabled at the load balancer level",
+   "in": [
+    "**always on at the load balancer level for ALB**"
+   ]
+  },
+  {
+   "claim": "NLB/GWLB cross-zone off by default",
+   "source": "elb",
+   "quote": "With Network Load Balancers and Gateway Load Balancers, cross-zone load balancing is disabled by default",
+   "in": [
+    "**off by default for NLB and GWLB**",
+    "It's disabled by default for NLB and GWLB"
+   ]
+  },
+  {
+   "claim": "Deregistration delay 300 s",
+   "source": "alb-tg",
+   "quote": "By default, Elastic Load Balancing waits 300 seconds before completing the deregistration process",
+   "in": [
+    "waits **300 seconds by default** for in-flight requests"
+   ]
+  },
+  {
+   "claim": "SNI",
+   "source": "alb-sni",
+   "quote": "Server Name Indication (SNI)",
+   "in": [
+    "using **SNI (Server Name Indication)**"
+   ]
+  },
+  {
+   "claim": "RDS Custom OS access",
+   "source": "rds-custom",
+   "quote": "access and customize your database environment and operating system",
+   "in": [
+    "**access and customize the operating system and database environment**"
+   ]
+  },
+  {
+   "claim": "Aurora cloning copy-on-write",
+   "source": "aurora-clone",
+   "quote": "Aurora uses a copy-on-write protocol to create a clone",
+   "in": [
+    "using **copy-on-write**"
+   ]
+  },
+  {
+   "claim": "Babelfish SQL Server clients",
+   "source": "babelfish",
+   "quote": "accept database connections from SQL Server clients",
+   "in": [
+    "accepts connections from **SQL Server clients**"
+   ]
+  },
+  {
+   "claim": "Timestream time series",
+   "source": "timestream",
+   "quote": "purpose-built time series database",
+   "in": [
+    "| Time-series data (IoT sensors, metrics) | **Amazon Timestream** |"
+   ]
+  },
+  {
+   "claim": "Personalize recommendations",
+   "source": "personalize",
+   "quote": "uses your data to generate item recommendations for your users",
+   "in": [
+    "| Personalized product recommendations | **Amazon Personalize** |"
+   ]
+  },
+  {
+   "claim": "Comprehend Medical PHI",
+   "source": "comprehend-medical",
+   "quote": "medical information such as medical conditions, medications, or Protected Health Information(PHI)",
+   "in": [
+    "| Medical information and PHI in clinical text | **Amazon Comprehend Medical** |"
+   ]
+  },
+  {
+   "claim": "Kendra closed to new customers",
+   "source": "kendra",
+   "quote": "Amazon Kendra is no longer open to new customers",
+   "in": [
+    "**Amazon Kendra** (no longer open to new customers)"
+   ]
+  },
+  {
+   "claim": "Pinpoint end of support",
+   "source": "pinpoint",
+   "quote": "On October 30, 2026, AWS ended support for Amazon Pinpoint",
+   "in": [
+    "reached end of support on October 30, 2026"
+   ]
+  },
+  {
+   "claim": "SnapStart snapshot",
+   "source": "lambda-snapstart",
+   "quote": "Lambda takes a Firecracker MicroVM snapshot of the memory and disk state of the initialized execution environment",
+   "in": [
+    "resuming new execution environments from a snapshot of an already-initialized one"
+   ]
+  },
+  {
+   "claim": "KMS multi-Region keys same ID and material",
+   "source": "kms-multiregion",
+   "quote": "Each set of related multi-Region keys has the same key material and key ID",
+   "in": [
+    "with the **same key ID and key material**"
+   ]
+  },
+  {
+   "claim": "AMI sharing AWS managed key",
+   "source": "ami-share",
+   "quote": "You can’t share AMIs that are backed by snapshots that are encrypted with the default AWS managed key",
+   "in": [
+    "resources encrypted with an AWS managed key can't be shared"
+   ]
+  },
+  {
+   "claim": "Secrets replication",
+   "source": "secrets-multiregion",
+   "quote": "You can replicate your secrets in multiple AWS Regions",
+   "in": [
+    "Secrets can also be **replicated to other Regions**"
+   ]
+  },
+  {
+   "claim": "Tag policies standardize",
+   "source": "tag-policies",
+   "quote": "Tag policies allow you to standardize the tags attached to the AWS resources in your organization's accounts",
+   "in": [
+    "**Tag policies** standardize the tags used on resources"
+   ]
+  },
+  {
+   "claim": "Direct Connect gateway associations",
+   "source": "dx-gateway",
+   "quote": "A Transit Gateway when you have multiple VPCs in the same Region A virtual private gateway",
+   "in": [
+    "reach VPCs in **multiple Regions**, through virtual private gateways or a Transit Gateway"
+   ]
+  },
+  {
+   "claim": "Traffic Mirroring copies traffic",
+   "source": "traffic-mirroring",
+   "quote": "copy network traffic from an elastic network interface",
+   "in": [
+    "**Traffic Mirroring** copies network traffic from elastic network interfaces"
+   ]
+  },
+  {
+   "claim": "FSx Lustre scratch",
+   "source": "fsx-lustre-deploy",
+   "quote": "Scratch file systems are designed for temporary storage and shorter-term processing of data. Data isn't replicated",
+   "in": [
+    "**Scratch** file systems are for temporary data (not replicated"
+   ]
+  },
+  {
+   "claim": "EventBridge schema registry",
+   "source": "eb-schema",
+   "quote": "A schema defines the structure of events",
+   "in": [
+    "stores the structure of events"
+   ]
+  },
+  {
+   "claim": "ENI same AZ, follows instance",
+   "source": "eni",
+   "quote": "attach them to instances that you launch in the same Availability Zone. The attributes of a network interface follow it",
+   "in": [
+    "can be moved to another instance in the same AZ"
+   ]
+  },
+  {
+   "claim": "Additional IPv4 CIDR",
+   "source": "vpc-cidr-add",
+   "quote": "You can optionally associate additional IPv4 CIDR blocks",
+   "in": [
+    "associate an **additional IPv4 CIDR block** with the VPC"
+   ]
+  },
+  {
+   "claim": "Peered SG reference same Region",
+   "source": "peering-sg",
+   "quote": "To reference a security group that is in another AWS account but the same Region",
+   "in": [
+    "reference a security group in the peer VPC (even in another account)"
+   ]
+  },
+  {
+   "claim": "VPN route propagation",
+   "source": "vpn-route-prop",
+   "quote": "You can enable route propagation for your route table to automatically propagate Site-to-Site VPN routes",
+   "in": [
+    "**enable route propagation** in the subnets' route tables"
+   ]
+  },
+  {
+   "claim": "KMS shared request quota",
+   "source": "kms-quotas",
+   "quote": "Cryptographic operations (symmetric) request rate ... 10,000 (shared)",
+   "in": [
+    "for example 10,000 per second for symmetric operations in many Regions"
+   ]
+  },
+  {
+   "claim": "Bucket Keys reduce SSE-KMS cost",
+   "source": "s3-bucket-keys",
+   "quote": "Amazon S3 Bucket Keys reduce the cost of Amazon S3 server-side encryption with AWS Key Management Service (AWS KMS) keys",
+   "in": [
+    "**S3 Bucket Keys**, which reduce the number of KMS requests"
+   ]
+  },
+  {
+   "claim": "S3 event destination permissions",
+   "source": "s3-events-perms",
+   "quote": "Granting permissions to publish event notification messages to a destination",
+   "in": [
+    "S3 can only publish event notifications to an SQS queue, SNS topic or Lambda function if that destination's resource policy"
+   ]
+  },
+  {
+   "claim": "SQS SSE options",
+   "source": "sqs-sse",
+   "quote": "SQS-managed encryption keys (SSE-SQS) or keys managed in the AWS Key Management Service (SSE-KMS)",
+   "in": [
+    "SQS-managed keys (SSE-SQS) or KMS keys (SSE-KMS)"
+   ]
+  },
+  {
+   "claim": "Lambda 50 MB zipped",
+   "source": "lambda-quotas",
+   "quote": "50 MB (zipped, when uploaded through the Lambda API or SDKs)",
+   "in": [
+    "50 MB zipped via API/SDK"
+   ]
+  },
+  {
+   "claim": "Lambda 250 MB unzipped",
+   "source": "lambda-quotas",
+   "quote": "250 MB The maximum size of the contents of a deployment package, including layers and custom runtimes",
+   "in": [
+    "250 MB unzipped including layers"
+   ]
+  },
+  {
+   "claim": "Lambda env vars 4 KB",
+   "source": "lambda-quotas",
+   "quote": "Function environment variables 4 KB",
+   "in": [
+    "| Environment variables | 4 KB in total |"
+   ]
+  },
+  {
+   "claim": "X-Forwarded-For",
+   "source": "alb-xff",
+   "quote": "The X-Forwarded-For request header helps you identify the IP address of a client",
+   "in": [
+    "the client's IP arrives in the **X-Forwarded-For** header"
+   ]
+  },
+  {
+   "claim": "NLB client IP preservation",
+   "source": "nlb-tg",
+   "quote": "client IP preservation",
+   "in": [
+    "can **preserve the client IP**"
+   ]
+  },
+  {
+   "claim": "R53 18% rule",
+   "source": "r53-health-how",
+   "quote": "If more than 18% of health checkers report that an endpoint is healthy, Route 53 considers it healthy",
+   "in": [
+    "healthy when **more than 18%** of checkers report it healthy"
+   ]
+  },
+  {
+   "claim": "R53 2xx/3xx",
+   "source": "r53-health-how",
+   "quote": "the endpoint must respond with an HTTP status code of 2xx or 3xx",
+   "in": [
+    "answers with a **2xx or 3xx** status"
+   ]
+  },
+  {
+   "claim": "R53 10 or 30 seconds",
+   "source": "r53-health-how",
+   "quote": "every 10 seconds or every 30 seconds",
+   "in": [
+    "probe every **30 seconds (or 10 seconds, at extra cost)**"
+   ]
+  },
+  {
+   "claim": "R53 HTTPS doesn't validate certs",
+   "source": "r53-health-how",
+   "quote": "HTTPS health checks don't validate SSL/TLS certificates",
+   "in": [
+    "HTTPS checks don't validate certificates"
+   ]
+  },
+  {
+   "claim": "IAM DB auth",
+   "source": "rds-iam-auth",
+   "quote": "IAM database authentication",
+   "in": [
+    "**IAM database authentication** (MariaDB, MySQL, PostgreSQL)"
+   ]
+  },
+  {
+   "claim": "Stopped RDS still pays storage",
+   "source": "rds-stop",
+   "quote": "While your DB instance is stopped, you are charged for provisioned storage",
+   "in": [
+    "you still pay for provisioned storage and backups"
+   ]
+  },
+  {
+   "claim": "Aurora read replica migration",
+   "source": "aurora-mysql-migrate",
+   "quote": "When the replica lag between the MySQL DB instance and the Aurora MySQL read replica is 0",
+   "in": [
+    "when replica lag reaches 0"
+   ]
+  },
+  {
+   "claim": "Percona XtraBackup to S3",
+   "source": "aurora-xtrabackup",
+   "quote": "Percona XtraBackup",
+   "in": [
+    "**Percona XtraBackup** to S3"
+   ]
+  },
+  {
+   "claim": "DMS Multi-AZ synchronous standby",
+   "source": "dms-multiaz",
+   "quote": "AWS DMS automatically provisions and maintains a synchronous standby",
+   "in": [
+    "keep a synchronous standby in another AZ"
+   ]
+  },
+  {
+   "claim": "ElastiCache AUTH and IAM",
+   "source": "elasticache-auth",
+   "quote": "either via AUTH token or IAM authentication",
+   "in": [
+    "**AUTH token** (a password on top of security groups) and **IAM authentication**"
+   ]
+  },
+  {
+   "claim": "DDB export needs PITR, no RCUs",
+   "source": "ddb-export",
+   "quote": "Exports are asynchronous, they don't consume read capacity units (RCUs)",
+   "in": [
+    "exports **don't consume read capacity**"
+   ]
+  },
+  {
+   "claim": "DDB export PITR required",
+   "source": "ddb-export",
+   "quote": "You need to enable PITR on your table to use the export functionality",
+   "in": [
+    "(PITR must be enabled)"
+   ]
+  },
+  {
+   "claim": "DDB import new table no WCU",
+   "source": "ddb-import",
+   "quote": "Import from Amazon S3 does not consume write capacity on the new table",
+   "in": [
+    "creates a **new table** and **doesn't consume write capacity**"
+   ]
+  },
+  {
+   "claim": "CloudFront VPC origins",
+   "source": "cloudfront-vpc-origins",
+   "quote": "You can use Application Load Balancers (ALBs), Network Load Balancers (NLBs), and EC2 instances in private subnets as VPC origins",
+   "in": [
+    "from ALBs, NLBs or EC2 instances in **private subnets**"
+   ]
+  },
+  {
+   "claim": "Price-capacity-optimized recommended",
+   "source": "spot-fleet-alloc",
+   "quote": "Price capacity optimized (recommended)",
+   "in": [
+    "**price-capacity-optimized (recommended)**"
+   ]
+  },
+  {
+   "claim": "Metric filters",
+   "source": "cw-metric-filters",
+   "quote": "Metric filters define the terms and patterns to look for in log data",
+   "in": [
+    "**Metric filters** turn patterns in log data"
+   ]
+  },
+  {
+   "claim": "Proton support ended October 7, 2026",
+   "source": "proton",
+   "in": [
+    "ended support for Proton on October 7, 2026"
+   ],
+   "verified": "2026-12-14",
+   "check": "The Proton page's end-of-support notice gives October 7, 2026 as the end of support."
+  },
+  {
+   "claim": "Proton: deployed infrastructure remains",
+   "source": "proton",
+   "in": [
+    "infrastructure it deployed stays in place"
+   ],
+   "verified": "2026-12-14",
+   "check": "The same notice says infrastructure deployed through Proton stays in place."
+  },
+  {
+   "claim": "Data Pipeline closed to new customers",
+   "source": "data-pipeline",
+   "quote": "AWS Data Pipeline is no longer available to new customers",
+   "in": [
+    "**no longer available to new customers**; AWS recommends AWS Glue"
+   ]
+  },
+  {
+   "claim": "Application Discovery Service closed; AWS Transform",
+   "source": "app-discovery",
+   "quote": "AWS Application Discovery Service is no longer open to new customers. Alternatively, use AWS Transform",
+   "in": [
+    "AWS points new users to **AWS Transform**"
+   ]
+  },
+  {
+   "claim": "Audit Manager closed to new customers",
+   "source": "audit-manager",
+   "quote": "AWS Audit Manager is no longer open to new customers",
+   "in": [
+    "Audit Manager**: continually collects **evidence**"
+   ]
+  },
+  {
+   "claim": "Security Hub CSPM standards",
+   "source": "security-hub",
+   "quote": "AWS Foundational Security Best Practices (FSBP) standard ... Center for Internet Security (CIS)",
+   "in": [
+    "AWS Foundational Security Best Practices, CIS, PCI DSS and NIST"
+   ]
+  },
+  {
+   "claim": "Security Hub CSPM needs AWS Config",
+   "source": "security-hub",
+   "quote": "You must enable AWS Config and record resources in AWS Config for Security Hub CSPM to generate most control findings",
+   "in": [
+    "Its checks rely on **AWS Config**",
+    "most of its control checks need AWS Config"
+   ]
+  },
+  {
+   "claim": "Artifact: compliance reports and agreements",
+   "source": "artifact",
+   "quote": "AWS Artifact provides on-demand downloads of AWS security and compliance documents",
+   "in": [
+    "**on-demand downloads of AWS security and compliance documents**"
+   ]
+  },
+  {
+   "claim": "Artifact: accept agreements",
+   "source": "artifact",
+   "quote": "review, accept, and track the status of your agreements with AWS",
+   "in": [
+    "Review and accept agreements with AWS"
+   ]
+  },
+  {
+   "claim": "Detective: root cause",
+   "source": "detective",
+   "quote": "quickly identify the root cause of security findings",
+   "in": [
+    "Detective** helps **find the root cause** of a finding"
+   ]
+  },
+  {
+   "claim": "GuardDuty foundational sources",
+   "source": "guardduty-sources",
+   "quote": "AWS CloudTrail management events VPC Flow Logs Route53 Resolver DNS query logs",
+   "in": [
+    "CloudTrail management events, VPC Flow Logs and Route 53 Resolver DNS query logs"
+   ]
+  },
+  {
+   "claim": "GuardDuty independent stream",
+   "source": "guardduty-sources",
+   "quote": "through an independent and duplicated stream of events",
+   "in": [
+    "**independent and duplicated stream**"
+   ]
+  },
+  {
+   "claim": "GuardDuty doesn't manage flow logs",
+   "source": "guardduty-sources",
+   "quote": "GuardDuty doesn't manage your flow logs",
+   "in": [
+    "GuardDuty doesn't manage or store them for you"
+   ]
+  },
+  {
+   "claim": "GuardDuty findings to EventBridge",
+   "source": "guardduty-eventbridge",
+   "quote": "GuardDuty automatically publishes (sends) findings as events to Amazon EventBridge",
+   "in": [
+    "GuardDuty findings are delivered as EventBridge events"
+   ]
+  },
+  {
+   "claim": "Inspector scope",
+   "source": "inspector-what",
+   "quote": "Amazon Inspector discovers and scans Amazon EC2 instances , container images in Amazon ECR , and Lambda functions",
+   "in": [
+    "**EC2 instances, container images in Amazon ECR and Lambda functions**"
+   ]
+  },
+  {
+   "claim": "Firewall Manager protections",
+   "source": "fms",
+   "quote": "AWS WAF, AWS Shield Advanced, Amazon VPC security groups and network ACLs, AWS Network Firewall, and Amazon Route 53 Resolver DNS Firewall",
+   "in": [
+    "**WAF, Shield Advanced, security group, network ACL, Network Firewall and Route 53 Resolver DNS Firewall**"
+   ]
+  },
+  {
+   "claim": "Firewall Manager needs Organizations and Config",
+   "source": "fms-prereq",
+   "quote": "Joining and configuring AWS Organizations for using Firewall Manager ... Enabling AWS Config for using Firewall Manager",
+   "in": [
+    "It needs **AWS Organizations** and **AWS Config**"
+   ]
+  },
+  {
+   "claim": "CloudTrail integrity: SHA-256 + RSA",
+   "source": "ct-integrity",
+   "quote": "SHA-256 for hashing and SHA-256 with RSA for digital signing",
+   "in": [
+    "uses SHA-256 hashing and RSA signing"
+   ]
+  },
+  {
+   "claim": "EBS encryption by default is Region-specific",
+   "source": "ebs-default-enc",
+   "quote": "Encryption by default is a Region-specific setting",
+   "in": [
+    "**per-Region account setting**"
+   ]
+  },
+  {
+   "claim": "EBS encryption by default: no effect on existing",
+   "source": "ebs-default-enc",
+   "quote": "Encryption by default has no effect on existing EBS volumes or snapshots",
+   "in": [
+    "leaves existing volumes as they are"
+   ]
+  },
+  {
+   "claim": "RDS: can't modify to turn on encryption",
+   "source": "rds-enc",
+   "quote": "You can't modify an existing DB instance to turn on encryption",
+   "in": [
+    "You **can't modify** a running instance to turn on encryption at rest"
+   ]
+  },
+  {
+   "claim": "RDS: blue/green minimizes downtime",
+   "source": "rds-enc",
+   "quote": "Blue/green deployment ... minimizes downtime",
+   "in": [
+    "use a **blue/green deployment** to minimize downtime"
+   ],
+   "gap": 400
+  },
+  {
+   "claim": "RDS: encrypted replica same Region",
+   "source": "rds-enc",
+   "quote": "An encrypted read replica of an unencrypted DB instance must be in the same AWS Region as the source",
+   "in": [
+    "**encrypted read replica in the same Region and promote it**",
+    "An encrypted replica of an unencrypted source must be in its Region"
+   ]
+  },
+  {
+   "claim": "RDS: snapshot copy can enable encryption",
+   "source": "rds-snap-copy",
+   "quote": "Choose Enable Encryption if the DB snapshot isn't encrypted but you want to encrypt the copy",
+   "in": [
+    "Take a snapshot, copy it with encryption enabled"
+   ]
+  },
+  {
+   "claim": "IMDSv2 session-oriented",
+   "source": "imdsv2",
+   "quote": "IMDSv2 uses session-oriented requests",
+   "in": [
+    "**session-oriented requests with a token**"
+   ]
+  },
+  {
+   "claim": "IMDSv2 defense in depth",
+   "source": "imdsv2",
+   "quote": "Add defense in depth against open firewalls, reverse proxies, and SSRF vulnerabilities",
+   "in": [
+    "defense in depth against open firewalls, reverse proxies and server-side request forgery"
+   ]
+  },
+  {
+   "claim": "IMDSv2 required: IMDSv1 doesn't work",
+   "source": "imds-retrieval",
+   "quote": "If IMDSv2 is required, IMDSv1 does not work",
+   "in": [
+    "IMDSv1 calls fail"
+   ]
+  },
+  {
+   "claim": "ABAC: attributes are tags",
+   "source": "abac",
+   "quote": "AWS calls these attributes tags",
+   "in": [
+    "(AWS calls the attributes tags)"
+   ]
+  },
+  {
+   "claim": "Instance Connect: IAM + CloudTrail",
+   "source": "instance-connect",
+   "quote": "you use AWS Identity and Access Management (IAM) policies and principals to control SSH access",
+   "in": [
+    "SSH controlled by **IAM policies**"
+   ]
+  },
+  {
+   "claim": "Instance Connect logs to CloudTrail",
+   "source": "instance-connect",
+   "quote": "All connection requests using EC2 Instance Connect are logged to AWS CloudTrail",
+   "in": [
+    "every connection logged in CloudTrail"
+   ]
+  },
+  {
+   "claim": "EKS Distro used by EKS",
+   "source": "eks-options",
+   "quote": "Amazon EKS Distro is the AWS distribution of the underlying Kubernetes components that power all Amazon EKS offerings",
+   "in": [
+    "Kubernetes distribution **used by Amazon EKS**"
+   ]
+  },
+  {
+   "claim": "EKS Anywhere air-gapped; Hybrid Nodes",
+   "source": "eks-options",
+   "quote": "Amazon EKS Hybrid Nodes on your own infrastructure, or you can use Amazon EKS Anywhere for self-contained air-gapped environments",
+   "in": [
+    "including **air-gapped** environments"
+   ]
+  },
+  {
+   "claim": "ECS Anywhere external instances",
+   "source": "ecs-anywhere",
+   "quote": "Amazon ECS Anywhere provides support for registering an external instance such as an on-premises server or virtual machine",
+   "in": [
+    "registers **external instances** (on-premises servers or VMs)"
+   ]
+  },
+  {
+   "claim": "License Manager tracking units",
+   "source": "license-manager",
+   "quote": "licensed based on virtual cores (vCPUs), physical cores, sockets, or number of machines",
+   "in": [
+    "**vCPUs, physical cores, sockets or number of machines**"
+   ]
+  },
+  {
+   "claim": "License Manager vendors",
+   "source": "license-manager",
+   "quote": "Microsoft, SAP, Oracle, and IBM",
+   "in": [
+    "**Microsoft, SAP, Oracle and IBM**"
+   ]
+  },
+  {
+   "claim": "Managed Prometheus definition",
+   "source": "amp",
+   "quote": "a serverless, Prometheus-compatible monitoring service for container metrics",
+   "in": [
+    "**serverless, Prometheus-compatible monitoring service for container metrics**"
+   ]
+  },
+  {
+   "claim": "Managed Prometheus uses PromQL",
+   "source": "amp",
+   "quote": "the same open-source Prometheus data model and PromQL query language",
+   "in": [
+    "**PromQL** query language"
+   ]
+  },
+  {
+   "claim": "Managed Grafana data sources",
+   "source": "grafana",
+   "quote": "Amazon CloudWatch, Amazon OpenSearch Service, AWS X-Ray, AWS IoT SiteWise, Amazon Timestream, and Amazon Managed Service for Prometheus",
+   "in": [
+    "CloudWatch, OpenSearch Service, X-Ray, Timestream and Managed Service for Prometheus"
+   ]
+  },
+  {
+   "claim": "Service Catalog: approved catalogs",
+   "source": "service-catalog",
+   "quote": "create and manage catalogs of IT services that are approved for AWS",
+   "in": [
+    "**catalogs of IT services approved for use on AWS**"
+   ]
+  },
+  {
+   "claim": "Service Catalog launch constraint role",
+   "source": "sc-launch",
+   "quote": "A launch constraint specifies the AWS Identity and Access Management (IAM) role that AWS Service Catalog assumes",
+   "in": [
+    "names the **IAM role that Service Catalog assumes**"
+   ]
+  },
+  {
+   "claim": "No launch constraint: own credentials",
+   "source": "sc-launch",
+   "quote": "Without a launch constraint, end users must launch and manage products using their own IAM credentials",
+   "in": [
+    "Without a launch constraint, users launch with their own credentials"
+   ]
+  },
+  {
+   "claim": "Health events via EventBridge",
+   "source": "health",
+   "quote": "All AWS customers can receive AWS Health events through Amazon EventBridge at no additional cost",
+   "in": [
+    "all customers can receive them through EventBridge at no extra cost"
+   ]
+  },
+  {
+   "claim": "Health Service health page public",
+   "source": "health-dashboard",
+   "quote": "You don't need to sign in or have an AWS account to access the AWS Health Dashboard",
+   "in": [
+    "viewable without signing in"
+   ]
+  },
+  {
+   "claim": "Data Exchange third-party data sets",
+   "source": "data-exchange",
+   "quote": "subscribe to new third-party data sets available through AWS Data Exchange",
+   "in": [
+    "**subscribe to third-party data sets**"
+   ]
+  },
+  {
+   "claim": "SAR find, deploy, publish",
+   "source": "sar",
+   "quote": "quickly find, deploy, and publish serverless applications",
+   "in": [
+    "find, deploy and **publish serverless applications**"
+   ]
+  },
+  {
+   "claim": "AppFlow SaaS integration",
+   "source": "appflow",
+   "quote": "fully-managed integration service that enables you to securely exchange data between software as a service (SaaS) applications, such as Salesforce",
+   "in": [
+    "moves data between SaaS applications such as Salesforce and AWS services"
+   ]
+  },
+  {
+   "claim": "User data first boot only",
+   "source": "user-data",
+   "quote": "user data scripts and cloud-init directives run only during the boot cycle when you first launch an instance",
+   "in": [
+    "run **only during the first boot** by default"
+   ]
+  },
+  {
+   "claim": "Image Builder automates images",
+   "source": "image-builder",
+   "quote": "automate the creation, management, and deployment of customized, secure, and up-to-date server images",
+   "in": [
+    "**EC2 Image Builder** automates building"
+   ]
+  },
+  {
+   "claim": "EFA OS-bypass",
+   "source": "efa",
+   "quote": "built-in OS-bypass",
+   "in": [
+    "OS-bypass"
+   ]
+  },
+  {
+   "claim": "Burstable unlimited flat rate",
+   "source": "burstable-unlimited",
+   "quote": "If the average CPU usage over a 24-hour period exceeds the baseline, the instance is billed for the additional usage at a flat additional rate per vCPU-hour",
+   "in": [
+    "**flat additional rate per vCPU-hour**"
+   ]
+  },
+  {
+   "claim": "Stopped instance not charged",
+   "source": "ec2-states",
+   "quote": "You are not charged for usage or data transfer fees for your instance when it is stopped",
+   "in": [
+    "A **stopped** instance isn't charged for usage"
+   ]
+  },
+  {
+   "claim": "Stop/start: instance store lost",
+   "source": "ec2-states",
+   "quote": "When you stop and start your instance, you lose any data on the instance store volumes",
+   "in": [
+    "instance store data is lost"
+   ]
+  },
+  {
+   "claim": "Instance type changed while stopped",
+   "source": "ec2-states",
+   "quote": "While your instance is in the stopped state, you can modify certain attributes of the instance, including the instance type",
+   "in": [
+    "The instance type is one of the attributes you can change while the instance is stopped"
+   ]
+  },
+  {
+   "claim": "Public IP released on stop",
+   "source": "ec2-public-ip",
+   "quote": "We release the public IP address when the instance is stopped, hibernated, or terminated",
+   "in": [
+    "the public IPv4 address changes (Elastic IPs stay)"
+   ]
+  },
+  {
+   "claim": "Pricing Calculator estimates",
+   "source": "pricing-calculator",
+   "quote": "AWS Pricing Calculator is a free web-based planning tool that you can use to create cost estimates",
+   "in": [
+    "free tool to **estimate costs before building**"
+   ]
+  },
+  {
+   "claim": "Lambda arm64 price-performance",
+   "source": "lambda-arch",
+   "quote": "can achieve significantly better price and performance than the equivalent function running on x86_64 architecture",
+   "in": [
+    "**arm64** (Graviton) can also get significantly better price and performance"
+   ]
+  },
+  {
+   "claim": "Savings Plans recommendations from past usage",
+   "source": "sp-recommend",
+   "quote": "AWS provides customized Savings Plans recommendations based on your past usage",
+   "in": [
+    "customized Savings Plans recommendations based on your past usage"
+   ]
+  },
+  {
+   "claim": "Elastic IPs charged in use or idle",
+   "source": "eip",
+   "quote": "There is a charge for all Elastic IP addresses whether they are in use ... or idle",
+   "in": [
+    "**in use or idle**"
+   ]
+  },
+  {
+   "claim": "Egress-only IGW",
+   "source": "egress-only",
+   "quote": "allows outbound communication over IPv6 from instances in your VPC to the internet, and prevents the internet from initiating an IPv6 connection",
+   "in": [
+    "allows outbound IPv6 traffic and prevents the internet from initiating IPv6 connections"
+   ]
+  },
+  {
+   "claim": "Cross-account KMS needs both policies",
+   "source": "kms-cross-account",
+   "quote": "principals in the external account also need IAM policies that allow them to use the KMS key",
+   "in": [
+    "**Cross-account use needs both sides**"
+   ]
+  },
+  {
+   "claim": "Endpoint policy doesn't override",
+   "source": "endpoint-policy",
+   "quote": "An endpoint policy does not override or replace identity-based policies or resource-based policies",
+   "in": [
+    "it doesn't replace identity or bucket policies"
+   ]
+  },
+  {
+   "claim": "SG reference covers members",
+   "source": "sg-rules",
+   "quote": "can receive inbound traffic from the private IP addresses from the network interfaces for the EC2 instances associated with the referenced security group",
+   "in": [
+    "allows traffic from the private IPs of all network interfaces associated with that group"
+   ]
+  },
+  {
+   "claim": "Client VPN OpenVPN",
+   "source": "client-vpn",
+   "quote": "AWS Client VPN is a managed client-based VPN service",
+   "in": [
+    "Client VPN is a managed client-based VPN"
+   ]
+  },
+  {
+   "claim": "Identity pools: guests",
+   "source": "cognito-identity",
+   "quote": "Identity pools generate temporary AWS credentials for the users of your app, whether they've signed in or you haven't identified them yet",
+   "in": [
+    "including guests not yet identified, for temporary AWS credentials"
+   ]
+  },
+  {
+   "claim": "Session Manager via PrivateLink",
+   "source": "ssm-session",
+   "quote": "set up VPC Endpoints for Systems Manager using AWS PrivateLink",
+   "in": [
+    "interface VPC endpoints for Systems Manager provide that path"
+   ]
+  },
+  {
+   "claim": "Storage Lens organization-wide",
+   "source": "s3-storage-lens",
+   "quote": "gain organization-wide visibility into object storage and activity",
+   "in": [
+    "organization-wide visibility of object storage and activity"
+   ]
+  },
+  {
+   "claim": "Intelligent-Tiering <128 KB not monitored",
+   "source": "s3-classes",
+   "quote": "If the size of an object is less than 128 KB, it is not monitored and not eligible for auto-tiering",
+   "in": [
+    "Intelligent-Tiering doesn't monitor objects smaller than 128 KB"
+   ]
+  },
+  {
+   "claim": "FSx for Lustre links to S3",
+   "source": "fsx-lustre",
+   "quote": "You can link FSx for Lustre file systems to data repositories on Amazon S3",
+   "in": [
+    "links to an S3 data repository"
+   ]
+  },
+  {
+   "claim": "Lambda in public subnet gets no public IP",
+   "source": "lambda-vpc",
+   "quote": "Connecting a function to a public subnet doesn't give it internet access or a public IP address",
+   "in": [
+    "Lambda functions in a VPC don't get public IPs"
+   ]
+  },
+  {
+   "claim": "KVS streams live video for analytics",
+   "source": "kvs",
+   "quote": "stream live video from devices to the AWS Cloud, or build applications for real-time video processing or batch-oriented video analytics",
+   "in": [
+    "stream live video from devices to AWS and build real-time or batch video analytics"
+   ]
+  },
+  {
+   "claim": "Device Farm real devices",
+   "source": "device-farm",
+   "quote": "test and interact with your Android, iOS, and web apps on real, physical phones and tablets",
+   "in": [
+    "on real, physical phones and tablets"
+   ]
+  },
+  {
+   "claim": "All public IPv4 addresses charged",
+   "source": "eip",
+   "quote": "AWS charges for all public IPv4 addresses, including public IPv4 addresses associated with running instances and Elastic IP addresses",
+   "in": [
+    "Every public IPv4 address, **in use or idle**"
+   ]
+  },
+  {
+   "claim": "Interface endpoints: hourly + data processing",
+   "source": "interface-endpoint",
+   "quote": "You are billed for hourly usage and data processing charges",
+   "in": [
+    "billed for each hour in each AZ plus per GB processed"
+   ]
+  }
+ ],
+ "manual_sources": {
+  "exam-page": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+  "privatelink-pricing": "https://aws.amazon.com/privatelink/pricing/",
+  "proton": "https://aws.amazon.com/proton/"
+ }
+}

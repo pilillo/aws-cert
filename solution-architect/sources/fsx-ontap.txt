@@ -1,0 +1,81 @@
+# https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html fetched 2026-12-14
+What is Amazon FSx for NetApp ONTAP? - FSx for ONTAP
+View a markdown version of this page What is Amazon FSx for NetApp ONTAP? - FSx for ONTAP Documentation Amazon FSx ONTAP User Guide Features of FSx for ONTAP Security and data protection Monitoring tools Pricing for FSx for ONTAP FSx for ONTAP on AWS re:Post Are you a first-time Amazon FSx user?
+§ What is Amazon FSx for NetApp ONTAP?
+Amazon FSx for NetApp ONTAP is a fully managed service that provides highly reliable, scalable,
+high-performing, and feature-rich file storage built on NetApp's popular ONTAP file system.
+FSx for ONTAP combines the familiar features, performance, capabilities, and API operations of
+NetApp file systems with the agility, scalability, and simplicity of a fully managed
+AWS service. FSx for ONTAP provides feature-rich, fast, and flexible shared file storage that’s broadly
+accessible from Linux, Windows, and macOS compute instances running in AWS or on premises.
+FSx for ONTAP offers high-performance solid state drive (SSD) storage with submillisecond
+latencies. With FSx for ONTAP, you can achieve SSD levels of performance for your workload while
+paying for SSD storage for only a small fraction of your data. Managing your data with FSx for ONTAP is easier because you can snapshot, clone, and replicate
+your files with the click of a button. In addition, FSx for ONTAP automatically tiers your data to
+lower-cost, elastic storage, lessening the need for you to provision or manage capacity. FSx for ONTAP also provides highly available and durable storage with fully managed backups and
+support for cross-Region disaster recovery. To make it easier to protect and secure your data,
+FSx for ONTAP supports popular data security and antivirus applications. For customers who use NetApp ONTAP on-premises, FSx for ONTAP is an ideal solution to migrate,
+back up, or burst your file-based applications from on-premises to AWS without the need to
+change your application code or how you manage your data. As a fully managed service, FSx for ONTAP makes it easier to launch and scale reliable,
+high-performing, and secure shared file storage in the cloud. With FSx for ONTAP, you no longer
+have to worry about:
+Setting up and provisioning file servers and storage volumes
+Replicating data
+Installing and patching file server software
+Detecting and addressing hardware failures
+Managing failover and failback
+Manually performing backups
+FSx for ONTAP also provides rich integration with other AWS services, such as AWS Identity and Access Management
+(IAM), Amazon WorkSpaces, AWS Key Management Service (AWS KMS), and AWS CloudTrail.
+§ Topics
+Features of FSx for ONTAP Security and data protection Monitoring tools Pricing for FSx for ONTAP FSx for ONTAP on AWS re:Post Are you a first-time Amazon FSx user?
+§ Features of FSx for ONTAP
+With FSx for ONTAP, you get a fully managed file storage solution with:
+Support for petabyte-scale datasets in a single namespace Up to tens of gigabytes per second (GBps) of throughput per file system Multi-protocol access to data using the Network File System (NFS), Server Message Block (SMB),
+Internet Small Computer Systems Interface (iSCSI), and Non-Volatile Memory Express (NVMe) protocols
+Highly available and durable Multi-AZ and Single-AZ deployment options
+Automatic data-tiering that reduces storage costs by automatically transitioning infrequently
+accessed data to a lower-cost storage tier based on your access patterns Data compression, deduplication, and compaction to reduce your storage consumption Support for two network type options , IPv4-only and dual-stack
+(which supports both IPv4 and IPv6), to access and manage your file system Support for NetApp's SnapMirror replication feature Support for NetApp's FlexCache on-premises caching solution Support for access and management using native AWS or NetApp tools and API operations
+AWS Management Console, AWS Command Line Interface (AWS CLI), and SDKs NetApp ONTAP CLI, REST API, and NetApp Console
+§ Security and data protection
+The shared responsibility model is employed as it relates to Security in Amazon FSx for NetApp ONTAP .
+Amazon FSx provides multiple levels of security and compliance to facilitate protecting your
+data.
+FSx for ONTAP supports the following data protection, security, and access control features:
+Encrypting data at rest for file system data and backups using AWS KMS keys Encrypting data in transit using:
+SMB Kerberos IPSEC Nitro-based encryption
+On-demand antivirus scanning Authentication and authorization using Microsoft Active Directory File access auditing NetAppSnapLock WORM with Compliance and Enterprise retention modes
+For more information, see Data protection in Amazon FSx for NetApp ONTAP and Protecting your data .
+Additionally, Amazon FSx protects your data with highly durable file system backups.
+Amazon FSx performs automatic daily backups, and you can take additional backups at any
+point. For more information, see Protecting your data .
+§ Monitoring tools
+Monitoring tools include CloudWatch , CloudTrail ,
+ONTAP EMS events ,
+NetApp Data Infrastructure Insights , and
+NetApp Harvest .
+§ Pricing for FSx for ONTAP
+You are billed for file systems based on the following categories:
+SSD storage capacity (per gigabyte-month, or GB-month)
+SSD IOPS that you provision above three IOPS/GB (per IOPS-month)
+Throughput capacity (per megabytes per second [MBps]-month)
+Capacity pool storage consumption (per GB-month)
+Capacity pool requests (per read and write)
+Backup storage consumption (per GB-month)
+For more information about pricing and fees associated with the service, see Amazon FSx for NetApp ONTAP pricing .
+§ FSx for ONTAP on AWS re:Post
+If you encounter issues while using Amazon FSx, use
+AWS re:Post
+to get answers to your FSx for ONTAP questions.
+§ Are you a first-time Amazon FSx user?
+If you're a first-time user of Amazon FSx, we recommend that you read the following sections in
+order:
+If you're new to AWS, see Setting up FSx for ONTAP to set up
+an AWS account.
+If you're ready to create your first Amazon FSx file system, follow the instructions in Getting started with Amazon FSx for NetApp ONTAP .
+For information about performance, see
+Amazon FSx for NetApp ONTAP performance .
+For Amazon FSx security details, see Security in Amazon FSx for NetApp ONTAP .
+For information about the Amazon FSx API, see the Amazon FSx API Reference .
+Document Conventions How it works Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

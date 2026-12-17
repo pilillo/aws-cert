@@ -1,0 +1,24 @@
+# https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpn-attachments.html fetched 2026-12-14
+AWS Site-to-Site VPN attachments in AWS Transit Gateway - Amazon VPC
+View a markdown version of this page AWS Site-to-Site VPN attachments in AWS Transit Gateway - Amazon VPC Documentation Amazon VPC AWS Transit Gateway
+§ AWS Site-to-Site VPN attachments in AWS Transit Gateway
+You can connect a Site-to-Site VPN attachment to a transit gateway in AWS Transit Gateway, allowing you to connect
+your VPCs and on-premises networks. Both dynamic and static routes are supported, as well as
+IPv4 and IPv6. Requirements
+Attaching a VPN connection to your transit gateway requires that you specify the VPN
+customer gateway, which have specific device requirements. Before creating a Site-to-Site VPN
+attachment, review the customer gateway requirements to ensure that your gateway is
+set up correctly. For more information about these requirements, including example
+gateway configuration files, see
+Requirements for your Site-to-Site VPN customer gateway device in the AWS Site-to-Site VPN User
+Guide .
+For static VPNs, you'll also need to first add the static routes to the transit gateway
+route table. Static routes in a transit gateway route table that target a VPN
+attachment are not filtered by the Site-to-Site VPN as this might allow
+unintended outbound traffic flow when using a BGP-based VPN. For the steps to
+add a static route to a transit gateway route table, see Create a static route .
+You can create, view, or delete a transit gateway Site-to-Site VPN attachment using either the Amazon VPC
+console or using the AWS CLI.
+§ Tasks
+Create a transit gateway attachment to a VPN View a VPN attachment Delete a VPN attachment Document Conventions Delete a transit gateway SSE connect
+attachment Create a transit gateway attachment to a VPN Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

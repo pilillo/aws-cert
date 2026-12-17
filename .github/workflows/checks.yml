@@ -1,0 +1,32 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"        # Mondays: download the official sources again
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Install smoke-test dependencies
+        run: npm install --prefix /tmp/t jsdom marked@12.0.2 --silent
+      - name: Check every course
+        run: |
+          set -e
+          for c in $(dirname $(ls */course.json)); do
+            echo "::group::$c"
+            python3 tools/check_facts.py "$c"
+            if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              python3 tools/check_facts.py "$c" --fetch
+            fi
+            python3 tools/build.py "$c" --template tools/template.html
+            git diff --exit-code "$c/index.html" || (echo "$c/index.html is out of date: run build.py and commit it" && exit 1)
+            NODE_PATH=/tmp/t/node_modules node tools/smoke_test.js "$c"
+            echo "::endgroup::"
+          done
