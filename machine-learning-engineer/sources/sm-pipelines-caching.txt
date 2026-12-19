@@ -1,0 +1,31 @@
+# https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-caching.html fetched 2026-12-19
+Caching pipeline steps - Amazon SageMaker AI
+View a markdown version of this page Caching pipeline steps - Amazon SageMaker AI Documentation Amazon SageMaker Developer Guide
+§ Caching pipeline steps
+In Amazon SageMaker Pipelines, you can use step caching to save time and resources when rerunning pipelines.
+Step caching reuses the output of a previous successful run of a step (instead of recomputing it) when
+the step has the same configuration and inputs. This helps you achieve consistent results across
+pipeline reruns with identical parameters. The following topic shows you how to configure and turn
+on step caching for your pipelines. When you use step signature caching, Pipelines tries to find a previous run of your current
+pipeline step with the same values for certain attributes. If found, Pipelines propagates the
+outputs from the previous run rather than recomputing the step. The attributes checked are
+specific to the step type, and are listed in Default cache key attributes by pipeline step type . You must opt in to step caching — it is off by default. When you turn on step caching, you
+must also define a timeout. This timeout defines how old a previous run can be to remain a
+candidate for reuse. Step caching only considers successful runs — it never reuses failed runs.
+When multiple successful runs exist within the timeout period, Pipelines uses the
+result for the most recent successful run. If no successful runs match in the timeout period,
+Pipelines reruns the step. If the executor finds a previous run that meets the criteria but is
+still in progress, both steps continue running and update the cache if they're
+successful. Step caching is only scoped for individual pipelines, so you can’t reuse a step from another
+pipeline even if there is a step signature match. Step caching is available for the following step types:
+Processing
+Training
+Tuning
+AutoML
+Transform
+ClarifyCheck
+QualityCheck
+EMR
+Athena
+§ Topics
+Turn on step caching Turn off step caching Default cache key attributes by pipeline step type Cached data access control Document Conventions Pass Data Between Steps Turn on step caching Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

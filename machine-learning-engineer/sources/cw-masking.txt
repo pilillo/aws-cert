@@ -1,0 +1,33 @@
+# https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html fetched 2026-12-19
+Help protect sensitive log data with masking - Amazon CloudWatch Logs
+View a markdown version of this page Help protect sensitive log data with masking - Amazon CloudWatch Logs Documentation Amazon CloudWatch User Guide
+§ Help protect sensitive log data with masking
+You can help safeguard sensitive data that's ingested by CloudWatch Logs by using log group data protection policies . These policies
+let you audit and mask sensitive data that appears in log events ingested by the log groups in your account. When you create a data protection policy, then by default, sensitive data that
+matches the data identifiers you've selected is masked at all egress points, including CloudWatch Logs Insights, metric filters,
+and subscription filters. Only users who have the logs:Unmask IAM permission
+can view unmasked data. You can create a data protection policy for all log groups in your account,
+and you can also create a data protection policies for individual log groups. When you create a policy for your entire account,
+it applies to both existing log groups and log groups that are created in the future. If you create a data protection policy
+for your entire account and you also create a policy for a single log group, both policies apply to that log group. All
+managed data identifiers that are specified in either policy are audited and masked in that log group. Note Masking sensitive data is supported for log groups in both the Standard and Essentials (formerly Infrequent Access) log classes.
+For more information
+about log classes, see Log classes . Each log group can have only one log group-level data protection policy, but that policy can specify many
+managed data identifiers to audit and mask. The limit for a data protection policy is 30,720 characters. Important Sensitive data is detected and masked when it is ingested into the log group. When you set a
+data protection policy, log events ingested to the log group before that time are not masked. CloudWatch Logs supports many managed data identifiers , which offer preconfigured data types
+you can select to protect financial data, personal health information (PHI), and personally identifiable
+information (PII). CloudWatch Logs data protection allows you to leverage pattern matching and machine learning models to
+detect sensitive data. For some types of managed data identifiers, the detection depends on also finding certain keywords in
+proximity with the sensitive data. You can also use custom data identifiers to create data identifiers tailored to your specific use case. A metric is emitted to CloudWatch when sensitive data is detected that matches the data identifiers you select.
+This is the LogEventsWithFindings metric and it is emitted in the AWS/Logs
+namespace. You can use this metric to create CloudWatch alarms, and you can visualize it in graphs and dashboards.
+Metrics emitted by data protection are vended metrics and are free of charge. For more information
+about metrics that CloudWatch Logs sends to CloudWatch, see
+Monitoring with CloudWatch metrics . Each managed data identifier is designed to detect a specific type of sensitive data,
+such as credit card numbers, AWS secret access keys, or passport numbers for a
+particular country or region. When you create a data protection policy, you can
+configure it to use these identifiers to analyze logs ingested by the log group, and
+take actions when they are detected. CloudWatch Logs data protection can detect the following categories of sensitive data by using managed data identifiers:
+Credentials, such as private keys or AWS secret access keys Financial information, such as credit card numbers Personally Identifiable Information (PII) such as driver’s licenses or social security numbers Protected Health Information (PHI) such as health insurance or medical identification numbers Device identifiers, such as IP addresses or MAC addresses For details about the types of data that you can protect, see Types of data that you can protect .
+§ Contents
+Understanding data protection policies What are data protection policies? How is the data protection policy structured? JSON properties for the data protection policy JSON properties for a policy statement JSON properties for a policy statement operation IAM permissions required to create or work with a data protection policy Permissions required for account-level data protection policies Permissions required for data protection policies for a single log group Sample data protection policy Create an account-wide data protection policy Console AWS CLI Data protection policy syntax for AWS CLI or API operations Create a data protection policy for a single log group Console AWS CLI Data protection policy syntax for AWS CLI or API operations View unmasked data Audit findings reports Required key policy to send audit findings to an bucket protected by AWS KMS Types of data that you can protect CloudWatch Logs managed data identifiers for sensitive data types Credentials Data identifier ARNs for credential data types Device identifiers Data identifier ARNs for device data types Financial information Data identifier ARNs for financial data types Protected health information (PHI) Data identifier ARNs for protected health information data types (PHI) Personally identifiable information (PII) Keywords for driver’s license identification numbers Keywords for national identification numbers Keywords for passport numbers Keywords for taxpayer identification and reference numbers Data identifier ARNs for personally identifiable information (PII) Custom data identifiers What are custom data identifiers? Custom data identifier constraints Using custom data identifiers in the console Using custom data identifiers in your data protection policy Document Conventions Encrypt log data using AWS KMS Understanding data protection policies Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

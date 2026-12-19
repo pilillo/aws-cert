@@ -1,0 +1,2277 @@
+{
+ "sources": {
+  "exam": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html",
+  "exam-d1": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain1.html",
+  "exam-d2": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain2.html",
+  "exam-d3": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html",
+  "exam-d4": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain4.html",
+  "exam-scope": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-in-scope-services.html",
+  "exam-compare": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html",
+  "sm-clarify-availability-change": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+  "sm-debugger-availability-change": "https://docs.aws.amazon.com/sagemaker/latest/dg/debugger-availability-change.html",
+  "sm-model-monitor-availability-change": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+  "sm-model-access-training-data": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-access-training-data.html",
+  "sm-feature-store-concepts": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-concepts.html",
+  "sm-feature-store-storage-configurations-online-store": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-storage-configurations-online-store.html",
+  "sm-feature-store-storage-configurations-offline-store": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-storage-configurations-offline-store.html",
+  "sm-feature-store-time-to-live": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-time-to-live.html",
+  "sm-feature-store-ingest-data": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-ingest-data.html",
+  "sm-feature-store-create-a-dataset": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-create-a-dataset.html",
+  "sm-canvas-data-prep": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-data-prep.html",
+  "sm-canvas-transform": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-transform.html",
+  "sm-processing-job": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html",
+  "sm-xgboost": "https://docs.aws.amazon.com/sagemaker/latest/dg/xgboost.html",
+  "sm-k-means": "https://docs.aws.amazon.com/sagemaker/latest/dg/k-means.html",
+  "sm-semantic-segmentation": "https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation.html",
+  "sm-randomcutforest": "https://docs.aws.amazon.com/sagemaker/latest/dg/randomcutforest.html",
+  "sm-pca": "https://docs.aws.amazon.com/sagemaker/latest/dg/pca.html",
+  "sm-deepar": "https://docs.aws.amazon.com/sagemaker/latest/dg/deepar.html",
+  "sm-lda": "https://docs.aws.amazon.com/sagemaker/latest/dg/lda.html",
+  "sm-docker-containers": "https://docs.aws.amazon.com/sagemaker/latest/dg/docker-containers.html",
+  "sm-your-algorithms-inference-code": "https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html",
+  "sm-automatic-model-tuning-how-it-works": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html",
+  "sm-automatic-model-tuning-warm-start": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-warm-start.html",
+  "sm-automatic-model-tuning-considerations": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-considerations.html",
+  "sm-model-managed-spot-training": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html",
+  "sm-distributed-training-strategies": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training-strategies.html",
+  "sm-train-warm-pools": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-warm-pools.html",
+  "sm-sagemaker-hyperpod": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod.html",
+  "sm-clarify-bias-metric-class-imbalance": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-bias-metric-class-imbalance.html",
+  "sm-clarify-data-bias-metric-true-label-imbalance": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-data-bias-metric-true-label-imbalance.html",
+  "sm-clarify-measure-post-training-bias": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+  "sm-clarify-model-explainability": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html",
+  "sm-mlflow-track-experiments-model-registration": "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-track-experiments-model-registration.html",
+  "sm-sms": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html",
+  "sm-sms-automated-labeling": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html",
+  "sm-a2i-use-augmented-ai-a2i-human-review-loops": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html",
+  "sm-deploy-model-options": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+  "sm-inference-cost-optimization": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+  "sm-serverless-endpoints": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+  "sm-async-inference-autoscale": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference-autoscale.html",
+  "sm-batch-transform": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html",
+  "sm-model-deploy-feature-matrix": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-deploy-feature-matrix.html",
+  "sm-realtime-endpoints-deploy-models": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html",
+  "sm-multi-model-endpoints": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html",
+  "sm-multi-container-endpoints": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-container-endpoints.html",
+  "sm-inference-pipelines": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-pipelines.html",
+  "sm-inference-recommender": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html",
+  "sm-endpoint-auto-scaling-policy": "https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling-policy.html",
+  "sm-endpoint-auto-scaling-zero-instances": "https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling-zero-instances.html",
+  "sm-endpoint-scaling-loadtest": "https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-scaling-loadtest.html",
+  "sm-model-ab-testing": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html",
+  "sm-shadow-tests": "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html",
+  "sm-deployment-guardrails": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html",
+  "sm-deployment-guardrails-rolling": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-rolling.html",
+  "sm-deployment-guardrails-configuration": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-configuration.html",
+  "sm-pipelines": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html",
+  "sm-pipelines-caching": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-caching.html",
+  "sm-pipeline-eventbridge": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipeline-eventbridge.html",
+  "sm-model-registry-approve": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html",
+  "sm-model-monitor": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+  "sm-model-monitor-data-capture-endpoint": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-capture-endpoint.html",
+  "sm-model-monitor-create-baseline": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-create-baseline.html",
+  "sm-model-monitor-model-quality": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html",
+  "sm-clarify-model-monitor-feature-attribution-drift": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-feature-attribution-drift.html",
+  "sm-monitoring-cloudwatch": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+  "sm-host-vpc": "https://docs.aws.amazon.com/sagemaker/latest/dg/host-vpc.html",
+  "sm-mkt-algo-model-internet-free": "https://docs.aws.amazon.com/sagemaker/latest/dg/mkt-algo-model-internet-free.html",
+  "sm-train-encrypt": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html",
+  "sm-inference-components-accelerator-partitioning": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-components-accelerator-partitioning.html",
+  "br-model-lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html",
+  "br-inference-parameters": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+  "br-structured-output": "https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html",
+  "br-api-keys": "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html",
+  "br-agents-classic-maintenance-mode": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+  "br-guardrails-how": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+  "br-guardrails-components": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html",
+  "br-guardrails-sensitive-filters": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+  "br-guardrails-contextual-grounding-check": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+  "br-guardrails-use-independent-api": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html",
+  "br-guardrails-prompt-attack": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+  "br-guardrails-enforcements": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html",
+  "br-model-invocation-logging": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+  "br-vpc-interface-endpoints": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html",
+  "br-data-protection": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+  "br-service-tiers-inference": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
+  "br-batch-inference": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+  "br-global-cross-region-inference": "https://docs.aws.amazon.com/bedrock/latest/userguide/global-cross-region-inference.html",
+  "br-inference-profiles": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html",
+  "br-prov-throughput": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+  "br-quotas-token-burndown": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html",
+  "br-count-tokens": "https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html",
+  "br-prompt-caching": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+  "br-cost-mgmt-iam-principal-tracking": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-iam-principal-tracking.html",
+  "br-custom-models": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+  "br-reinforcement-fine-tuning": "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+  "br-model-distillation": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+  "br-import-pre-trained-model": "https://docs.aws.amazon.com/bedrock/latest/userguide/import-pre-trained-model.html",
+  "br-model-customization-prepare": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+  "br-model-customization-use": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html",
+  "br-kb-how-retrieval": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+  "br-kb-chunking": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+  "br-kb-build-managed": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+  "br-knowledge-base-build-structured": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html",
+  "br-knowledge-base-build-graphs": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+  "br-kb-data-source-sync-ingest": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+  "br-kb-test-config": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+  "br-kb-advanced-parsing": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+  "br-evaluation-judge": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+  "br-evaluation-kb": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+  "br-knowledge-base-evaluation-metrics": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
+  "br-prompt-management-deploy": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html",
+  "br-prompt-management-create": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-create.html",
+  "br-prompt-routing": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
+  "br-design-a-prompt": "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+  "br-titan-embedding-models": "https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html",
+  "ac-what-is-bedrock-agentcore": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+  "ac-agents-tools-runtime": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+  "ac-runtime-sessions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+  "ac-runtime-long-run": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html",
+  "ac-agent-runtime-versioning": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-runtime-versioning.html",
+  "ac-runtime-a2a": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a.html",
+  "ac-memory-strategies": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strategies.html",
+  "ac-built-in-strategies": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-strategies.html",
+  "ac-gateway": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
+  "ac-code-interpreter-tool": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+  "ac-observability": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+  "ac-observability-configure": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
+  "ac-observability-telemetry": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html",
+  "ac-policy": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+  "kds-limits": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html",
+  "kds-modes": "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html",
+  "kds-retention": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+  "kds-efo": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+  "firehose-format": "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
+  "firehose-lambda": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html",
+  "flink": "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html",
+  "kvs": "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html",
+  "s3-perf": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+  "s3-vectors": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html",
+  "s3-vectors-limits": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+  "s3-vectors-os": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.html",
+  "s3-mpu": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+  "fsx-lustre": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+  "efs": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+  "athena-columnar": "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html",
+  "glue-crawler": "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html",
+  "glue-bookmarks": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+  "glue-dq": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+  "glue-dqdl": "https://docs.aws.amazon.com/glue/latest/dg/dqdl.html",
+  "glue-streaming": "https://docs.aws.amazon.com/glue/latest/dg/add-job-streaming.html",
+  "glue-pii": "https://docs.aws.amazon.com/glue/latest/dg/detect-PII.html",
+  "glue-oom": "https://docs.aws.amazon.com/glue/latest/dg/monitor-profile-debug-oom-abnormalities.html",
+  "glue-groupfiles": "https://docs.aws.amazon.com/glue/latest/dg/grouping-input-files.html",
+  "databrew": "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html",
+  "emr-nodes": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html",
+  "lf-filter": "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html",
+  "ddb-export": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html",
+  "ddb-zero-etl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/OpenSearchIngestionForDynamoDB.html",
+  "redshift-ml": "https://docs.aws.amazon.com/redshift/latest/dg/machine_learning.html",
+  "comprehend-pii": "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html",
+  "comprehend-change": "https://docs.aws.amazon.com/comprehend/latest/dg/comprehend-availability-change.html",
+  "textract": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+  "rekognition-custom": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/what-is.html",
+  "translate-term": "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html",
+  "healthlake": "https://docs.aws.amazon.com/healthlake/latest/devguide/what-is.html",
+  "codeguru-change": "https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/codeguru-reviewer-availability-change.html",
+  "inspector": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+  "ecr-immut": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html",
+  "codepipeline-approval": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html",
+  "codebuild-ts": "https://docs.aws.amazon.com/codebuild/latest/userguide/troubleshooting.html",
+  "codeconnections-pending": "https://docs.aws.amazon.com/dtconsole/latest/userguide/connections-update.html",
+  "sfn-types": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+  "sfn-token": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+  "mwaa": "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html",
+  "cfn-exports": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html",
+  "cfn-changesets": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+  "lambda-quotas": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+  "lambda-container": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html",
+  "ec2-types": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+  "ec2-capblocks": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html",
+  "sp-types": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+  "budgets-actions": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html",
+  "cost-anomaly": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
+  "compute-optimizer": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+  "cw-genai": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html",
+  "cw-anomaly": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html",
+  "cw-masking": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html",
+  "cloudtrail-data": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+  "config-rules": "https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html",
+  "macie": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+  "iam-passrole": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+  "vpc-gateway": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+  "ml-fit": "https://docs.aws.amazon.com/machine-learning/latest/dg/model-fit-underfitting-vs-overfitting.html",
+  "ml-binary": "https://docs.aws.amazon.com/machine-learning/latest/dg/binary-classification.html",
+  "ml-regression": "https://docs.aws.amazon.com/machine-learning/latest/dg/regression-model-insights.html",
+  "ml-cv": "https://docs.aws.amazon.com/machine-learning/latest/dg/cross-validation.html",
+  "cost-backfill": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html"
+ },
+ "facts": [
+  {
+   "claim": "Exam: 50 scored and 15 unscored questions",
+   "source": "exam",
+   "quote": "The exam includes 50 questions that affect your score. ... The exam includes 15 unscored questions",
+   "in": [
+    "**50 scored and 15 unscored questions**"
+   ]
+  },
+  {
+   "claim": "Exam: pass mark 720",
+   "source": "exam",
+   "quote": "scaled score of 100–1,000. The minimum passing score is 720",
+   "in": [
+    "a score from 100 to 1,000, and **720** passes"
+   ]
+  },
+  {
+   "claim": "Exam: domain weights",
+   "source": "exam",
+   "quote": "Domain 1: Data Preparation for ML and AI (28% of scored content) ... Development (24% of scored content) ... Workflows (24% of scored content) ... Solutions (24% of scored content)",
+   "in": [
+    "28% (data), 24% (models), 24% (deployment) and 24% (operations and security)"
+   ]
+  },
+  {
+   "claim": "Exam: no penalty for guessing",
+   "source": "exam",
+   "quote": "Unanswered questions are scored as incorrect. There is no penalty for guessing",
+   "in": [
+    "Unanswered questions count as wrong"
+   ]
+  },
+  {
+   "claim": "S3 request rate per prefix",
+   "source": "s3-perf",
+   "quote": "at least 3,500 PUT/COPY/POST/DELETE or 11,000 GET/HEAD requests per second per partitioned prefix",
+   "in": [
+    "**3,500 writes or 11,000 reads per second per prefix**",
+    "S3 supports at least 3,500 writes per second per prefix"
+   ]
+  },
+  {
+   "claim": "Multipart upload from 100 MB",
+   "source": "s3-mpu",
+   "quote": "best practice to use multipart upload for objects that are 100 MB or larger",
+   "in": [
+    "Use **multipart upload** for objects of 100 MB or more"
+   ]
+  },
+  {
+   "claim": "Parquet and ORC are columnar",
+   "source": "athena-columnar",
+   "quote": "Apache Parquet and ORC are columnar storage formats",
+   "in": [
+    "**Apache Parquet / ORC**: **columnar** and compressed"
+   ]
+  },
+  {
+   "claim": "FSx for Lustre links to S3",
+   "source": "fsx-lustre",
+   "quote": "You can link FSx for Lustre file systems to data repositories on Amazon S3",
+   "in": [
+    "FSx for Lustre is a high-performance shared file system that links to S3"
+   ]
+  },
+  {
+   "claim": "EFS is elastic",
+   "source": "efs",
+   "quote": "provides serverless, fully elastic file storage",
+   "in": [
+    "EFS is an elastic file system that many instances share"
+   ]
+  },
+  {
+   "claim": "Fast file mode streams without download",
+   "source": "sm-model-access-training-data",
+   "quote": "fast file mode identifies the data files but does not download them",
+   "in": [
+    "**streams them on demand**, so training starts without waiting for the download"
+   ]
+  },
+  {
+   "claim": "Fast file mode best when read sequentially",
+   "source": "sm-model-access-training-data",
+   "quote": "it works best when data is read sequentially",
+   "in": [
+    "Best when data is read sequentially"
+   ]
+  },
+  {
+   "claim": "Pipe mode largely replaced",
+   "source": "sm-model-access-training-data",
+   "quote": "another streaming mode that is largely replaced by the newer and simpler-to-use fast file mode",
+   "in": [
+    "the older streaming mode, largely replaced by fast file mode"
+   ]
+  },
+  {
+   "claim": "Kinesis retention",
+   "source": "kds-retention",
+   "quote": "stores records from 24 hours by default, up to 8760 hours (365 days)",
+   "in": [
+    "Records are kept **24 hours by default, up to 365 days**",
+    "Data Streams keeps records (24 hours by default, up to 365 days)"
+   ]
+  },
+  {
+   "claim": "Kinesis shard write limit",
+   "source": "kds-limits",
+   "quote": "Each shard can support up to 1 MB/sec or 1,000 records/sec write throughput",
+   "in": [
+    "each shard takes **1 MB or 1,000 records per second in**",
+    "Each shard accepts 1 MB or 1,000 records per second"
+   ]
+  },
+  {
+   "claim": "Kinesis shard read limit",
+   "source": "kds-limits",
+   "quote": "Each shard can support up to a maximum total data read rate of 2 MB per second via GetRecords",
+   "in": [
+    "gives **2 MB per second out**, shared by all its readers"
+   ]
+  },
+  {
+   "claim": "Enhanced fan-out is dedicated",
+   "source": "kds-efo",
+   "quote": "throughput of up to 2 MB of data per second per shard. This throughput is dedicated",
+   "in": [
+    "**enhanced fan-out**: 2 MB per second per shard for each consumer",
+    "a dedicated 2 MB per second per shard"
+   ]
+  },
+  {
+   "claim": "On-demand mode needs no planning",
+   "source": "kds-modes",
+   "quote": "Data streams with an On-demand mode require no capacity planning",
+   "in": [
+    "add shards, or switch to **on-demand** mode"
+   ]
+  },
+  {
+   "claim": "Firehose converts JSON to Parquet or ORC",
+   "source": "firehose-format",
+   "quote": "can convert the format of your input data from JSON to Apache Parquet or Apache ORC",
+   "in": [
+    "**convert JSON to Parquet or ORC**",
+    "can convert JSON to Parquet or ORC without code"
+   ]
+  },
+  {
+   "claim": "Firehose invokes Lambda",
+   "source": "firehose-lambda",
+   "quote": "Amazon Data Firehose can invoke your Lambda function to transform incoming source data",
+   "in": [
+    "It can call a **Lambda** function to transform records"
+   ]
+  },
+  {
+   "claim": "Flink languages",
+   "source": "flink",
+   "quote": "you can use Java, Scala, Python, or SQL to process and analyze streaming data",
+   "in": [
+    "runs code on streams in SQL, Java, Scala or Python"
+   ]
+  },
+  {
+   "claim": "Kinesis Video Streams",
+   "source": "kvs",
+   "quote": "stream live video from devices to the AWS Cloud",
+   "in": [
+    "Kinesis Video Streams ingests and stores live video from devices"
+   ]
+  },
+  {
+   "claim": "DynamoDB export uses PITR, no RCUs",
+   "source": "ddb-export",
+   "quote": "Exports are asynchronous, they don't consume read capacity units (RCUs)",
+   "in": [
+    "uses point-in-time recovery and **doesn't consume read capacity**",
+    "doesn't consume read capacity"
+   ]
+  },
+  {
+   "claim": "DynamoDB zero-ETL to OpenSearch",
+   "source": "ddb-zero-etl",
+   "quote": "Amazon DynamoDB offers a zero-ETL integration with Amazon OpenSearch Service",
+   "in": [
+    "for example DynamoDB to OpenSearch Service"
+   ]
+  },
+  {
+   "claim": "Glue crawler populates the Data Catalog",
+   "source": "glue-crawler",
+   "quote": "use an AWS Glue crawler to populate the AWS Glue Data Catalog with databases and tables",
+   "in": [
+    "register tables in the **Data Catalog**"
+   ]
+  },
+  {
+   "claim": "DataBrew 250 transformations",
+   "source": "databrew",
+   "quote": "choose from over 250 ready-made transformations",
+   "in": [
+    "**over 250 ready-made transformations**, **no code**",
+    "a visual tool with over 250 ready-made transformations"
+   ]
+  },
+  {
+   "claim": "DataBrew needs no code",
+   "source": "databrew",
+   "quote": "clean and normalize data without writing any code",
+   "in": [
+    "**over 250 ready-made transformations**, **no code**"
+   ]
+  },
+  {
+   "claim": "Data Wrangler is in Canvas",
+   "source": "sm-canvas-data-prep",
+   "quote": "you must use SageMaker Canvas to access Data Wrangler",
+   "in": [
+    "now part of **SageMaker Canvas**"
+   ]
+  },
+  {
+   "claim": "Job bookmarks",
+   "source": "glue-bookmarks",
+   "quote": "Job bookmarks help AWS Glue maintain state information and prevent the reprocessing of old data",
+   "in": [
+    "**Job bookmarks** remember what was already processed",
+    "Job bookmarks store what was already processed"
+   ]
+  },
+  {
+   "claim": "Glue file grouping",
+   "source": "glue-groupfiles",
+   "quote": "enable each ETL task to read a group of input files into a single in-memory partition",
+   "in": [
+    "Grouping makes each task read a group of files at once"
+   ]
+  },
+  {
+   "claim": "Spark driver OOM with many small files",
+   "source": "glue-oom",
+   "quote": "a Spark job is reading a large number of small files ... The Spark driver is running out of memory",
+   "in": [
+    "stops the Spark driver running out of memory when there are very many of them"
+   ]
+  },
+  {
+   "claim": "Glue streaming window 100 s",
+   "source": "glue-streaming",
+   "quote": "By default, AWS Glue processes and writes out data in 100-second windows",
+   "in": [
+    "**100 seconds by default**"
+   ]
+  },
+  {
+   "claim": "EMR core nodes store HDFS data",
+   "source": "emr-nodes",
+   "quote": "Core nodes run the Data Node daemon to coordinate data storage as part of the Hadoop Distributed File System",
+   "in": [
+    "**core** nodes store data in HDFS and run tasks"
+   ]
+  },
+  {
+   "claim": "Lambda timeout",
+   "source": "lambda-quotas",
+   "quote": "Function timeout 1,800 seconds (30 minutes)",
+   "in": [
+    "up to 30 minutes (older study material says 15)"
+   ]
+  },
+  {
+   "claim": "Processing jobs",
+   "source": "sm-processing-job",
+   "quote": "run data pre and post processing, feature engineering, and model evaluation tasks on SageMaker AI's fully-managed infrastructure",
+   "in": [
+    "Processing jobs run your script on managed instances"
+   ]
+  },
+  {
+   "claim": "Online store holds latest record",
+   "source": "sm-feature-store-concepts",
+   "quote": "quick access to the latest record via the GetRecord API",
+   "in": [
+    "The online store holds the latest record for low-latency lookups"
+   ]
+  },
+  {
+   "claim": "Offline store is S3 history",
+   "source": "sm-feature-store-concepts",
+   "quote": "Offline store : Stores historical data in your Amazon S3 bucket",
+   "in": [
+    "The offline store keeps the full history in S3"
+   ]
+  },
+  {
+   "claim": "Every record needs event time",
+   "source": "sm-feature-store-concepts",
+   "quote": "All records in a feature group must have a corresponding event time",
+   "in": [
+    "Every record needs an identifier and an event time"
+   ]
+  },
+  {
+   "claim": "Feature Store in-memory tier",
+   "source": "sm-feature-store-storage-configurations-online-store",
+   "quote": "The InMemory tier is a managed data store for online store feature groups that supports very low-latency retrieval",
+   "in": [
+    "The online store has an **in-memory** tier for the lowest latency"
+   ]
+  },
+  {
+   "claim": "Feature Store Iceberg",
+   "source": "sm-feature-store-storage-configurations-offline-store",
+   "quote": "With Iceberg ... you can compact the small data files into fewer large files",
+   "in": [
+    "**Apache Iceberg** table format, which lets you compact many small files"
+   ]
+  },
+  {
+   "claim": "Feature Store TTL",
+   "source": "sm-feature-store-time-to-live",
+   "quote": "The record will expire after the record's EventTime plus the TtlDuration is reached",
+   "in": [
+    "deleted from the **online** store after event time plus that duration"
+   ]
+  },
+  {
+   "claim": "PutRecord is synchronous",
+   "source": "sm-feature-store-ingest-data",
+   "quote": "synchronous PutRecord API call",
+   "in": [
+    "**`PutRecord`**: one synchronous call"
+   ]
+  },
+  {
+   "claim": "Point-in-time join",
+   "source": "sm-feature-store-create-a-dataset",
+   "quote": "Create a dataset using a point in time accurate join",
+   "in": [
+    "A **point-in-time accurate join** on event time"
+   ]
+  },
+  {
+   "claim": "Titan V2 input limit",
+   "source": "br-titan-embedding-models",
+   "quote": "can intake up to 8,192 tokens or 50,000 characters and outputs a vector of 1,024 dimensions",
+   "in": [
+    "up to **8,192 tokens** of input"
+   ]
+  },
+  {
+   "claim": "Titan V2 dimensions",
+   "source": "br-titan-embedding-models",
+   "quote": "Output vector size – 1,024 (default), 512, 256",
+   "in": [
+    "output size **1,024 (default), 512 or 256**",
+    "Titan V2 supports 1,024 (default), 512 and 256 dimensions"
+   ]
+  },
+  {
+   "claim": "S3 Vectors latency",
+   "source": "s3-vectors",
+   "quote": "sub-second latency for infrequent queries and as low as 100 milliseconds for more frequent queries",
+   "in": [
+    "sub-second latency for infrequent queries and about 100 milliseconds for frequent ones",
+    "cost-optimized storage with sub-second latency for infrequent queries"
+   ]
+  },
+  {
+   "claim": "S3 Vectors holds 2 billion vectors per index",
+   "source": "s3-vectors-limits",
+   "quote": "Vectors per vector index: Up to 2 billion",
+   "in": [
+    "A company stores 2 billion vectors"
+   ]
+  },
+  {
+   "claim": "S3 Vectors export to OpenSearch",
+   "source": "s3-vectors-os",
+   "quote": "export vector indexes from S3 Vectors to OpenSearch Serverless collections",
+   "in": [
+    "You can export an index to OpenSearch Serverless when you need more speed"
+   ]
+  },
+  {
+   "claim": "GraphRAG with Neptune",
+   "source": "br-knowledge-base-build-graphs",
+   "quote": "fully managed GraphRAG feature with Amazon Neptune",
+   "in": [
+    "relationships between items matter (**GraphRAG**)"
+   ]
+  },
+  {
+   "claim": "Default chunking 300 tokens",
+   "source": "br-kb-chunking",
+   "quote": "Splits content into text chunks of approximately 300 tokens",
+   "in": [
+    "about **300 tokens**, keeps sentences whole",
+    "Default chunking makes chunks of roughly 300 tokens and respects sentence boundaries"
+   ]
+  },
+  {
+   "claim": "Hierarchical chunking",
+   "source": "br-kb-chunking",
+   "quote": "initially retrieves child chunks, but replaces them with broader parent chunks",
+   "in": [
+    "searches small **child** chunks, returns the larger **parent**",
+    "Children with the same parent are replaced by one parent chunk"
+   ]
+  },
+  {
+   "claim": "No chunking",
+   "source": "br-kb-chunking",
+   "quote": "Each document is treated a single text chunk",
+   "in": [
+    "each file is one chunk"
+   ]
+  },
+  {
+   "claim": "Default parser text only",
+   "source": "br-kb-advanced-parsing",
+   "quote": "Amazon Bedrock default parser – Only parses text in text files",
+   "in": [
+    "The **default parser** reads **text only**",
+    "The default parser reads only text"
+   ]
+  },
+  {
+   "claim": "JSONL fine-tuning data",
+   "source": "br-model-customization-prepare",
+   "quote": "you create .jsonl files, where each line is a JSON object",
+   "in": [
+    "**prompt–completion pairs** in a **.jsonl** file, one JSON object per line"
+   ]
+  },
+  {
+   "claim": "Distillation teacher and student",
+   "source": "br-model-distillation",
+   "quote": "generate diverse, high-quality responses (known as synthetic data) from the teacher model, and fine-tunes the student model",
+   "in": [
+    "A teacher model creates high-quality responses that fine-tune the student"
+   ]
+  },
+  {
+   "claim": "Reinforcement fine-tuning rewards",
+   "source": "br-reinforcement-fine-tuning",
+   "quote": "define reward functions that grade model outputs with custom code using Lambda or model-as-a-judge grader",
+   "in": [
+    "learns from a **reward** that grades answers, through a Lambda function or a judge model"
+   ]
+  },
+  {
+   "claim": "DQDL rules",
+   "source": "glue-dqdl",
+   "quote": "Rules = [ IsComplete \"order-id\", IsUnique \"order-id\" ]",
+   "in": [
+    "`IsComplete \"order-id\"` or `IsUnique \"order-id\"`"
+   ]
+  },
+  {
+   "claim": "Glue DQ recommends rules and detects anomalies",
+   "source": "glue-dq",
+   "quote": "Use machine learning (ML) to detect anomalies and hard-to-detect data quality issues",
+   "in": [
+    "It can **recommend rules** from your data and use ML to **detect anomalies**"
+   ]
+  },
+  {
+   "claim": "Macie",
+   "source": "macie",
+   "quote": "discovers sensitive data by using machine learning and pattern matching",
+   "in": [
+    "Macie uses ML and pattern matching to find sensitive data in S3"
+   ]
+  },
+  {
+   "claim": "Comprehend redacts PII",
+   "source": "comprehend-pii",
+   "quote": "returns a copy of the input text with redactions",
+   "in": [
+    "Comprehend detects PII entities in text and can return a redacted copy"
+   ]
+  },
+  {
+   "claim": "Glue Detect PII",
+   "source": "glue-pii",
+   "quote": "The Detect PII transform identifies Personal Identifiable Information (PII) in your data source",
+   "in": [
+    "**Glue Detect PII** transform"
+   ]
+  },
+  {
+   "claim": "Lake Formation column, row, cell",
+   "source": "lf-filter",
+   "quote": "column-level security, row-level security, and cell-level security",
+   "in": [
+    "Lake Formation filters columns, rows and cells per user"
+   ]
+  },
+  {
+   "claim": "Ground Truth automated labeling minimum",
+   "source": "sm-sms-automated-labeling",
+   "quote": "minimum number of objects allowed for automated data labeling is 1,250, but we strongly suggest providing a minimum of 5,000 objects",
+   "in": [
+    "at least **1,250 objects**, with 5,000 recommended"
+   ]
+  },
+  {
+   "claim": "Ground Truth closed to new customers",
+   "source": "sm-sms",
+   "quote": "Amazon SageMaker Ground Truth is no longer open to new customers",
+   "in": [
+    "Ground Truth, Clarify and Amazon A2I are **no longer open to new customers**"
+   ]
+  },
+  {
+   "claim": "A2I closed to new customers",
+   "source": "sm-a2i-use-augmented-ai-a2i-human-review-loops",
+   "quote": "Amazon SageMaker A2I is no longer open to new customers",
+   "in": [
+    "Amazon A2I provided this workflow but is closed to new customers"
+   ]
+  },
+  {
+   "claim": "SMOTE",
+   "source": "sm-canvas-transform",
+   "quote": "Uses samples from the underrepresented category to interpolate new synthetic minority samples",
+   "in": [
+    "SMOTE makes new points between real neighbours of the minority class"
+   ]
+  },
+  {
+   "claim": "Class imbalance formula and range",
+   "source": "sm-clarify-bias-metric-class-imbalance",
+   "quote": "CI = (n a - n d )/(n a + n d ) ... Its values range over the interval [-1, 1]",
+   "in": [
+    "Ranges from −1 to 1; near 0 is balanced",
+    "(9,000 − 1,000) / 10,000 = 0.8"
+   ]
+  },
+  {
+   "claim": "DPL",
+   "source": "sm-clarify-data-bias-metric-true-label-imbalance",
+   "quote": "compares the proportion of observed outcomes with positive labels",
+   "in": [
+    "DPL compares the share of positive labels between groups"
+   ]
+  },
+  {
+   "claim": "XGBoost is memory-bound",
+   "source": "sm-xgboost",
+   "quote": "It is a memory-bound (as opposed to compute-bound) algorithm. So, a general-purpose compute instance (for example, M5) is a better choice",
+   "in": [
+    "On CPU it is **memory-bound**, so pick a general-purpose instance (M5)"
+   ]
+  },
+  {
+   "claim": "K-Means is unsupervised",
+   "source": "sm-k-means",
+   "quote": "K-means is an unsupervised learning algorithm",
+   "in": [
+    "K-Means finds groups without labels"
+   ]
+  },
+  {
+   "claim": "DeepAR uses RNN",
+   "source": "sm-deepar",
+   "quote": "forecasting scalar (one-dimensional) time series using recurrent neural networks (RNN)",
+   "in": [
+    "one recurrent neural network trained across many series"
+   ]
+  },
+  {
+   "claim": "ARIMA fits one model per series",
+   "source": "sm-deepar",
+   "quote": "fit a single model to each individual time series",
+   "in": [
+    "ARIMA and ETS fit one model per series"
+   ]
+  },
+  {
+   "claim": "RCF is unsupervised",
+   "source": "sm-randomcutforest",
+   "quote": "unsupervised algorithm for detecting anomalous data points",
+   "in": [
+    "Random Cut Forest is an unsupervised algorithm for anomalies"
+   ]
+  },
+  {
+   "claim": "PCA",
+   "source": "sm-pca",
+   "quote": "reduce the dimensionality (number of features) within a dataset while still retaining as much information as possible",
+   "in": [
+    "PCA builds a smaller set of uncorrelated components"
+   ]
+  },
+  {
+   "claim": "LDA topics",
+   "source": "sm-lda",
+   "quote": "discover a user-specified number of topics shared by documents",
+   "in": [
+    "LDA is used to discover topics in documents"
+   ]
+  },
+  {
+   "claim": "Semantic segmentation per pixel",
+   "source": "sm-semantic-segmentation",
+   "quote": "tags every pixel in an image with a class label",
+   "in": [
+    "Segmentation gives a class to every pixel"
+   ]
+  },
+  {
+   "claim": "Redshift ML CREATE MODEL",
+   "source": "redshift-ml",
+   "quote": "When you run CREATE MODEL statements, Amazon Redshift uses Amazon SageMaker AI for training",
+   "in": [
+    "`CREATE MODEL` in SQL; SageMaker AI trains behind the scenes"
+   ]
+  },
+  {
+   "claim": "Textract",
+   "source": "textract",
+   "quote": "detects and extracts printed text, handwriting, forms, tables, and layout information",
+   "in": [
+    "text, handwriting, **forms, tables** from scanned documents"
+   ]
+  },
+  {
+   "claim": "Rekognition Custom Labels small set",
+   "source": "rekognition-custom",
+   "quote": "Instead of thousands of images, you can upload a small set of train",
+   "in": [
+    "Custom Labels trains on a small set of your own images"
+   ]
+  },
+  {
+   "claim": "HealthLake FHIR",
+   "source": "healthlake",
+   "quote": "using the Fast Healthcare Interoperability Resources (FHIR) R4 specification",
+   "in": [
+    "stores and shares health records in **FHIR** format"
+   ]
+  },
+  {
+   "claim": "Custom terminology",
+   "source": "translate-term",
+   "quote": "make sure that your brand names, character names, model names, and other unique content get translated to the desired result",
+   "in": [
+    "**custom terminology** keeps brand names right"
+   ]
+  },
+  {
+   "claim": "Comprehend features closed",
+   "source": "comprehend-change",
+   "quote": "Amazon Comprehend topic modeling, event detection, and prompt safety classification features are no longer available to new customers",
+   "in": [
+    "**topic modeling**, **event detection** and **prompt safety classification** are closed to new customers"
+   ]
+  },
+  {
+   "claim": "Temperature",
+   "source": "br-inference-parameters",
+   "quote": "Choose a lower value to influence the model to select higher-probability outputs",
+   "in": [
+    "A low temperature makes the model choose the most likely tokens"
+   ]
+  },
+  {
+   "claim": "Top K",
+   "source": "br-inference-parameters",
+   "quote": "The number of most-likely candidates that the model considers for the next token",
+   "in": [
+    "consider only the K most likely tokens"
+   ]
+  },
+  {
+   "claim": "Prompt routing same family",
+   "source": "br-prompt-routing",
+   "quote": "route requests between different foundational models within the same model family",
+   "in": [
+    "sends each request to a smaller or larger model **of the same family**"
+   ]
+  },
+  {
+   "claim": "Model lifecycle states",
+   "source": "br-model-lifecycle",
+   "quote": "Every model on Amazon Bedrock has one of three states: Active ... Legacy ... or End-of-Life (EOL)",
+   "in": [
+    "from **Active** to **Legacy** to **End-of-Life**"
+   ]
+  },
+  {
+   "claim": "Structured outputs",
+   "source": "br-structured-output",
+   "quote": "ensures model responses conform to user-defined JSON schemas",
+   "in": [
+    "Structured outputs make the response follow your schema"
+   ]
+  },
+  {
+   "claim": "Spot training up to 90%",
+   "source": "sm-model-managed-spot-training",
+   "quote": "optimize the cost of training models up to 90% over on-demand instances",
+   "in": [
+    "Spot capacity can cut training cost by **up to 90%**",
+    "Spot can cut the cost by up to 90%"
+   ]
+  },
+  {
+   "claim": "Spot resumes from checkpoint",
+   "source": "sm-model-managed-spot-training",
+   "quote": "resume from the last checkpoint instead of restarting",
+   "in": [
+    "so the job **resumes** from the last one"
+   ]
+  },
+  {
+   "claim": "Data parallel vs model parallel",
+   "source": "sm-distributed-training-strategies",
+   "quote": "A model parallel approach is used with large models that won't fit in a node's memory in one piece",
+   "in": [
+    "Use it when the model **doesn't fit** in one GPU's memory"
+   ]
+  },
+  {
+   "claim": "Warm pools",
+   "source": "sm-train-warm-pools",
+   "quote": "retain and reuse provisioned infrastructure after the completion of a training job",
+   "in": [
+    "Warm pools keep the infrastructure alive so that the next matching job starts quickly"
+   ]
+  },
+  {
+   "claim": "HyperPod replaces faulty hardware",
+   "source": "sm-sagemaker-hyperpod",
+   "quote": "automatically detect and replace the faulty hardware on the fly",
+   "in": [
+    "it **detects and replaces faulty hardware** automatically",
+    "HyperPod provides resilient clusters that detect and replace faulty hardware"
+   ]
+  },
+  {
+   "claim": "requirements.txt",
+   "source": "sm-docker-containers",
+   "quote": "Confirm that the pre-built Docker image allows a requirements.txt file, or extend the pre-built container",
+   "in": [
+    "Supported framework containers install packages from requirements.txt, or you can extend the image"
+   ]
+  },
+  {
+   "claim": "Underfitting",
+   "source": "ml-fit",
+   "quote": "Your model is underfitting the training data when the model performs poorly on the training data",
+   "in": [
+    "Both errors are high, so the model is underfitting"
+   ]
+  },
+  {
+   "claim": "Overfitting needs more regularization",
+   "source": "ml-fit",
+   "quote": "Increase the amount of regularization used",
+   "in": [
+    "Overfitting → **more** regularization; underfitting → **less**"
+   ]
+  },
+  {
+   "claim": "K-fold",
+   "source": "ml-cv",
+   "quote": "split the input data into k subsets of data (also known as folds)",
+   "in": [
+    "trains K times, each time testing on a different part"
+   ]
+  },
+  {
+   "claim": "Grid search categorical only",
+   "source": "sm-automatic-model-tuning-how-it-works",
+   "quote": "Only categorical parameters are supported when using the grid search strategy",
+   "in": [
+    "every combination, categorical values only"
+   ]
+  },
+  {
+   "claim": "Random search is independent",
+   "source": "sm-automatic-model-tuning-how-it-works",
+   "quote": "The choice of hyperparameter values doesn't depend on the results of previous training jobs",
+   "in": [
+    "Random search jobs are independent of each other"
+   ]
+  },
+  {
+   "claim": "Bayesian doesn't scale massively",
+   "source": "sm-automatic-model-tuning-considerations",
+   "quote": "Because of its sequential nature, Bayesian optimization cannot massively scale",
+   "in": [
+    "Bayesian optimization learns from finished jobs, so running everything at once takes that advantage away"
+   ]
+  },
+  {
+   "claim": "Hyperband reallocates",
+   "source": "sm-automatic-model-tuning-how-it-works",
+   "quote": "Hyperband uses both intermediate and final results of training jobs to re-allocate epochs to well-utilized hyperparameter configurations",
+   "in": [
+    "Hyperband uses intermediate results to move resources to promising configurations"
+   ]
+  },
+  {
+   "claim": "Warm start identical",
+   "source": "sm-automatic-model-tuning-warm-start",
+   "quote": "The new hyperparameter tuning job uses the same input data and training image as the parent tuning jobs",
+   "in": [
+    "IDENTICAL_DATA_AND_ALGORITHM requires the same data"
+   ]
+  },
+  {
+   "claim": "Warm start transfer",
+   "source": "sm-automatic-model-tuning-warm-start",
+   "quote": "The new hyperparameter tuning job can include input data ... that are different than those of its parent hyperparameter tuning jobs",
+   "in": [
+    "TRANSFER_LEARNING allows changed data"
+   ]
+  },
+  {
+   "claim": "Debugger closed, replacements",
+   "source": "sm-debugger-availability-change",
+   "quote": "better served by a combination of Amazon SageMaker AI MLflow, TensorBoard on SageMaker, and Amazon CloudWatch",
+   "in": [
+    "it's closed to new customers, and AWS recommends **MLflow, TensorBoard and CloudWatch** instead"
+   ]
+  },
+  {
+   "claim": "Question at the end of the prompt",
+   "source": "br-design-a-prompt",
+   "quote": "Place the question or instruction at the end of the prompt for best results",
+   "in": [
+    "AWS recommends putting the question or instruction at the end"
+   ]
+  },
+  {
+   "claim": "Supervised fine-tuning needs labeled data",
+   "source": "br-custom-models",
+   "quote": "Provide labeled data to train a model to improve performance on specific tasks",
+   "in": [
+    "**Supervised fine-tuning**: labeled prompt–completion pairs"
+   ]
+  },
+  {
+   "claim": "Precision definition",
+   "source": "ml-binary",
+   "quote": "Precision measures the fraction of actual positives among those examples that are predicted as positive",
+   "in": [
+    "of those flagged, how many were right: TP / (TP + FP)"
+   ]
+  },
+  {
+   "claim": "Recall definition",
+   "source": "ml-binary",
+   "quote": "Recall measures how many actual positives were predicted as positive",
+   "in": [
+    "of the real cases, how many were found: TP / (TP + FN)"
+   ]
+  },
+  {
+   "claim": "F1 definition",
+   "source": "ml-binary",
+   "quote": "F1-measure is the harmonic mean of precision and recall",
+   "in": [
+    "harmonic mean of precision and recall"
+   ]
+  },
+  {
+   "claim": "AUC threshold-independent",
+   "source": "ml-binary",
+   "quote": "AUC is independent of the selected threshold",
+   "in": [
+    "AUC measures how well positives are ranked above negatives over all thresholds"
+   ]
+  },
+  {
+   "claim": "RMSE 0 is perfect",
+   "source": "ml-regression",
+   "quote": "A model with perfectly correct predictions would have an RMSE of 0",
+   "in": [
+    "**punishes large errors**. 0 is perfect"
+   ]
+  },
+  {
+   "claim": "LLM judge uses an evaluator model",
+   "source": "br-evaluation-judge",
+   "quote": "requires two different models, a generator model and an evaluator model",
+   "in": [
+    "a second **evaluator model** scores answers"
+   ]
+  },
+  {
+   "claim": "Faithfulness metric",
+   "source": "br-knowledge-base-evaluation-metrics",
+   "quote": "Measures how well responses avoid hallucination with respect to the retrieved texts",
+   "in": [
+    "**Faithfulness** asks: is the answer supported by the retrieved text?"
+   ]
+  },
+  {
+   "claim": "Context relevance metric",
+   "source": "br-knowledge-base-evaluation-metrics",
+   "quote": "Measures how contextually relevant the retrieved texts are to the questions",
+   "in": [
+    "with metrics such as context relevance and context coverage"
+   ]
+  },
+  {
+   "claim": "RAG evaluation job types",
+   "source": "br-evaluation-kb",
+   "quote": "In a retrieve-only RAG evaluation job, the report is based on the data retrieved from your RAG source",
+   "in": [
+    "Retrieve-only jobs score the retrieval alone"
+   ]
+  },
+  {
+   "claim": "MLflow registers to Model Registry, opt-in",
+   "source": "sm-mlflow-track-experiments-model-registration",
+   "quote": "Model Registry sync is an opt-in feature",
+   "in": [
+    "**synchronised to SageMaker Model Registry** (an opt-in setting)"
+   ]
+  },
+  {
+   "claim": "Clarify closed",
+   "source": "sm-clarify-availability-change",
+   "quote": "Amazon SageMaker Clarify is no longer open to new customers",
+   "in": [
+    "It's **closed to new customers**; AWS points to the open-source SHAP library"
+   ]
+  },
+  {
+   "claim": "Clarify uses SHAP internally",
+   "source": "sm-clarify-availability-change",
+   "quote": "Clarify computes feature attribution using the SHAP library internally",
+   "in": [
+    "Clarify itself uses SHAP"
+   ]
+  },
+  {
+   "claim": "PDP",
+   "source": "sm-clarify-model-explainability",
+   "quote": "partial dependence plots (PDPs) that show the marginal effect features have on the predicted outcome",
+   "in": [
+    "how the average prediction changes as one feature changes"
+   ]
+  },
+  {
+   "claim": "Disparate impact is a ratio",
+   "source": "sm-clarify-measure-post-training-bias",
+   "quote": "Measures the ratio of proportions of the predicted labels for the favored facet a and the disfavored facet d",
+   "in": [
+    "the same comparison as a **ratio**; 1 is equal"
+   ]
+  },
+  {
+   "claim": "Shadow tests have no user impact",
+   "source": "sm-shadow-tests",
+   "quote": "without any end user impact",
+   "in": [
+    "A shadow variant gets real requests, but only the production model answers users"
+   ]
+  },
+  {
+   "claim": "Real-time limits",
+   "source": "sm-deploy-model-options",
+   "quote": "Real-time inference can support payload sizes up to 25 MB and processing times of 60 seconds for regular responses and 8 min for streaming responses",
+   "in": [
+    "**60 s** (8 min streaming)",
+    "25 MB / 4 MB / 1 GB payload limits"
+   ]
+  },
+  {
+   "claim": "Serverless limits",
+   "source": "sm-deploy-model-options",
+   "quote": "It can support payload sizes up to 4 MB and processing times up to 60 seconds",
+   "in": [
+    "25 MB / 4 MB / 1 GB payload limits; 60 s / 60 s / 1 h time limits"
+   ]
+  },
+  {
+   "claim": "Async limits",
+   "source": "sm-deploy-model-options",
+   "quote": "support payloads up to 1 GB and long processing times up to one hour",
+   "in": [
+    "Asynchronous inference accepts payloads up to 1 GB and processing up to one hour"
+   ]
+  },
+  {
+   "claim": "Feature matrix still shows 6 MB",
+   "source": "sm-model-deploy-feature-matrix",
+   "quote": "Payload size < 6 MB",
+   "in": [
+    "Older study material gives 6 MB for real-time payloads"
+   ]
+  },
+  {
+   "claim": "Serverless memory",
+   "source": "sm-serverless-endpoints",
+   "quote": "minimum RAM size of 1024 MB (1 GB), and the maximum RAM size you can choose is 6144 MB (6 GB)",
+   "in": [
+    "**memory (1 to 6 GB)**"
+   ]
+  },
+  {
+   "claim": "Serverless exclusions",
+   "source": "sm-serverless-endpoints",
+   "quote": "not supported for Serverless Inference, including GPUs",
+   "in": [
+    "Serverless inference doesn't support GPUs",
+    "Not supported: GPUs, multi-model endpoints, VPC configuration, data capture"
+   ]
+  },
+  {
+   "claim": "Async scales to zero",
+   "source": "sm-async-inference-autoscale",
+   "quote": "scale down your asynchronous endpoints instances to zero",
+   "in": [
+    "Instances can scale **to zero** when the queue is empty"
+   ]
+  },
+  {
+   "claim": "Async backlog metric",
+   "source": "sm-async-inference-autoscale",
+   "quote": "a custom metric ... ApproximateBacklogSizePerInstance",
+   "in": [
+    "`ApproximateBacklogSizePerInstance`"
+   ]
+  },
+  {
+   "claim": "Batch transform one file one instance",
+   "source": "sm-batch-transform",
+   "quote": "If you have one input file but initialize multiple compute instances, only one instance processes the input file",
+   "in": [
+    "One input file is processed by only one instance",
+    "only one instance works on it"
+   ]
+  },
+  {
+   "claim": "Batch transform SplitType",
+   "source": "sm-batch-transform",
+   "quote": "set the SplitType parameter value to Line",
+   "in": [
+    "Set `SplitType` to `Line` to cut a large file into mini-batches"
+   ]
+  },
+  {
+   "claim": "MME same framework",
+   "source": "sm-multi-model-endpoints",
+   "quote": "ideal for hosting a large number of models that use the same ML framework on a shared serving container",
+   "in": [
+    "many models with the **same framework**"
+   ]
+  },
+  {
+   "claim": "MCE different frameworks",
+   "source": "sm-multi-container-endpoints",
+   "quote": "deploy multiple containers, that use different models or frameworks, on a single SageMaker AI endpoint",
+   "in": [
+    "models with **different** frameworks, each called directly"
+   ]
+  },
+  {
+   "claim": "Inference pipeline 2-15 containers",
+   "source": "sm-inference-pipelines",
+   "quote": "a linear sequence of two to fifteen containers",
+   "in": [
+    "2 to **15 containers run in sequence**",
+    "An inference pipeline runs 2 to 15 containers in sequence"
+   ]
+  },
+  {
+   "claim": "Container contract",
+   "source": "sm-your-algorithms-inference-code",
+   "quote": "must have a web server listening on port 8080 and must accept POST requests to the /invocations and /ping endpoints",
+   "in": [
+    "SageMaker calls /ping for health and /invocations for predictions on port 8080"
+   ]
+  },
+  {
+   "claim": "Model artifacts path",
+   "source": "sm-your-algorithms-inference-code",
+   "quote": "copies your model artifacts from the S3 location to the /opt/ml/model directory",
+   "in": [
+    "find the model files in **`/opt/ml/model`**"
+   ]
+  },
+  {
+   "claim": "Container response 60 s",
+   "source": "sm-your-algorithms-inference-code",
+   "quote": "must respond to requests within 60 seconds",
+   "in": [
+    "respond within 60 seconds"
+   ]
+  },
+  {
+   "claim": "Inference components",
+   "source": "sm-realtime-endpoints-deploy-models",
+   "quote": "tailoring how the required CPU cores, accelerators, and memory are allocated to the model",
+   "in": [
+    "each with its own CPU, GPU and memory share"
+   ]
+  },
+  {
+   "claim": "Lambda image size",
+   "source": "lambda-container",
+   "quote": "maximum uncompressed image size of 10 GB",
+   "in": [
+    "container images up to **10 GB**"
+   ]
+  },
+  {
+   "claim": "Target tracking recommended",
+   "source": "sm-endpoint-auto-scaling-policy",
+   "quote": "In most cases, we recommend using target tracking scaling policies",
+   "in": [
+    "**Target tracking** (recommended)"
+   ]
+  },
+  {
+   "claim": "Load test formula",
+   "source": "sm-endpoint-scaling-loadtest",
+   "quote": "SageMakerVariantInvocationsPerInstance = (MAX_RPS * SAFETY_FACTOR) * 60",
+   "in": [
+    "target = (MAX_RPS × SAFETY_FACTOR) × 60",
+    "(30 × 0.5) × 60 = 900 per minute"
+   ]
+  },
+  {
+   "claim": "Scale from zero with step scaling",
+   "source": "sm-endpoint-auto-scaling-zero-instances",
+   "quote": "To automate the provisioning process, you create a step scaling policy",
+   "in": [
+    "also used to scale up **from zero**"
+   ]
+  },
+  {
+   "claim": "Concurrent requests metric",
+   "source": "sm-monitoring-cloudwatch",
+   "quote": "The number of concurrent requests being received by the model",
+   "in": [
+    "**concurrent requests** per model"
+   ]
+  },
+  {
+   "claim": "Inf1 uses Inferentia",
+   "source": "ec2-types",
+   "quote": "1 x AWS Inferentia inference accelerator",
+   "in": [
+    "**Inf** (AWS **Inferentia**)"
+   ]
+  },
+  {
+   "claim": "GPU partitioning with MIG",
+   "source": "sm-inference-components-accelerator-partitioning",
+   "quote": "uses NVIDIA Multi-Instance GPU (MIG) to divide one physical GPU into multiple independent partitions",
+   "in": [
+    "MIG divides one physical GPU into separate parts with their own memory"
+   ]
+  },
+  {
+   "claim": "Inference Recommender load tests",
+   "source": "sm-inference-recommender",
+   "quote": "automating load testing and model tuning across SageMaker AI ML instances",
+   "in": [
+    "Inference Recommender runs load tests on different instances"
+   ]
+  },
+  {
+   "claim": "VpcConfig two subnets in two AZs",
+   "source": "sm-host-vpc",
+   "quote": "You must create at least two subnets in different availability zones in your private VPC, even if you have only one hosting instance",
+   "in": [
+    "At least two subnets in different Availability Zones",
+    "**at least two subnets in different Availability Zones**, even for one instance"
+   ]
+  },
+  {
+   "claim": "VPC containers not connected to internet",
+   "source": "sm-host-vpc",
+   "quote": "network connection within your VPC that is not connected to the internet",
+   "in": [
+    "These containers have **no internet access** through the VPC by default"
+   ]
+  },
+  {
+   "claim": "S3 gateway endpoint free",
+   "source": "vpc-gateway",
+   "quote": "There is no additional charge for using gateway endpoints",
+   "in": [
+    "**Gateway endpoint** for **S3** (no additional charge)",
+    "Gateway endpoints connect a VPC to S3 at no additional charge"
+   ]
+  },
+  {
+   "claim": "CloudFormation exports",
+   "source": "cfn-exports",
+   "quote": "you use the Fn::ImportValue function to import the exported values",
+   "in": [
+    "**exports** and `Fn::ImportValue`"
+   ]
+  },
+  {
+   "claim": "Exported value can't change while imported",
+   "source": "cfn-exports",
+   "quote": "As long as stacks are importing the subnet ID, you can't change or delete it",
+   "in": [
+    "An exported value can't be changed or deleted while another stack imports it"
+   ]
+  },
+  {
+   "claim": "Change sets",
+   "source": "cfn-changesets",
+   "quote": "Change sets allow you to preview how proposed changes to a stack might impact your r",
+   "in": [
+    "change sets preview updates"
+   ]
+  },
+  {
+   "claim": "Reserved tier terms",
+   "source": "br-service-tiers-inference",
+   "quote": "Customers can reserve capacity for 1 month or 3 month duration",
+   "in": [
+    "tokens per minute reserved for **1 or 3 months**"
+   ]
+  },
+  {
+   "claim": "Priority tier",
+   "source": "br-service-tiers-inference",
+   "quote": "The Priority tier delivers the fastest response times for a price premium over standard on-demand pricing",
+   "in": [
+    "Priority costs more and answers fastest"
+   ]
+  },
+  {
+   "claim": "Flex tier",
+   "source": "br-service-tiers-inference",
+   "quote": "For workloads that can handle longer processing times, the Flex tier offers cost-effective processing for a pricing discount",
+   "in": [
+    "Flex gives a discount in exchange for longer processing times"
+   ]
+  },
+  {
+   "claim": "Standard tier is default",
+   "source": "br-service-tiers-inference",
+   "quote": "By default all inference requests are routed to the Standard tier",
+   "in": [
+    "**On-demand, Standard tier**"
+   ]
+  },
+  {
+   "claim": "Batch inference via S3",
+   "source": "br-batch-inference",
+   "quote": "sending a single request and generating the responses in an Amazon S3 bucket",
+   "in": [
+    "Batch inference processes many prompts from S3 asynchronously"
+   ]
+  },
+  {
+   "claim": "Global profile 10% cheaper",
+   "source": "br-global-cross-region-inference",
+   "quote": "You save approximately 10% on both input and output token pricing compared to geographic cross-Region inference",
+   "in": [
+    "about **10% lower token prices**",
+    "cost about 10% less per token than geographic ones"
+   ]
+  },
+  {
+   "claim": "Provisioned Throughput billed hourly in MUs",
+   "source": "br-prov-throughput",
+   "quote": "You're billed hourly for a Provisioned Throughput that you purchase",
+   "in": [
+    "dedicated **model units**, billed hourly"
+   ]
+  },
+  {
+   "claim": "Custom models: provisioned or on-demand",
+   "source": "br-model-customization-use",
+   "quote": "Deploy custom model for on-demand inference",
+   "in": [
+    "**custom model deployment on demand**"
+   ]
+  },
+  {
+   "claim": "Custom Model Import",
+   "source": "br-import-pre-trained-model",
+   "quote": "import customized open-source foundation models. For example, Mistral AI or Llama models. It supports on-demand inference",
+   "in": [
+    "**Custom Model Import** brings open-weight models you tuned elsewhere (such as Llama or Mistral families)"
+   ]
+  },
+  {
+   "claim": "Managed KB recommended",
+   "source": "br-kb-build-managed",
+   "quote": "we recommend that you choose Bedrock Managed Knowledge Base",
+   "in": [
+    "**Managed knowledge base** (recommended by AWS)"
+   ]
+  },
+  {
+   "claim": "Sync is incremental",
+   "source": "br-kb-data-source-sync-ingest",
+   "quote": "Syncing is incremental, so Amazon Bedrock only processes added, modified, or deleted documents since the last sync",
+   "in": [
+    "Syncing is **incremental**: only added, changed or deleted documents are processed"
+   ]
+  },
+  {
+   "claim": "Must sync after change",
+   "source": "br-kb-data-source-sync-ingest",
+   "quote": "Each time you add, modify, or remove files from your data source, you must sync the data source",
+   "in": [
+    "Changes are visible only after a sync"
+   ]
+  },
+  {
+   "claim": "StartIngestionJob",
+   "source": "br-kb-data-source-sync-ingest",
+   "quote": "send a StartIngestionJob request",
+   "in": [
+    "`StartIngestionJob`"
+   ]
+  },
+  {
+   "claim": "Retrieve vs RetrieveAndGenerate",
+   "source": "br-kb-how-retrieval",
+   "quote": "generate a natural language response. Includes citations",
+   "in": [
+    "RetrieveAndGenerate returns the answer with references to the passages"
+   ]
+  },
+  {
+   "claim": "KB returns up to five results",
+   "source": "br-kb-test-config",
+   "quote": "returns up to five results in the response by default",
+   "in": [
+    "default **up to 5**",
+    "The default is up to five"
+   ]
+  },
+  {
+   "claim": "Hybrid search stores",
+   "source": "br-kb-test-config",
+   "quote": "Hybrid search is only supported for Amazon RDS, OpenSearch Serverless, and MongoDB",
+   "in": [
+    "it's supported for RDS, OpenSearch Serverless and MongoDB"
+   ]
+  },
+  {
+   "claim": "Structured KB uses SQL",
+   "source": "br-knowledge-base-build-structured",
+   "quote": "converts natural language queries into SQL queries",
+   "in": [
+    "For structured sources, Bedrock turns the question into SQL"
+   ]
+  },
+  {
+   "claim": "AgentCore any framework",
+   "source": "ac-what-is-bedrock-agentcore",
+   "quote": "work together or independently with any open-source framework such as CrewAI, LangGraph, LlamaIndex, and Strands Agents",
+   "in": [
+    "with any framework (LangGraph, CrewAI, Strands Agents) and any model"
+   ]
+  },
+  {
+   "claim": "Harness",
+   "source": "ac-what-is-bedrock-agentcore",
+   "quote": "A managed agent loop that lets you define and invoke AI agents with a single API call",
+   "in": [
+    "a managed agent loop: give model, instructions and tools"
+   ]
+  },
+  {
+   "claim": "Gateway makes MCP tools",
+   "source": "ac-gateway",
+   "quote": "converts APIs, Lambda functions, and existing services into Model Context Protocol (MCP)-compatible tools",
+   "in": [
+    "turns APIs and **Lambda** functions into **MCP** tools"
+   ]
+  },
+  {
+   "claim": "A2A servers in Runtime",
+   "source": "ac-runtime-a2a",
+   "quote": "lets you deploy and run Agent-to-Agent (A2A) servers in the AgentCore Runtime",
+   "in": [
+    "AgentCore Runtime can host both MCP and A2A servers"
+   ]
+  },
+  {
+   "claim": "Code Interpreter sandbox",
+   "source": "ac-code-interpreter-tool",
+   "quote": "write and execute code securely in sandbox environments",
+   "in": [
+    "Code Interpreter runs generated code in an isolated sandbox"
+   ]
+  },
+  {
+   "claim": "Agents Classic closed",
+   "source": "br-agents-classic-maintenance-mode",
+   "quote": "is now Amazon Bedrock Agents Classic and will no longer be open to new customers starting on July 30, 2026",
+   "in": [
+    "closed to new customers since 30 July 2026",
+    "Bedrock Agents Classic has been closed to new customers since 30 July 2026"
+   ]
+  },
+  {
+   "claim": "Sessions in microVMs",
+   "source": "ac-runtime-sessions",
+   "quote": "Each session in AgentCore Runtime receives its own dedicated microVM with isolated compute, memory, and filesystem resources",
+   "in": [
+    "A dedicated microVM isolates compute, memory and files"
+   ]
+  },
+  {
+   "claim": "Idle session 15 min",
+   "source": "ac-runtime-long-run",
+   "quote": "A session in idle state ... for 15 minutes gets automatically terminated",
+   "in": [
+    "An idle session ends after **15 minutes**",
+    "is seen as idle and ends after 15 minutes"
+   ]
+  },
+  {
+   "claim": "HealthyBusy",
+   "source": "ac-runtime-long-run",
+   "quote": "A session returning \"HealthyBusy\" remains alive beyond the idle timeout",
+   "in": [
+    "\"HealthyBusy\" tells the platform that work is still going on"
+   ]
+  },
+  {
+   "claim": "Session up to 8 hours",
+   "source": "ac-agents-tools-runtime",
+   "quote": "up to 8 hours on microVMs, or up to 14 days on Instances",
+   "in": [
+    "on microVMs a session can last **up to 8 hours**"
+   ]
+  },
+  {
+   "claim": "Runtime versions immutable",
+   "source": "ac-agent-runtime-versioning",
+   "quote": "Versions are immutable once created",
+   "in": [
+    "creates a new **immutable version**",
+    "Versions are immutable and stay available"
+   ]
+  },
+  {
+   "claim": "DEFAULT endpoint",
+   "source": "ac-agent-runtime-versioning",
+   "quote": "The DEFAULT endpoint automatically points to the latest version of your AgentCore Runtime",
+   "in": [
+    "`DEFAULT` always follows the **latest** version",
+    "DEFAULT always points to the newest version"
+   ]
+  },
+  {
+   "claim": "Memory strategies",
+   "source": "ac-memory-strategies",
+   "quote": "determine what types of information to extract from raw conversations",
+   "in": [
+    "Strategies decide what is extracted from conversations into long-term memory"
+   ]
+  },
+  {
+   "claim": "Built-in memory strategies",
+   "source": "ac-built-in-strategies",
+   "quote": "Semantic memory strategy User preference memory strategy Summary strategy Episodic memory strategy",
+   "in": [
+    "**semantic** (facts), **user preference**, **summary** and **episodic**"
+   ]
+  },
+  {
+   "claim": "Pipelines is serverless",
+   "source": "sm-pipelines",
+   "quote": "Auto-scaling serverless infrastructure",
+   "in": [
+    "ML work inside SageMaker; serverless; tracks lineage"
+   ]
+  },
+  {
+   "claim": "Step caching",
+   "source": "sm-pipelines-caching",
+   "quote": "Step caching reuses the output of a previous successful run of a step",
+   "in": [
+    "Step caching reuses the output of steps whose inputs and settings haven't changed"
+   ]
+  },
+  {
+   "claim": "EventBridge starts pipelines",
+   "source": "sm-pipeline-eventbridge",
+   "quote": "Amazon SageMaker Pipelines is supported as a target in Amazon EventBridge",
+   "in": [
+    "EventBridge can start a SageMaker pipeline directly"
+   ]
+  },
+  {
+   "claim": "Registry approval triggers deployment",
+   "source": "sm-model-registry-approve",
+   "quote": "PendingManualApproval to Approved – initiates CI/CD deployment for the approved model version",
+   "in": [
+    "A change to **Approved** can trigger the deployment pipeline"
+   ]
+  },
+  {
+   "claim": "Registry reject rolls back",
+   "source": "sm-model-registry-approve",
+   "quote": "Approved to Rejected – initiates CI/CD to deploy the latest model version with an Approved status",
+   "in": [
+    "deploy the latest version that's still approved"
+   ]
+  },
+  {
+   "claim": "Step Functions Standard",
+   "source": "sfn-types",
+   "quote": "long-running (up to one year), durable, and auditable workflows",
+   "in": [
+    "**Standard** workflows run up to **one year** with exactly-once steps",
+    "Standard workflows run for up to one year"
+   ]
+  },
+  {
+   "claim": "Step Functions Express",
+   "source": "sfn-types",
+   "quote": "They can run for up to five minutes. Express Workflows use an at-least-once model",
+   "in": [
+    "**Express** up to **five minutes**, at-least-once",
+    "Express workflows end after five minutes at most"
+   ]
+  },
+  {
+   "claim": "Step Functions .sync",
+   "source": "sfn-token",
+   "quote": "Run a Job (.sync) - Call a service and have Step Functions wait for a job to complete",
+   "in": [
+    "With .sync, Step Functions waits for the job to complete"
+   ]
+  },
+  {
+   "claim": "MWAA is managed Airflow",
+   "source": "mwaa",
+   "quote": "a managed service for Apache Airflow",
+   "in": [
+    "Amazon MWAA is managed Apache Airflow"
+   ]
+  },
+  {
+   "claim": "Manual approval seven days",
+   "source": "codepipeline-approval",
+   "quote": "if no one approves or rejects the action within seven days",
+   "in": [
+    "no answer within **seven days** counts as rejected",
+    "No answer within seven days has the same result as a rejection"
+   ]
+  },
+  {
+   "claim": "CodeBuild privileged mode",
+   "source": "codebuild-ts",
+   "quote": "Possible cause: You are not running your build in privileged mode",
+   "in": [
+    "**privileged mode** is off",
+    "Docker builds inside CodeBuild need privileged mode"
+   ]
+  },
+  {
+   "claim": "Connections pending",
+   "source": "codeconnections-pending",
+   "quote": "You must use the console to update a pending connection",
+   "in": [
+    "connection still **PENDING**: finish it in the console",
+    "are PENDING until someone completes them in the console"
+   ]
+  },
+  {
+   "claim": "Canary two steps",
+   "source": "sm-deployment-guardrails",
+   "quote": "While canary shifting lets you shift traffic in two steps",
+   "in": [
+    "one small part first, then the rest. **Two steps.**",
+    "Canary shifts traffic in two steps"
+   ]
+  },
+  {
+   "claim": "Rolling 5-50%",
+   "source": "sm-deployment-guardrails-rolling",
+   "quote": "batch size that is 5–50% of the capacity of your fleet",
+   "in": [
+    "replaces **5–50%** of the fleet per batch",
+    "Rolling replaces 5–50% of the fleet per batch"
+   ]
+  },
+  {
+   "claim": "Rollback needs alarms",
+   "source": "sm-deployment-guardrails-configuration",
+   "quote": "If you do not have any CloudWatch alarms set up to monitor your endpoint, then the auto-rollback functionality does not work",
+   "in": [
+    "**No alarms configured = no automatic rollback.**",
+    "Without alarms, there's nothing to trigger it"
+   ]
+  },
+  {
+   "claim": "Prompt variants up to three",
+   "source": "br-prompt-management-create",
+   "quote": "You can add up to three variants",
+   "in": [
+    "compares up to **three variants** side by side"
+   ]
+  },
+  {
+   "claim": "Prompt version is a snapshot",
+   "source": "br-prompt-management-deploy",
+   "quote": "A version is a snapshot of your prompt",
+   "in": [
+    "A version is a snapshot that doesn't change when the draft is edited"
+   ]
+  },
+  {
+   "claim": "Model Monitor types",
+   "source": "sm-model-monitor",
+   "quote": "Data quality - Monitor drift in data quality. Model quality - Monitor drift in model quality metrics",
+   "in": [
+    "Data quality, model quality, bias, feature attribution"
+   ]
+  },
+  {
+   "claim": "Model Monitor closed",
+   "source": "sm-model-monitor-availability-change",
+   "quote": "Amazon SageMaker Model Monitor is no longer open to new customers",
+   "in": [
+    "**Model Monitor is closed to new customers.**",
+    "Model Monitor is closed to new customers. AWS points to open-source solutions"
+   ]
+  },
+  {
+   "claim": "Model Monitor replacements",
+   "source": "sm-model-monitor-availability-change",
+   "quote": "The combination of the open-source Amazon SageMaker AI monitoring solutions, Amazon QuickSight governance dashboards, and Amazon CloudWatch",
+   "in": [
+    "open-source solutions with managed MLflow and Evidently AI, QuickSight and CloudWatch"
+   ]
+  },
+  {
+   "claim": "Model quality needs ground truth",
+   "source": "sm-model-monitor-model-quality",
+   "quote": "comparing the predictions that the model makes with the actual Ground Truth labels",
+   "in": [
+    "Model quality monitoring without ground truth isn't possible"
+   ]
+  },
+  {
+   "claim": "Baseline files",
+   "source": "sm-model-monitor-create-baseline",
+   "quote": "contained in the statistics.json file and the suggested baseline constraints are contained in the constraints.json file",
+   "in": [
+    "the baseline job writes `statistics.json` and `constraints.json`"
+   ]
+  },
+  {
+   "claim": "NDCG alert below 0.90",
+   "source": "sm-clarify-model-monitor-feature-attribution-drift",
+   "quote": "if the NDCG value is below 0.90, we automatically raise an alert",
+   "in": [
+    "raises an alert **below 0.90**"
+   ]
+  },
+  {
+   "claim": "Data Capture disk 75%",
+   "source": "sm-model-monitor-data-capture-endpoint",
+   "quote": "keep your disk utilization below 75%",
+   "in": [
+    "keep usage **below 75%**"
+   ]
+  },
+  {
+   "claim": "ModelLatency in microseconds",
+   "source": "sm-monitoring-cloudwatch",
+   "quote": "ModelLatency The interval of time taken by a model to respond ... Units: Microseconds",
+   "in": [
+    "SageMaker latencies are in **microseconds**",
+    "The unit is microseconds"
+   ]
+  },
+  {
+   "claim": "4XX errors",
+   "source": "sm-monitoring-cloudwatch",
+   "quote": "Invocation4XXErrors The number of InvokeEndpoint requests where the model returned a 4xx HTTP response code",
+   "in": [
+    "4XX errors come from bad requests"
+   ]
+  },
+  {
+   "claim": "TargetVariant overrides weights",
+   "source": "sm-model-ab-testing",
+   "quote": "the targeted routing overrides the random traffic distribution",
+   "in": [
+    "TargetVariant overrides the weights for this request"
+   ]
+  },
+  {
+   "claim": "Anomaly detection uses ML",
+   "source": "cw-anomaly",
+   "quote": "CloudWatch applies statistical and machine learning algorithms",
+   "in": [
+    "Anomaly detection learns the normal pattern and alarms on deviations"
+   ]
+  },
+  {
+   "claim": "Invocation logging off by default",
+   "source": "br-model-invocation-logging",
+   "quote": "Model invocation logging is disabled by default",
+   "in": [
+    "**off by default**",
+    "Invocation logging is disabled by default"
+   ]
+  },
+  {
+   "claim": "Invocation logging destinations",
+   "source": "br-model-invocation-logging",
+   "quote": "Supported destinations include Amazon CloudWatch Logs and Amazon Simple Storage Service (Amazon S3). Only destinations from the same account and Region are supported",
+   "in": [
+    "Supported destinations are S3 and CloudWatch Logs in the same account and Region"
+   ]
+  },
+  {
+   "claim": "AgentCore emits OTEL",
+   "source": "ac-observability",
+   "quote": "standardized OpenTelemetry (OTEL)-compatible format",
+   "in": [
+    "AgentCore sends telemetry in **OpenTelemetry (OTEL)** format"
+   ]
+  },
+  {
+   "claim": "ADOT for agents",
+   "source": "ac-observability-configure",
+   "quote": "instrument your code using the AWS Distro for Open Telemetry (ADOT) SDK",
+   "in": [
+    "the ADOT SDK sends it from agents that run anywhere"
+   ]
+  },
+  {
+   "claim": "Session concept",
+   "source": "ac-observability-telemetry",
+   "quote": "A session represents a complete interaction context between a user and an agent",
+   "in": [
+    "A **session** is the whole conversation"
+   ]
+  },
+  {
+   "claim": "CloudWatch genAI observability",
+   "source": "cw-genai",
+   "quote": "you can observe generative AI workloads, including Amazon Bedrock AgentCore agents",
+   "in": [
+    "**CloudWatch generative AI observability**"
+   ]
+  },
+  {
+   "claim": "CloudWatch Logs masking",
+   "source": "cw-masking",
+   "quote": "These policies let you audit and mask sensitive data that appears in log events",
+   "in": [
+    "Masking sensitive data with a data protection policy"
+   ]
+  },
+  {
+   "claim": "SageMaker Savings Plan 64%",
+   "source": "sm-inference-cost-optimization",
+   "quote": "SageMaker AI Savings Plan to help reduce your costs by up to 64%",
+   "in": [
+    "steady SageMaker use, **up to 64% off**"
+   ]
+  },
+  {
+   "claim": "Compute Savings Plans 66%",
+   "source": "sp-types",
+   "quote": "prices that are up to 66% off of On-Demand rates",
+   "in": [
+    "EC2, **Fargate, Lambda**, up to 66% off"
+   ]
+  },
+  {
+   "claim": "Compute SP covers Fargate and Lambda",
+   "source": "sp-types",
+   "quote": "They also apply to your Fargate and Lambda usage",
+   "in": [
+    "Compute Savings Plans apply to EC2, Fargate and Lambda"
+   ]
+  },
+  {
+   "claim": "EC2 Instance SP 72%",
+   "source": "sp-types",
+   "quote": "EC2 Instance Savings Plans provide savings up to 72% off On-Demand",
+   "in": [
+    "one instance family in one Region, up to 72% off"
+   ]
+  },
+  {
+   "claim": "Capacity Blocks",
+   "source": "ec2-capblocks",
+   "quote": "reserve GPU-based accelerated computing instances on a future date to support your short duration machine learning (ML) workloads",
+   "in": [
+    "Capacity Blocks reserve GPU instances for a future date and a short time"
+   ]
+  },
+  {
+   "claim": "Budget actions",
+   "source": "budgets-actions",
+   "quote": "applying an IAM policy or a service control policy (SCP). They also include targeting specific Amazon EC2 or Amazon RDS instances",
+   "in": [
+    "Budget actions can apply an IAM policy or an SCP, or target specific EC2 and RDS instances"
+   ]
+  },
+  {
+   "claim": "Cost Anomaly Detection",
+   "source": "cost-anomaly",
+   "quote": "uses machine learning models to detect and alert on anomalous spend patterns",
+   "in": [
+    "Cost Anomaly Detection uses ML to learn normal spending"
+   ]
+  },
+  {
+   "claim": "Compute Optimizer",
+   "source": "compute-optimizer",
+   "quote": "get rightsizing recommendations and find idle resources",
+   "in": [
+    "Compute Optimizer analyses utilisation metrics and gives rightsizing recommendations"
+   ]
+  },
+  {
+   "claim": "Prompt caching TTL",
+   "source": "br-prompt-caching",
+   "quote": "Many models support a 5-minute TTL",
+   "in": [
+    "**5 minutes** for many models, and each hit resets it"
+   ]
+  },
+  {
+   "claim": "Prompt caching static first",
+   "source": "br-prompt-caching",
+   "quote": "Keep static content at the beginning of your prompt and dynamic content at the end",
+   "in": [
+    "put **static content first** (instructions, documents)"
+   ]
+  },
+  {
+   "claim": "CountTokens",
+   "source": "br-count-tokens",
+   "quote": "Monitor your token usage by counting tokens before running inference",
+   "in": [
+    "CountTokens returns the count without running inference"
+   ]
+  },
+  {
+   "claim": "max_tokens is deducted up front",
+   "source": "br-quotas-token-burndown",
+   "quote": "The max_tokens value is deducted from your quota at the beginning of each request",
+   "in": [
+    "Bedrock deducts the input tokens plus max_tokens from the quota when a request starts"
+   ]
+  },
+  {
+   "claim": "Application inference profiles",
+   "source": "br-inference-profiles",
+   "quote": "Attach tags to an application inference profile to track costs",
+   "in": [
+    "Application inference profiles can be tagged"
+   ]
+  },
+  {
+   "claim": "IAM principal attribution",
+   "source": "br-cost-mgmt-iam-principal-tracking",
+   "quote": "per-user and per-role cost visibility without code changes",
+   "in": [
+    "shows cost by user or role, without code changes"
+   ]
+  },
+  {
+   "claim": "PassRole",
+   "source": "iam-passrole",
+   "quote": "you must grant the PassRole permission to the user's IAM user, role, or group",
+   "in": [
+    "PassRole belongs to the person or pipeline that starts the job"
+   ]
+  },
+  {
+   "claim": "Short-term key 12 hours",
+   "source": "br-api-keys",
+   "quote": "Short-term – Lasts up to 12 hours (or the duration of your session, whichever is shorter)",
+   "in": [
+    "**short-term** Bedrock API key: **up to 12 hours**",
+    "Short-term keys last up to 12 hours and are recommended for production"
+   ]
+  },
+  {
+   "claim": "Long-term key exploration only",
+   "source": "br-api-keys",
+   "quote": "Long-term keys are for exploration only",
+   "in": [
+    "Long-term keys are recommended only for exploration"
+   ]
+  },
+  {
+   "claim": "Network isolation",
+   "source": "sm-mkt-algo-model-internet-free",
+   "quote": "your training and inference containers can't make any outbound network calls to any service, including Amazon S3",
+   "in": [
+    "the container can't make any outbound calls, not even to S3"
+   ]
+  },
+  {
+   "claim": "Network isolation: SageMaker moves data",
+   "source": "sm-mkt-algo-model-internet-free",
+   "quote": "SageMaker AI still handles all necessary Amazon S3 download and upload operations using your SageMaker AI execution role",
+   "in": [
+    "SageMaker still moves the input and output data itself"
+   ]
+  },
+  {
+   "claim": "Inter-container encryption slower",
+   "source": "sm-train-encrypt",
+   "quote": "Enabling inter-container traffic encryption can increase training time",
+   "in": [
+    "This setting protects the traffic between nodes and can make training slower"
+   ]
+  },
+  {
+   "claim": "Bedrock PrivateLink",
+   "source": "br-vpc-interface-endpoints",
+   "quote": "use AWS PrivateLink to create a private connection between your VPC and Amazon Bedrock",
+   "in": [
+    "Bedrock uses interface endpoints"
+   ]
+  },
+  {
+   "claim": "Inspector targets",
+   "source": "inspector",
+   "quote": "Amazon Inspector discovers and scans Amazon EC2 instances ... container images in Amazon ECR ... and Lambda functions",
+   "in": [
+    "**ECR images, Lambda functions, EC2 instances**"
+   ]
+  },
+  {
+   "claim": "CodeGuru no new associations",
+   "source": "codeguru-change",
+   "quote": "As of November 7, 2025, you can't create new repository associations in Amazon CodeGuru Reviewer",
+   "in": [
+    "No new repository associations since **7 November 2025**",
+    "Since 7 November 2025, CodeGuru Reviewer works only with existing associations"
+   ]
+  },
+  {
+   "claim": "ECR immutable tags",
+   "source": "ecr-immut",
+   "quote": "ImageTagAlreadyExistsException error is returned if you push an image with a tag that is already in the repository",
+   "in": [
+    "With immutable tags, a push with an existing tag is rejected"
+   ]
+  },
+  {
+   "claim": "CloudTrail data events off by default",
+   "source": "cloudtrail-data",
+   "quote": "By default, trails and event data stores do not log data events",
+   "in": [
+    "**Data events** (such as S3 object reads) must be switched on"
+   ]
+  },
+  {
+   "claim": "Config SageMaker rule",
+   "source": "config-rules",
+   "quote": "sagemaker-endpoint-configuration-kms-key-configured",
+   "in": [
+    "Rules such as \"endpoint must use a KMS key\""
+   ]
+  },
+  {
+   "claim": "Guardrail blocks input before model",
+   "source": "br-guardrails-how",
+   "quote": "a configured blocked message response is returned and the foundation model inference is discarded",
+   "in": [
+    "If the input is blocked, the model isn't called"
+   ]
+  },
+  {
+   "claim": "Grounding threshold range",
+   "source": "br-guardrails-contextual-grounding-check",
+   "quote": "configure threshold values of grounding and relevance between 0 and 0.99",
+   "in": [
+    "Grounding uses a threshold from **0 to 0.99**"
+   ]
+  },
+  {
+   "claim": "Higher threshold stricter",
+   "source": "br-guardrails-contextual-grounding-check",
+   "quote": "A higher threshold requires responses to be grounded or relevant with a high degree of confidence",
+   "in": [
+    "A **higher threshold is stricter**"
+   ]
+  },
+  {
+   "claim": "Word filter exact match",
+   "source": "br-guardrails-components",
+   "quote": "define a set of custom words or phrases (exact match)",
+   "in": [
+    "A word filter blocks only exact words"
+   ]
+  },
+  {
+   "claim": "ApplyGuardrail without model",
+   "source": "br-guardrails-use-independent-api",
+   "quote": "assess any text using your pre-configured Amazon Bedrock Guardrails, without invoking the foundation models",
+   "in": [
+    "ApplyGuardrail checks any text without calling a Bedrock model"
+   ]
+  },
+  {
+   "claim": "PII filter ignores tool arguments",
+   "source": "br-guardrails-sensitive-filters",
+   "quote": "PII the model generates into tool call arguments",
+   "in": [
+    "doesn't check the arguments a model writes for **tool calls**"
+   ]
+  },
+  {
+   "claim": "Tag user input",
+   "source": "br-guardrails-prompt-attack",
+   "quote": "you should tag the user inputs in the input prompt",
+   "in": [
+    "with **user input tagged**"
+   ]
+  },
+  {
+   "claim": "Org-level guardrails",
+   "source": "br-guardrails-enforcements",
+   "quote": "automatically apply safeguards across multiple accounts in an organization through AWS Organizations",
+   "in": [
+    "Organization-level enforcement applies a guardrail across accounts"
+   ]
+  },
+  {
+   "claim": "Cedar policies at Gateway",
+   "source": "ac-policy",
+   "quote": "Policies are constructed using Cedar language",
+   "in": [
+    "against rules in the **Cedar** language"
+   ]
+  },
+  {
+   "claim": "Providers have no access",
+   "source": "br-data-protection",
+   "quote": "Model providers don't have any access to those accounts",
+   "in": [
+    "aren't shared with model providers"
+   ]
+  },
+  {
+   "claim": "Tag backfill 12 months",
+   "source": "cost-backfill",
+   "quote": "from the first day of the current month or of any of the previous 12 months",
+   "in": [
+    "backfill an activated tag for up to 12 past months"
+   ]
+  }
+ ]
+}

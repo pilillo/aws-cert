@@ -5,6 +5,7 @@ Free study trainers for AWS certification exams: short illustrated lessons, 10-q
 | Folder | Exam | Lessons | Questions |
 |---|---|---|---|
 | [`solution-architect/`](solution-architect/) | AWS Certified Solutions Architect – Associate (SAA-C03) | 34 | 341 |
+| [`machine-learning-engineer/`](machine-learning-engineer/) | AWS Certified Machine Learning Engineer – Associate (MLA-C02) | 36 | 326 |
 
 ## Layout
 

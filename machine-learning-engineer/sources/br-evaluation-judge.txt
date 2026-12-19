@@ -1,0 +1,80 @@
+# https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html fetched 2026-12-19
+Evaluate model performance using another LLM as a judge - Amazon Bedrock
+View a markdown version of this page Evaluate model performance using another LLM as a judge - Amazon Bedrock Documentation Amazon Bedrock User Guide Supported models
+§ Evaluate model performance using another LLM as a judge
+With a model evaluation job that uses a judge model, Amazon Bedrock uses an LLM to score another model's responses and provide an
+explanation of how it scored each prompt and response pair. Scores and explanations are available in the Amazon Bedrock console through the
+Evaluations page. This kind of model evaluation requires two different models, a generator model and an evaluator model .
+You define prompts for the generator model in a dataset, and the evaluator model scores the responses to those prompts based on metrics
+you select. The metrics summary card in the console displays a histogram that shows the number of times a responses received a certain score, and explanations of the score for
+the first five prompts found in your dataset. The full evaluation job report is available in the Amazon S3 bucket you specify when you create the model evaluation job. When you create the model evaluation job, you can either select an Amazon Bedrock model as the generator model, or you can evaluate a non-Amazon Bedrock model by providing
+your own inference response data in the prompt dataset. If you provide your own response data, Amazon Bedrock skips the model invoke step and directly evaluates the
+data you supply. To rate the generator models' responses, Amazon Bedrock provides a set of built-in metrics you can select from. Each metric uses a different prompt for the evaluator model.
+You can also define your own custom metrics for your particular business case. See Use metrics to understand model performance to learn more.
+§ Supported models
+§ Supported evaluator models (built-in metrics)
+To create an evaluation job that uses an LLM as a judge with Amazon Bedrock's built-in metrics, you need access to at least one of the judge models in the following list. To learn more about gaining access to models and Region availability,
+see Request access to models .
+Amazon Nova Pro – amazon.nova-pro-v1:0
+Amazon Nova 2 Lite – amazon.nova-2-lite-v1:0
+Amazon Nova Micro – amazon.nova-micro-v1:0
+Amazon Nova Premier – amazon.nova-premier-v1:0
+Anthropic Claude 3.5 Sonnet v1 – anthropic.claude-3-5-sonnet-20240620-v1:0
+Anthropic Claude 3.5 Sonnet v2 – anthropic.claude-3-5-sonnet-20241022-v2:0
+Anthropic Claude 3.7 Sonnet – anthropic.claude-3-7-sonnet-20250219-v1:0
+Anthropic Claude Sonnet 4 – anthropic.claude-sonnet-4-20250514-v1:0
+Anthropic Claude 3 Haiku – anthropic.claude-3-haiku-20240307-v1:0
+Anthropic Claude 3.5 Haiku – anthropic.claude-3-5-haiku-20241022-v1:0
+Anthropic Claude Haiku 4.5 – anthropic.claude-haiku-4-5-20251001-v1:0
+Anthropic Claude Opus 4.5 – anthropic.claude-opus-4-5-20251101-v1:0
+OpenAI GPT-5.4 – openai.gpt-5.4
+OpenAI GPT-5.5 – openai.gpt-5.5
+Anthropic Claude Sonnet 4.6 – anthropic.claude-sonnet-4-6
+Anthropic Claude Opus 4.6 – anthropic.claude-opus-4-6-v1
+Anthropic Claude Opus 4.7 – anthropic.claude-opus-4-7
+Anthropic Claude Opus 4.8 – anthropic.claude-opus-4-8
+Anthropic Claude Sonnet 4.0 – anthropic.claude-sonnet-4-20250514-v1:0
+Anthropic Claude Sonnet 4.5 – anthropic.claude-sonnet-4-5-20250929-v1:0
+Meta Llama 3.1 70B Instruct – meta.llama3-1-70b-instruct-v1:0
+Mistral Large – mistral.mistral-large-2402-v1:0
+Cross Region inference profiles are supported for the listed models. To learn more, see Find supported cross-Region inference profiles .
+§ Supported evaluator models (custom metrics)
+To create an evaluation job that uses an LLM as a judge with custom metrics, you need access to at least one of the judge models in the following list.
+Mistral Large 24.02 – mistral.mistral-large-2402-v1:0
+Mistral Large 24.07 – mistral.mistral-large-2407-v1:0
+Anthropic Claude 3.5 Sonnet v1 – anthropic.claude-3-5-sonnet-20240620-v1:0
+Anthropic Claude 3.5 Sonnet v2 – anthropic.claude-3-5-sonnet-20241022-v2:0
+Anthropic Claude 3.7 Sonnet – anthropic.claude-3-7-sonnet-20250219-v1:0
+Anthropic Claude Sonnet 4 – anthropic.claude-sonnet-4-20250514-v1:0
+Anthropic Claude 3 Haiku 3 – anthropic.claude-3-haiku-20240307-v1:0
+Anthropic Claude 3 Haiku 3.5 – anthropic.claude-3-5-haiku-20241022-v1:0
+Meta Llama 3.1 70B Instruct – meta.llama3-1-70b-instruct-v1:0
+Meta Llama 3.3 70B Instruct – meta.llama3-3-70b-instruct-v1:0
+Amazon Nova Pro – amazon.nova-pro-v1:0
+Amazon Nova 2 Lite – amazon.nova-2-lite-v1:0
+Amazon Nova Micro – amazon.nova-micro-v1:0
+Amazon Nova Premier – amazon.nova-premier-v1:0
+Anthropic Claude Haiku 4.5 – anthropic.claude-haiku-4-5-20251001-v1:0
+Anthropic Claude Opus 4.5 – anthropic.claude-opus-4-5-20251101-v1:0
+OpenAI GPT-5.4 – openai.gpt-5.4
+OpenAI GPT-5.5 – openai.gpt-5.5
+Anthropic Claude Sonnet 4.6 – anthropic.claude-sonnet-4-6
+Anthropic Claude Opus 4.6 – anthropic.claude-opus-4-6-v1
+Anthropic Claude Opus 4.7 – anthropic.claude-opus-4-7
+Anthropic Claude Opus 4.8 – anthropic.claude-opus-4-8
+Anthropic Claude Sonnet 4.0 – anthropic.claude-sonnet-4-20250514-v1:0
+Anthropic Claude Sonnet 4.5 – anthropic.claude-sonnet-4-5-20250929-v1:0
+Cross Region inference profiles are supported for the listed models. To learn more, see Find supported cross-Region inference profiles .
+§ Supported generator models
+You can use the following model types in Amazon Bedrock as the generator model in an evaluation job. You can also bring your own inference response data from non-Amazon Bedrock models.
+Foundation models – Using models with Bedrock
+Models invoked through the OpenAI Responses API on the bedrock-mantle endpoint – Responses API
+Amazon Bedrock Marketplace models – Amazon Bedrock Marketplace
+Customized foundation models – Customize your model to improve its performance for your use case
+Imported foundation models – Use Custom model import to import a customized open-source model into Amazon Bedrock
+Prompt routers – Understanding intelligent prompt routing in Amazon Bedrock
+Models for which you have purchased Provisioned Throughput – Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock
+OpenAI Responses API console support not available You can use generator models invoked through the OpenAI Responses API only through the AWS CLI and the Amazon Bedrock API. The Amazon Bedrock console doesn't support selecting these models.
+Document Conventions Manage a work team for human
+evaluations Prompt
+datasets Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

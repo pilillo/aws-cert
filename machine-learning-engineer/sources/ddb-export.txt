@@ -1,0 +1,30 @@
+# https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html fetched 2026-12-19
+DynamoDB data export to Amazon S3: how it works - Amazon DynamoDB
+View a markdown version of this page DynamoDB data export to Amazon S3: how it works - Amazon DynamoDB Documentation Amazon DynamoDB Developer Guide
+§ DynamoDB data export to Amazon S3: how it works
+DynamoDB export to S3 is a fully managed solution for exporting your DynamoDB data to an Amazon S3
+bucket at scale. Using DynamoDB export to S3, you can export data from an Amazon DynamoDB table from
+any time within your point-in-time recovery
+(PITR) window to an Amazon S3 bucket. You need to enable PITR on your table to use
+the export functionality. This feature enables you to perform analytics and complex queries
+on your data using other AWS services such as Athena, AWS Glue, Amazon SageMaker AI, Amazon EMR, and
+AWS Lake Formation. DynamoDB export to S3 allows you to export both full and incremental data from your DynamoDB
+table. You can also run a filtered export with both full exports and incremental exports to get only
+a subset of your table data instead of the entire table. For more information, see Filtering a table export . Exports are
+asynchronous, they don't consume read capacity
+units (RCUs) and have no impact on table performance and availability. The export
+file formats supported are DynamoDB JSON and Amazon Ion formats. You can also export data to an
+S3 bucket owned by another AWS account and to a different AWS region. Your data is always
+encrypted end-to-end. Note No service-level agreement (SLA) guarantees export completion times, and these times
+can vary. An export's duration depends on factors such as the size of the table or data
+being exported, how the data is distributed across the table, and other exports that are
+in progress. For this reason, avoid building workflows that depend on an export
+completing within a fixed amount of time. DynamoDB full exports are charged based on the size of the DynamoDB table (table data and local
+secondary indexes) at the point in time for which the export is done. DynamoDB incremental
+exports are charged based on the size of data processed from your continuous backups for the
+time period being exported. Incremental export has a minimum charge of 10MB. A filtered export is charged at the same rate, with no additional charge for filtering. When a filtered export uses a key condition to select a single partition key value, the export reads less data, and you are charged only for that matched data, subject to a 10 MB minimum per export. Additional charges apply for storing exported data in Amazon S3 and
+for PUT requests made against your Amazon S3 bucket. For more information about
+these charges, see Amazon DynamoDB pricing
+and Amazon S3 pricing . For specifics on service quotas, see Table export to Amazon S3 .
+§ Topics
+Requesting a table export in DynamoDB Filtering a table export DynamoDB table export output format Document Conventions Best practices Requesting a table export Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

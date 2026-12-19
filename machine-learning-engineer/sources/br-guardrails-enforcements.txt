@@ -1,0 +1,244 @@
+# https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html fetched 2026-12-19
+Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements - Amazon Bedrock
+View a markdown version of this page Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements - Amazon Bedrock Documentation Amazon Bedrock User Guide Implementation guide Monitoring Pricing Frequently Asked Questions
+§ Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements
+Amazon Bedrock Guardrails allows you to automatically apply safeguards across multiple accounts in an organization through AWS Organizations Amazon Bedrock policies . This enables uniform protection across all accounts with centralized control and management. Additionally, this capability also offers flexibility to apply account-level and application-specific controls depending on use-case requirements.
+§ Key capabilities
+The following are the key capabilities of guardrails enforcements:
+Organization-level enforcement – Apply guardrails for all model invocations with Amazon Bedrock across organization units (OUs), individual accounts, or your entire organization using Amazon Bedrock policies with AWS Organizations.
+Account-level enforcement – Designate a particular version of a guardrail within an AWS account for all Amazon Bedrock model invocations from that account.
+Layered protection – Combine organization and application-specific guardrails when both are present. The effective safety control will be a union of both guardrails with the most restrictive controls taking precedence in case of the same control from both guardrails.
+The following topics describe how to use Amazon Bedrock Guardrails enforcements:
+§ Topics
+Implementation guide Monitoring Pricing Frequently Asked Questions
+§ Implementation guide
+The steps below provide details on implementing guardrails enforcements for accounts within an AWS Organization and for a single AWS account. With these enforcements, all model invocations to Amazon Bedrock will enforce the safeguards configured within the designated guardrail.
+§ Organization-level enforcement
+This section details setting up guardrail enforcement across your AWS organization. Once set up, you'll have a guardrail that automatically applies to all Amazon Bedrock model invocations across specified accounts or OUs.
+How multiple attachments are combined Amazon Bedrock policies are a declarative policy type, so they do not behave like service control policies (SCPs). You can attach a Amazon Bedrock policy at the organization root, at an OU, and at an individual account, but AWS Organizations does not enforce each attachment separately. Instead, it applies declarative policy inheritance rules to the attachments an account inherits and resolves them into a single effective policy for that account. Where a parent and a child policy both set the same value, such as the guardrail identifier , the inheritance operators in the policy documents determine which value survives — it is not a union of every attachment in the tree. For the rules, see Understanding management policy inheritance and Amazon Bedrock policy syntax and examples in the AWS Organizations User Guide . Because of this, do not assume that a guardrail attached higher in the organization is enforced in addition to one attached closer to the account. To confirm which guardrail configuration is in effect for a specific account, call DescribeEffectivePolicy with that account ID as the target, as described in the verification step that follows.
+§ Prerequisites
+AWS Organization administrators (with management account access) with permissions to create guardrails and manage AWS Organizations policies.
+§ What you'll need
+The following are required:
+AWS Organizations with management account access
+IAM permissions to create guardrails and manage AWS Organizations policies
+Understanding of your organization's safety requirements
+§ To set up organization-level guardrail enforcement
+§ Plan your guardrail configuration
+Define your safeguards:
+Review available guardrail filters in the Amazon Bedrock Guardrails documentation
+Identify which filter you need. Currently, content filters, denied topics, word filters, sensitive information filters, contextual grounding checks are supported.
+Important Do not include the automated reasoning policy, as it is unsupported for guardrail enforcements. If an Amazon Bedrock policy in AWS Organizations names a guardrail that includes an automated reasoning policy, AWS Organizations reports an invalid effective policy and doesn't apply it.
+Identify target accounts:
+Determine which OUs, accounts, or your entire organization will have this guardrail enforced
+§ Create your guardrail in the management account
+Create a guardrail in every region where you want to enforce it with one of the following methods:
+Using the AWS Management Console:
+Sign in to the AWS Management Console with an IAM identity that has permissions to use the Amazon Bedrock console. Then, open the Amazon Bedrock console at
+https://console.aws.amazon.com/bedrock .
+In the left navigation panel, choose Guardrails
+Choose Create guardrail
+Follow the wizard to configure your desired filters or safeguards (content filters, denied topics, word filters, sensitive information filters, contextual grounding checks)
+Do not enable the automated reasoning policy
+Complete the wizard to create your guardrail
+Using the API: Use the CreateGuardrail API
+§ Verify
+Once created, you should see it in the list of guardrails on the Guardrails landing page or search for it in the list of guardrails using the guardrail name
+§ Create a guardrail version
+Create a numeric version to ensure the guardrail configuration remains immutable and cannot be modified by member accounts.
+Using the AWS Management Console:
+Select the guardrail created in the previous step in the Guardrails page on the Amazon Bedrock console
+Choose Create version
+Note the guardrail ARN and the version number (for example, "1", "2")
+Using the API: Use the CreateGuardrailVersion API
+§ Verify
+Confirm the version was created successfully by checking the list of versions on the Guardrail detail page.
+§ Attach a resource-based policy
+Enable cross-account access by attaching a resource-based policy to your guardrail.
+Using the AWS Management Console – To attach a resource-based policy using the console:
+In the Amazon Bedrock Guardrails console, select your guardrail
+Choose Add to add a resource-based policy
+Add a policy that grants bedrock:ApplyGuardrail permission to all the member accounts or organization. See Share guardrail with your organization in Using resource-based policies for guardrails .
+Save the policy
+Note If the guardrail isn't shared with your organization, AWS Organizations reports the Amazon Bedrock effective policy as invalid with the error code RESOURCE_NOT_SHARED . Make sure no statement in the resource-based policy denies bedrock:ApplyGuardrail to your organization, because a deny overrides the grant and gives the same error. For a guardrail with cross-Region inference enabled, the resource-based policy of each guardrail profile must also grant bedrock:ApplyGuardrail to your organization. Attach the resource-based policy before you complete step 7. If you add it after you attach the AWS Organizations policy, update or reattach that policy so that AWS Organizations validates it again. For more information, see About invalid effective policy alerts in the AWS Organizations User Guide .
+§ Verify
+Test access from a member account using the ApplyGuardrail API to ensure authorization is configured correctly.
+§ Configure IAM permissions in member accounts
+Ensure all roles in member accounts have IAM permissions to access the enforced guardrail.
+§ Required permissions
+Member account roles need bedrock:ApplyGuardrail permission for the management account's guardrail. See Set up permissions to use Amazon Bedrock Guardrails for detailed IAM policy examples
+§ Verify
+Confirm that roles with scoped down permissions in member accounts can successfully call the ApplyGuardrail API with the guardrail.
+§ Enable the Amazon Bedrock Policy Type in AWS Organizations
+Using the AWS Management Console – To enable the Amazon Bedrock policy type using the console:
+Navigate to the AWS Organizations console
+Choose Policies
+Choose Amazon Bedrock policies
+Choose Enable Amazon Bedrock policies to enable the Amazon Bedrock policy type for your organization
+Using the API – Use the AWS Organizations EnablePolicyType API with policy type BEDROCK_POLICY
+§ Verify
+Confirm the Amazon Bedrock policy type shows as enabled in the AWS Organizations console.
+§ Create and attach an AWS Organizations policy
+Create a management policy that specifies your guardrail and attach it to your target accounts or OUs.
+Using the AWS Management Console – To create and attach an AWS Organizations policy using the console:
+In the AWS Organizations console, navigate to Policies > Amazon Bedrock policies
+Choose Create policy
+Specify your guardrail ARN and version
+Important Make sure you specify the correct guardrail ARN in the policy. If the ARN is incorrect, the guardrail version doesn't exist, or the guardrail isn't shared with your organization, the effective policy is invalid. Affected accounts keep their last applied valid effective policy. If no valid effective policy was applied before, the accounts have no organization-level guardrail. To view the issue, see About invalid effective policy alerts in the AWS Organizations User Guide .
+Configure selective content guarding controls (optional).
+Amazon Bedrock APIs allow callers to tag specific content within their input prompts for guardrail evaluation.
+Selective content guarding controls let administrators decide whether to honor tagging decisions made by API callers.
+The system and messages controls determine how system prompts and message content are processed by guardrails. Each accepts one of the following values:
+Selective : Only evaluate content within guard content tags. When no tags are specified, the behavior depends on the control. For system , no content is evaluated, and for messages , all content is evaluated.
+Comprehensive : Evaluate all content, regardless of guard content tags.
+If not configured, both controls default to Comprehensive .
+{
+"bedrock": {
+"guardrail_inference": {
+"us-east-1": {
+"config_1": {
+"identifier": {
+"@@assign": "arn:aws:bedrock:us-east-1:123456789012:guardrail/guardrail-id:1"
+},
+"selective_content_guarding": {
+"system": {
+"@@assign": "selective"
+},
+"messages": {
+"@@assign": "comprehensive"
+}
+},
+"model_enforcement": {
+"included_models": {
+"@@assign": ["ALL"]
+},
+"excluded_models": {
+"@@assign": ["amazon.titan-embed-text-v2:0", "cohere.embed-english-v3"]
+}
+}
+}
+}
+}
+}
+}
+Save the policy
+Attach the policy to your desired targets (organization root, OUs, or individual accounts) by navigating to the Targets tab and choosing Attach
+Using the API – Use the AWS Organizations CreatePolicy API with policy type BEDROCK_POLICY . Use AttachPolicy to attach to targets
+Learn more: Amazon Bedrock policies in AWS Organizations
+§ Verify
+Check that the policy is attached to the correct targets in the AWS Organizations console.
+§ Test and verify enforcement
+Test that the guardrail is being enforced on member accounts.
+§ Verify which guardrail is enforced
+Using the AWS Management Console – From a member account, navigate to the Amazon Bedrock console, choose Guardrails in the left navigation panel. On the Guardrails home page, you should see the organization enforced guardrail under the section Organization-level enforcement configurations in the management account and Organization-level enforced guardrails in the member account
+Using the API – From a member account, call DescribeEffectivePolicy with your member account ID as the target ID
+§ Check for invalid effective policies
+After you attach the AWS Organizations policy, do the following to check for invalid effective policies:
+If the guardrail isn't listed for an account, check whether AWS Organizations marked the effective policy as invalid. AWS Organizations doesn't apply an invalid effective policy. The account keeps its last applied valid effective policy.
+From the management account or a delegated administrator account, look for the warning banner on the AWS accounts page of the AWS Organizations console, or call ListAccountsWithInvalidEffectivePolicy with policy type BEDROCK_POLICY .
+For the error codes and the fix for each one, see About invalid effective policy alerts in the AWS Organizations User Guide .
+§ Test from a member account
+Make a Amazon Bedrock inference call using InvokeModel , InvokeModelWithResponseStream , Converse , or ConverseStream .
+The enforced guardrail should automatically apply to both inputs and outputs
+Check the response for guardrail assessment information. The guardrail response will include enforced guardrail information.
+§ Account-level enforcement
+This section details setting up guardrail enforcement within a single AWS account. Once set up, you'll have a guardrail that automatically applies to all Amazon Bedrock model invocations in your account.
+§ Prerequisites
+AWS account administrators with permissions to create guardrails and configure account-level settings.
+§ What you'll need
+The following are required:
+An AWS account with appropriate IAM permissions
+Understanding of your account's safety requirements
+§ To set up account-level guardrail enforcement
+§ Plan your guardrail configuration
+§ Define your safeguards
+To define your safeguards:
+Review available guardrail filters in the Amazon Bedrock Guardrails documentation
+Identify which filter you need. Currently, content filters, denied topics, word filters, sensitive information filters, contextual grounding checks are supported.
+Important Do not include the automated reasoning policy, as it is unsupported for guardrail enforcements and will cause runtime failures
+§ Create your guardrail
+Create a guardrail in every region where you want to enforce it.
+§ Via AWS Management Console
+To create a guardrail using the console:
+Sign in to the AWS Management Console with an IAM identity that has permissions to use the Amazon Bedrock console. Then, open the Amazon Bedrock console at
+https://console.aws.amazon.com/bedrock .
+In the left navigation panel, choose Guardrails
+Choose Create guardrail
+Follow the wizard to configure your desired policies (content filters, denied topics, word filters, sensitive information filters)
+Do not enable the automated reasoning policy
+Complete the wizard to create your guardrail
+§ Via API
+Use the CreateGuardrail API
+§ Verify
+Once created, you should see it in the list of guardrails on the Guardrails landing page or search for it in the list of guardrails using the guardrail name
+§ Create a guardrail version
+Create a numeric version to ensure the guardrail configuration remains immutable and cannot be modified by member accounts.
+§ Via AWS Management Console
+To create a guardrail version using the console:
+Select the guardrail created in the previous step in the Guardrails page on the Amazon Bedrock console
+Choose Create version
+Note the guardrail ARN and the version number (for example, "1", "2")
+§ Via API
+Use the CreateGuardrailVersion API
+§ Verify
+Confirm the version was created successfully by checking the list of versions on the Guardrail detail page.
+§ Attach a resource-based policy (optional)
+If you want to share the guardrail with specific roles in your account, attach a resource-based policy.
+§ Via AWS Management Console
+To attach a resource-based policy using the console:
+In the Amazon Bedrock Guardrails console, select your guardrail
+Choose Add to add a resource-based policy
+Add a policy that grants bedrock:ApplyGuardrail permission to the desired roles
+Save the policy
+§ Enable account-level enforcement
+Configure the account to use your guardrail for all Amazon Bedrock invocations. This must be done in every region where you want enforcement.
+§ Via AWS Management Console
+To enable account-level enforcement using the console:
+Navigate to the Amazon Bedrock console
+Choose Guardrails in the left navigation panel
+Under the Account-level enforcement configurations section, choose Add
+Select your guardrail and version
+Configure selective content guarding controls (optional).
+Amazon Bedrock APIs allow callers to tag specific content within their input prompts for guardrail evaluation.
+Selective content guarding controls let administrators decide whether to honor tagging decisions made by API callers.
+The system and messages controls determine how system prompts and message content are processed by guardrails. Each accepts one of the following values:
+Selective : Only evaluate content within guard content tags.
+Comprehensive : Evaluate all content, regardless of guard content tags.
+If not configured, both controls default to Comprehensive .
+Submit the configuration
+Repeat for each region where you want enforcement
+§ Via API
+Use the PutEnforcedGuardrailConfiguration API in every region where you want to enforce the guardrail
+§ Verify
+You should see the account enforced guardrail under the section Account enforced guardrail configuration on the Guardrails page. You can call ListEnforcedGuardrailsConfiguration API to ensure that the enforced guardrail is listed
+§ Test and verify enforcement
+§ Test using a role in your account
+To test enforcement from your account:
+Make a Amazon Bedrock inference call using InvokeModel , Converse , InvokeModelWithResponseStream , or ConverseStream
+The account-enforced guardrail should automatically apply to both inputs and outputs
+Check the response for guardrail assessment information. The guardrail response will include enforced guardrail information.
+§ Monitoring
+Track guardrail interventions and metrics using CloudWatch metrics for Amazon Bedrock Guardrails
+Review CloudTrail logs for ApplyGuardrail API calls to monitor usage patterns such as AccessDenied exceptions indicating IAM permission configuration issues. See Amazon Bedrock data events in CloudTrail
+§ Pricing
+Amazon Bedrock Guardrails enforcement follows the current pricing model for Amazon Bedrock Guardrails based on the number of text units consumed per configured safeguard. Charges apply to each enforced guardrail according to its configured safeguards. For detailed pricing information on individual safeguards, refer to Amazon Bedrock Pricing .
+§ Frequently Asked Questions
+§ How is consumption towards quotas calculated when enforced guardrails apply?
+Consumption will be calculated per guardrail ARN associated with each request and will be counted towards the AWS account making the API call. For example: an ApplyGuardrail call with 1000 characters of text and 3 guardrails would generate 3 text units of consumption per guardrail per safeguard in the guardrail.
+Member account calls using the Amazon Bedrock Policy will count towards the Service Quotas for the member account. Review the Service Quotas Console or Service Quotas documentation and be sure that your Guardrails runtime limits are sufficient for your call volume.
+§ What happens if I have both organization-level and account-level enforced guardrails as well as a guardrail in my request?
+All 3 guardrails will be enforced at runtime. The net effect is a union of all guardrails, with the most restrictive control taking precedence.
+This applies to guardrails enforced at different levels — organization, account, and request. It does not describe multiple Amazon Bedrock policies attached at different points in your organization hierarchy. Those are resolved by AWS Organizations into a single effective policy before enforcement, rather than combined. See the note in Organization-level enforcement .
+§ When should I use selective or comprehensive guarding control?
+Use Selective when you trust callers to tag the right content and want to reduce unnecessary guardrail processing. This is useful when callers handle a mix of pre-validated and user-generated content, and only need guardrails applied to specific portions. Use Comprehensive when you want to enforce guardrails on everything, regardless of what the caller tags. This is the safer default when you don't want to rely on callers to correctly identify sensitive content.
+§ How can I include or exclude certain models from enforcement?
+Use the model enforcement control to scope which models on Amazon Bedrock a guardrail applies to for inference. If not configured, enforcement applies to all models on Amazon Bedrock by default. This control accepts the following lists:
+Included models: Models to enforce the guardrail on. Accepts specific model identifiers or the keyword ALL to explicitly include all models. When empty, enforcement applies to all models.
+Excluded models: Models to exclude from guardrail enforcement. When empty, no models are excluded.
+If a model appears in both lists, it is excluded.
+§ When should I use include versus exclude models?
+Use Included models when you want to enforce the guardrail on only specific models.
+Use Excluded models when you want broad enforcement but need to carve out exceptions for specific models.
+§ Can I delete a guardrail that's being used in an enforcement configuration?
+No. By default, the DeleteGuardrail API prevents deletion of guardrails associated with account-level or organization-level enforcement configurations.
+Document Conventions Supported Regions for cross-Region guardrail inference Test your guardrail Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

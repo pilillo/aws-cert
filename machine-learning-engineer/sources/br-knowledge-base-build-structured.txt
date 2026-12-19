@@ -1,0 +1,22 @@
+# https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html fetched 2026-12-19
+Build a knowledge base by connecting to a structured data store - Amazon Bedrock
+View a markdown version of this page Build a knowledge base by connecting to a structured data store - Amazon Bedrock Documentation Amazon Bedrock User Guide
+§ Build a knowledge base by connecting to a structured data store
+Amazon Bedrock Knowledge Bases allows you to connect to structured data stores, which contain data that conforms to
+a predefined schema. Examples of structured data include tables and databases. Amazon Bedrock Knowledge Bases can
+convert user queries into language that is suitable for extracting data from supported
+structured data stores. It can then use the converted query to retrieve data that is
+relevant to the query and generate appropriate responses. This enables you to use the
+existing structured data directly without having to convert it to a different format or
+generate your own SQL queries. After you set up your knowledge base, you can submit queries to retrieve data from it
+through the Retrieve operation, or generate responses from the retrieved data through the
+RetrieveAndGenerate operation. These operations underlyingly convert the user queries into
+ones that are appropriate for the structured data store connected to the knowledge
+base. You also have the option to convert queries independently of retrieving data by using the
+GenerateQuery API operation. This operation converts natural language queries into SQL
+queries that are appropriate to the data source being queried. You can use this operation
+independently and insert it into your workflow. Select a topic to learn about the prerequisites and process for connecting your knowledge
+base to a structured data store.
+§ Topics
+Set up your query engine and permissions for creating a knowledge base with structured data store Create a knowledge base by connecting to a structured data store Sync your structured data store with your Amazon Bedrock knowledge base Cross-region inference for knowledge bases with structured data store Document Conventions Troubleshooting Set up query engine and
+configure permissions Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

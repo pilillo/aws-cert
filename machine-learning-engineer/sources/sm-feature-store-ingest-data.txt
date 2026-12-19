@@ -1,0 +1,76 @@
+# https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-ingest-data.html fetched 2026-12-19
+Data sources and ingestion - Amazon SageMaker AI
+View a markdown version of this page Data sources and ingestion - Amazon SageMaker AI Documentation Amazon SageMaker Developer Guide Stream ingestion Data Wrangler with Feature Store
+§ Data sources and ingestion
+Records are added to your feature groups through ingestion. Depending on your desired use
+case, the ingested records may be kept within the feature group or not. This depends on the
+storage configuration, if your feature group uses the offline or online store. The offline
+store is used as a historical database, that is typically used for data exploration, machine
+learning (ML) model training, and batch inference. The online store is used as a real-time
+lookup of records, that is typically used for ML model serving. For more information on Feature Store
+concepts and ingestion, see Feature Store concepts . There are multiple ways to bring your data into Amazon SageMaker Feature Store. Feature Store offers a single API call
+for data ingestion called PutRecord that enables you to ingest data in batches
+or from streaming sources. You can use Amazon SageMaker Data Wrangler to engineer features and then ingest your
+features into your Feature Store. You can also use Amazon EMR for batch data ingestion through a Spark
+connector. In the following topics we will discuss the difference between
+§ Topics
+Stream ingestion Data Wrangler with Feature Store Batch ingestion with Amazon SageMaker Feature Store Spark
+§ Stream ingestion
+You can use streaming sources such as Kafka or Kinesis as a data source, where records
+are extracted from, and directly feed records to the online store for training,
+inference or feature creation. Records can be ingested into your feature group by using
+the synchronous PutRecord API call. Since this is a synchronous API call it
+allows small batches of updates to be pushed in a single API call. This enables you to
+maintain high freshness of the feature values and publish values as soon an update is
+detected. These are also called streaming features.
+§ Data Wrangler with Feature Store
+Data Wrangler is a feature of Studio Classic that provides an end-to-end solution to import,
+prepare, transform, featurize, and analyze data. Data Wrangler enables you to engineer your
+features and ingest them into your online or offline store feature groups.
+The following instructions exports a Jupyter notebook that contains all of the source
+code needed to create a Feature Store feature group that adds your features from Data Wrangler to an
+online or offline store.
+The instructions on exporting your Data Wrangler data flow to Feature Store on the console vary
+depending on whether you enabled enabled Amazon SageMaker Studio or Amazon SageMaker Studio Classic
+as your default experience.
+Open the Studio console by following the instructions in Launch Amazon SageMaker Studio .
+Choose Data from the left panel, to expand the
+dropdown list.
+From the dropdown list, choose Data
+Wrangler .
+If you have an instance of Amazon SageMaker Canvas already running, choose
+Open Canvas .
+If you don't have an instance of SageMaker Canvas running, choose Run
+in Canvas .
+On the SageMaker Canvas console, choose Data Wrangler in the
+left navigation pane.
+Choose Data flows to view your data flows.
+Choose + to expand the dropdown list.
+Choose Export data flow to expand the dropdown
+list.
+Choose Save to SageMaker Feature Store (via JupyterLab
+Notebook) .
+Under Export data flow as notebook , choose one of
+the following options:
+Download a local copy to download the
+dataflow to your local machine.
+Export to S3 location to download the
+dataflow to an Amazon Simple Storage Service location and enter the Amazon S3 location or
+choose Browse to find your Amazon S3
+location.
+Choose Export .
+Open the Studio Classic console by following the instructions in Launch Amazon SageMaker Studio Classic .
+Choose the Home icon (
+) in the left navigation pane.
+Choose Data .
+From the dropdown list, choose Data
+Wrangler .
+Choose your workflow.
+Choose the Export tab.
+Choose Export Step .
+Choose Feature Store .
+After the feature group has been created, you can also select and join data across
+multiple feature groups to create new engineered features in Data Wrangler and then export your
+data set to an Amazon S3 bucket.
+For more information on how to export to Feature Store, see Export to SageMaker AI Feature Store .
+Document Conventions Throughput modes Feature Store Spark Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

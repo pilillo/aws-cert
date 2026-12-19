@@ -1,0 +1,242 @@
+# https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html fetched 2026-12-19
+Capacity Blocks for ML - Amazon Elastic Compute Cloud
+View a markdown version of this page Capacity Blocks for ML - Amazon Elastic Compute Cloud Documentation Amazon EC2 User Guide Supported instance types and Regions Supported platforms Considerations Related resources
+§ Capacity Blocks for ML
+Capacity Blocks for ML allow you to reserve GPU-based accelerated computing instances on a future date to
+support your short duration machine learning (ML) workloads. Instances that run inside a Capacity Block
+are automatically placed close together inside
+Amazon EC2 UltraClusters , for low-latency, petabit-scale, non-blocking networking. You can also use Capacity Blocks to reserve capacity for Amazon EC2 UltraServers. UltraServers connect multiple
+Amazon EC2 instances within a low-latency, high-bandwidth accelerator interconnect. You can use
+UltraServers to handle the most compute and memory intensive AI/ML workloads in training,
+fine-tuning, and inference. For more information, see Amazon EC2 UltraServers . With Capacity Blocks, you can see when GPU instance capacity is available on future dates, and
+you can schedule a Capacity Block to start at a time that works best for you. When you reserve a
+Capacity Block, you get predictable capacity assurance for GPU instances while paying only for the
+amount of time that you need. We recommend Capacity Blocks when you need GPUs to support your ML
+workloads for days or weeks at a time and don't want to pay for a reservation while your GPU
+instances aren't in use. The following are some common use cases for Capacity Blocks.
+ML model training and fine-tuning – Get
+uninterrupted access to the GPU instances that you reserved to complete ML model
+training and fine-tuning.
+ML experiments and prototypes – Run
+experiments and build prototypes that require GPU instances for short
+durations.
+Capacity Blocks are available for select instance types in some AWS Regions. For more information,
+see Supported instance types and Regions . You can reserve a Capacity Block with a reservation start time up to eight weeks in the future.
+Each Capacity Block can have up to 64 instances, and you can have up to 256 instances across
+Capacity Blocks.
+§ Topics
+Supported instance types and Regions Supported platforms Considerations Related resources How Amazon EC2 Capacity Blocks work Capacity Blocks pricing and billing Find and purchase Capacity Blocks Launch instances using Capacity Blocks View Capacity Blocks Extend Capacity Blocks Share Capacity Blocks Create a Capacity Reservation Resource Group for UltraServer Capacity Blocks Monitor Capacity Blocks using EventBridge Logging Capacity Blocks API calls with AWS CloudTrail
+§ Supported instance types and Regions
+Instance and UltraServer Capacity Blocks can use be used with the following instance types and AWS regions.
+Note Capacity Block sizes of 64 instances are not supported for all instance types in all
+AWS Regions.
+§ Instance Capacity Blocks
+Instance type
+US East (N. Virginia) us-east-1
+US East (Ohio) us-east-2
+US West (N. California) us-west-1
+US West (Oregon) us-west-2
+Europe (Stockholm) eu-north-1
+Europe (London) eu-west-2
+Europe (Paris) eu-west-3
+Europe (Spain) eu-south-2
+Asia Pacific (Tokyo) ap-northeast-1
+Asia Pacific (Seoul) ap-northeast-2
+Asia Pacific (Mumbai) ap-south-1
+Asia Pacific (Hyderabad) ap-south-2
+Asia Pacific (Sydney) ap-southeast-2
+Asia Pacific (Jakarta) ap-southeast-3
+Asia Pacific (Melbourne) ap-southeast-4
+Asia Pacific (Malaysia) ap-southeast-5
+South America (São Paulo) sa-east-1
+AWS GovCloud (US-East) us-gov-east-1
+AWS GovCloud (US-West) us-gov-west-1
+US East (Atlanta) us-east-1-atl-2a
+US West (Phoenix) us-west-2-phx-2a
+p7-rubin.48xlarge
+✓
+p6-b300.48xlarge
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+p6-b200.48xlarge
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+p5.4xlarge
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+p5.48xlarge
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+p5e.48xlarge
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+p5en.48xlarge
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+p4d.24xlarge
+✓
+✓
+✓
+p4de.24xlarge
+✓
+✓
+trn1.32xlarge
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+trn2.3xlarge
+✓
+✓
+trn2.48xlarge
+✓
+✓
+§ UltraServer Capacity Blocks
+Instance type
+US East (N. Virginia) us-east-1
+US East (Ohio) us-east-2
+US East (Dallas) us-east-1-dfw-2a
+US East (South Bend) us-east-2-sbn-1a
+Trn2
+✓
+Trn3
+✓
+✓
+P6e-GB200
+✓
+P7-VeraRubin
+✓
+P7n-VeraRubin
+✓
+§ Supported platforms
+Capacity Blocks for ML currently support instances and UltraServers with default tenancy only. When you use the AWS Management Console
+to purchase a Capacity Block, the default platform option is Linux/UNIX. When you use the AWS Command Line Interface (AWS CLI) or AWS
+SDK to purchase a Capacity Block, the following platform options are available:
+Linux/Unix
+Red Hat Enterprise Linux
+RHEL with HA
+SUSE Linux
+Ubuntu Pro
+§ Considerations
+Before you use Capacity Blocks, consider the following details and limitations.
+If impairment is detected on an UltraServer Capacity Block, you are notified but generally
+your instances are not terminated on the Capacity Block. This is to minimize
+unintended disruption to your workloads. You can continue using the UltraServer Capacity Block as
+is after receiving this notification or request remediation by terminating all instances
+on the capacity block and submitting an AWS support case. After your support
+case is received, you are notified when remediation is complete and you can relaunch instances
+onto your UltraServer Capacity Block.
+For P6e-GB200 UltraServer Capacity Blocks, you must terminate your instances
+at least 60 minutes before the Capacity Block end time.
+To purchase and use Capacity Blocks in Local Zones, you must be opted in to the Local Zone.
+Each Capacity Block can have up to 64 instances, and you can have up to 256
+instances across Capacity Blocks.
+You can describe Capacity Block offerings that can start in as soon as 30
+minutes.
+Capacity Blocks end at 11:30AM Coordinated Universal Time (UTC).
+The termination process for instances running in a Capacity Block begins at 11:00AM
+Coordinated Universal Time (UTC) on the final day of the reservation.
+Capacity Blocks can be reserved with a start time up to 8 weeks in the
+future.
+Capacity Block cancellations aren't allowed.
+UltraServer Capacity Blocks can't be shared across AWS accounts or within your AWS Organization.
+Capacity Block can't be moved or
+split .
+You can add both UltraServer Capacity Blocks and instance Capacity Blocks to a Capacity Reservation
+Resource Group. For more information, see Capacity Reservation Resource Groups .
+Capacity Blocks do not support placement groups. You can't specify a
+placement group when you launch instances into a Capacity Block, whether you
+target the Capacity Block by its reservation ID or through a Capacity Reservation Resource
+Group.
+The total number of instances that can be reserved in Capacity Blocks across all
+accounts in your AWS Organization can't exceed 256 instances on a particular
+date.
+To use a Capacity Block, instances must specifically target the reservation
+ID.
+Instances in a Capacity Block don't count against your On-Demand Instances
+limits.
+For P5 instances using a custom AMI, ensure that you have the
+required software and configuration
+for EFA .
+For Amazon EKS managed node groups, see Create a managed node
+group with Amazon EC2 Capacity Blocks for ML . For Amazon EKS self-managed node groups, see
+Use Capacity Blocks for ML with self-managed nodes .
+You can search for Capacity Blocks across multiple instance types in a single
+request. Search across multiple AWS Regions is available only in the
+Amazon EC2 console. When you use the AWS CLI, AWS SDK, or API, a search
+covers only the Region that you send the request to.
+§ Related resources
+After you create a Capacity Block, you can do the following with the Capacity Block:
+Launch instances into the Capacity Block. For more information, see Launch instances using Capacity Blocks .
+Create an Amazon EC2 Auto Scaling group. For more information, see Use
+Capacity Blocks for machine learning workloads in the
+Amazon EC2 Auto Scaling User Guide .
+Note If you use Amazon EC2 Auto Scaling or Amazon EKS, you can schedule scaling to run at the start
+of the Capacity Block reservation. With scheduled scaling, AWS automatically
+handles retries for you, so you don't need to worry about implementing retry
+logic to handle transient failures.
+Enhance ML workflows with AWS Parallel Computing Service. For more information, see
+Capacity Blocks support for AWS Parallel Computing Service .
+Enhance ML workflows with AWS ParallelCluster. For more information, see
+Enhancing ML workflows with AWS ParallelCluster and Amazon EC2 Capacity Blocks for ML .
+For more information about AWS Parallel Computing Service, see
+What is AWS Parallel Computing Service .
+For more information about AWS ParallelCluster, see
+What is AWS ParallelCluster .
+Document Conventions Monitor with EventBridge and CloudTrail How it works Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

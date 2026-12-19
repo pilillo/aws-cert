@@ -1,0 +1,12 @@
+# https://docs.aws.amazon.com/sagemaker/latest/dg/multi-container-endpoints.html fetched 2026-12-19
+Multi-container endpoints - Amazon SageMaker AI
+View a markdown version of this page Multi-container endpoints - Amazon SageMaker AI Documentation Amazon SageMaker Developer Guide
+§ Multi-container endpoints
+SageMaker AI multi-container endpoints enable customers to deploy multiple containers,
+that use different models or frameworks, on a single SageMaker AI endpoint. The containers
+can be run in a sequence as an inference
+pipeline, or each container can be accessed individually by using direct invocation to
+improve endpoint utilization and optimize costs. For information about invoking the containers in a multi-container endpoint in sequence, see Inference pipelines in Amazon SageMaker AI . For information about invoking a specific container in a multi-container endpoint, see
+Invoke a multi-container endpoint with direct invocation
+§ Topics
+Create a multi-container endpoint (Boto 3) Update a multi-container endpoint Invoke a multi-container endpoint with direct invocation Security with multi-container endpoints with direct invocation Metrics for multi-container endpoints with direct invocation Autoscale multi-container endpoints Troubleshoot multi-container endpoints Document Conventions Set Auto Scaling Policies for Multi-Model Endpoint Deployments Create a multi-container endpoint (Boto 3) Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.
