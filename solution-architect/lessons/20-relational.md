@@ -12,12 +12,29 @@
 - **Multi-AZ DB cluster**: a writer plus **two readable standbys** in three AZs (semisynchronous) — faster failover and some read capacity.
 - **Read replicas**: **asynchronous** copies that serve **read traffic** (reports, read-heavy apps), in the same or **another Region**. A replica can be **promoted** to a standalone database (manual DR). Purpose: **read scaling**. Because replication is asynchronous, replicas can lag.
 
+| | Multi-AZ DB instance | Multi-AZ DB cluster | Read replica | Aurora Replica |
+|---|---|---|---|---|
+| Copy made | synchronously | semisynchronously | asynchronously (can lag) | shares the cluster's storage |
+| Serves reads? | **no** | yes (two readable standbys) | yes | yes, through the reader endpoint |
+| Where | another AZ | three AZs | same or **another Region** | AZs of the Region |
+| On failure | automatic failover | automatic failover | you promote it manually | automatic failover target |
+| Purpose | availability | availability + some reads | read scaling, cross-Region DR | reads + availability |
+
 ## Amazon Aurora
 **Aurora** is AWS's MySQL- and PostgreSQL-compatible engine with a distributed storage layer:
 - The cluster volume keeps **copies of the data across three AZs** and grows automatically.
 - **Up to 15 Aurora Replicas** share that storage (low replica lag), serve reads through the **reader endpoint**, and are failover targets.
 - **Aurora Global Database**: one primary Region and **up to 10 read-only secondary Regions** (older material says 5), with fast storage-level replication — for global reads and fast cross-Region DR.
 - **Aurora Serverless v2**: capacity in **ACUs** scales automatically with load (and can scale to zero with auto-pause) — for variable or unpredictable workloads, dev/test.
+
+| | RDS | Aurora |
+|---|---|---|
+| Engines | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Db2 | MySQL- and PostgreSQL-compatible only |
+| Storage | a volume you size (storage autoscaling grows it) | a cluster volume with copies across three AZs that grows automatically |
+| Read copies | read replicas (asynchronous) | up to 15 Aurora Replicas on shared storage |
+| Other Regions | cross-Region read replica | Global Database (up to 10 secondary Regions) |
+| Automatic capacity | — | Serverless v2 |
+| Pick it when | the engine isn't MySQL/PostgreSQL, or a simple single database | MySQL/PostgreSQL needing high availability, many readers, global reach |
 
 ## More RDS and Aurora features
 - **RDS Custom** (Oracle, SQL Server): a managed database where you can **access and customize the operating system and database environment** — for legacy or packaged apps that need it.

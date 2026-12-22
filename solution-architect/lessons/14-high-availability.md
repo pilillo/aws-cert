@@ -10,6 +10,16 @@ A load balancer spreads requests across healthy **targets** in several AZs and s
 - **Network Load Balancer (NLB)** — layer 4 (TCP/UDP/TLS): very high performance, millions of requests per second, and a **static IP per AZ** (optionally an Elastic IP). Use for non-HTTP protocols or when clients need fixed IPs.
 - **Gateway Load Balancer (GWLB)** — sends traffic through fleets of **third-party virtual appliances** (firewalls, IDS) using GENEVE on port 6081.
 
+| | ALB | NLB | GWLB |
+|---|---|---|---|
+| Layer | 7: understands HTTP | 4: sees only connections and ports | 3: passes whole packets to appliances |
+| Protocols | HTTP, HTTPS, gRPC | TCP, UDP, TLS | IP traffic, using GENEVE on port 6081 |
+| Can route by | path, host name, headers, query string | port only | — (sends everything through appliances) |
+| Fixed IP addresses | no | yes, one per AZ (optionally Elastic IPs) | — |
+| Backend sees the client IP | in the `X-Forwarded-For` header | can preserve it directly | — |
+| AWS WAF | yes | no | — |
+| Pick it when | web apps and microservices | non-HTTP, extreme performance, static IPs | inserting firewalls or IDS into traffic |
+
 Session **stickiness** keeps a user on one target, but it fights scaling; storing sessions in **ElastiCache or DynamoDB** makes the web tier **stateless**, which is the better design.
 
 ### Load balancer details the exam likes

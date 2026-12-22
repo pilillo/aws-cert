@@ -17,6 +17,15 @@
 
 A common optimal mix: **Savings Plans for the baseline**, **On-Demand** for peaks, **Spot** for interruptible parts — an Auto Scaling group can mix On-Demand and Spot across several instance types.
 
+| Option | You commit to | Discount | Can AWS take it back? | Flexibility |
+|---|---|---|---|---|
+| On-Demand | nothing | none | no | complete |
+| Savings Plans | an amount of spend per hour, for 1 or 3 years | up to 66% (Compute) or 72% (EC2 Instance) | no | Compute: any family, Region, Fargate, Lambda |
+| Reserved Instances | an instance configuration, for 1 or 3 years | yes (Standard more than Convertible) | no | Convertible RIs can be exchanged |
+| Spot | nothing | steep | **yes, with a two-minute warning** | the work must tolerate interruptions |
+| Capacity Reservation | nothing; you pay while it's held | none by itself | no | guarantees capacity in one AZ |
+| Dedicated Host | the whole physical server | — | no | for per-socket/per-core licenses and compliance |
+
 ## Choosing the compute model by cost
 - **Lambda**: cheapest for spiky or low, intermittent traffic — no cost when idle.
 - **Fargate**: containers without managing servers; pay per task vCPU/memory.

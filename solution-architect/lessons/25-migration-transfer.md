@@ -16,6 +16,13 @@ Time to transfer ≈ data size ÷ usable bandwidth. 100 TB over a 1 Gbps link at
 ## Offline transfer
 **AWS Snow Family** devices (Snowball Edge) are shipped to you, filled locally and shipped back to load into S3; they also offer edge compute for disconnected sites. Exam scenarios still use Snowball for "petabytes, limited bandwidth". Note that **AWS Snowball Edge is no longer available to new customers**: for new customers AWS recommends DataSync to move data over the network, **AWS Data Transfer Terminal** when data has to travel physically, or partner solutions.
 
+### Which transfer tool?
+| | DataSync | Transfer Family | S3 Transfer Acceleration | Storage Gateway | Snowball Edge / Data Transfer Terminal |
+|---|---|---|---|---|---|
+| Moves | files and objects, one-off or scheduled | files that partners send | uploads into one bucket | nothing by itself: gives on-premises apps ongoing access to AWS storage | data on physical devices |
+| Path | your network | your partners' internet connection | the internet, then the AWS edge and backbone | your network | shipped or carried |
+| Pick it when | migrating a file share or keeping copies in sync | "partners use SFTP" | users far away upload to S3 | hybrid storage that stays in use | the network is too slow for the deadline |
+
 ## Databases
 - **AWS DMS (Database Migration Service)**: migrates databases to AWS with the source **staying online**, and keeps them in sync with **change data capture (CDC)** until cut-over. Works for **homogeneous** (MySQL → RDS MySQL) and **heterogeneous** (Oracle → Aurora PostgreSQL) migrations.
 - **AWS SCT (Schema Conversion Tool)** / DMS Schema Conversion: converts the **schema and code** (stored procedures) for heterogeneous migrations. Rule: different engines → SCT + DMS; same engine → DMS (or native tools).
@@ -24,6 +31,11 @@ Time to transfer ≈ data size ÷ usable bandwidth. 100 TB over a 1 Gbps link at
 - **AWS Application Migration Service (MGN)**: **lift-and-shift (rehost)** of physical, virtual or cloud servers to EC2 with continuous block-level replication and short cut-over.
 - **AWS Application Discovery Service**: inventories on-premises servers, their utilization and dependencies to plan a migration. It is **no longer open to new customers**; AWS points new users to **AWS Transform**, which provides similar capabilities.
 - **VMware Cloud on AWS**: move VMware VMs without conversion.
+
+| | DMS | SCT / DMS Schema Conversion | MGN |
+|---|---|---|---|
+| Moves | the **data** of a database, kept in sync (CDC) while the source runs | the **schema and code** (tables, stored procedures) to another engine | **whole servers** (their disks) to EC2 |
+| Needed when | any database migration | the target engine is different | lift-and-shift of servers |
 
 ## Exam traps
 - Small dataset, good connection, recurring sync → DataSync, not a Snow device.

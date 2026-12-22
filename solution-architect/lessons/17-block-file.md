@@ -2,6 +2,16 @@
 
 **Why it matters:** choosing the right disk or file system for a workload — and the right type within it — is a whole task statement (3.1) and also a cost topic.
 
+## The options side by side
+| | EBS | Instance store | EFS | FSx | S3 |
+|---|---|---|---|---|---|
+| Kind | block (a disk) | block (a disk) | file system (NFS) | file system (SMB, Lustre, NFS/iSCSI, ZFS) | objects over HTTPS |
+| Used by | one instance (Multi-Attach: io1/io2, same AZ) | only the instance on that host | thousands of Linux clients at once | many clients at once | any application, anywhere |
+| Lives in | one AZ | the physical host | a Region (or One Zone) | one or more AZs, by type | a Region |
+| Survives an instance stop? | yes | **no** | yes | yes | yes |
+| Size | you provision it | fixed by instance type | grows automatically | you provision it | virtually unlimited |
+| Pick it when | boot disks, databases you run on EC2 | caches, scratch data | shared Linux files | Windows shares, HPC, NetApp, ZFS | data lakes, backups, static content |
+
 ## Amazon EBS: network disks for EC2
 An **EBS volume** is a durable block device attached to an instance **in the same AZ**. It survives instance stop/start; **snapshots** (incremental, stored in S3) back it up and let you create volumes in other AZs or Regions.
 

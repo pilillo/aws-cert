@@ -15,10 +15,24 @@
 - **Automate the response**: findings are events, so an **EventBridge rule** can call Lambda or a Systems Manager Automation runbook (isolate an instance, revoke a key, close a port).
 - **Amazon Detective** helps **find the root cause** of a finding: it collects log data automatically and builds graphs of activity linked to GuardDuty findings. Detect with GuardDuty → investigate with Detective.
 
+### What each one looks at
+| Service | Looks at | Produces | Blocks anything? |
+|---|---|---|---|
+| GuardDuty | CloudTrail events, VPC Flow Logs, DNS logs | threat findings | no |
+| Inspector | EC2, ECR container images, Lambda | vulnerability and exposure findings | no |
+| Macie | objects in S3 | sensitive-data findings | no |
+| Config | resource configurations | compliance status per rule | no (remediation is optional) |
+| Security Hub CSPM | findings from the services above and partners, plus standards checks | one prioritized view across accounts | no |
+| Detective | log data linked to a finding | graphs to find the root cause | no |
+
+None of them blocks traffic: that's the job of security groups, NACLs, WAF, Network Firewall and Shield. Use **EventBridge** to turn a finding into an action.
+
 ## Prove compliance
 - **AWS Artifact**: **on-demand downloads of AWS security and compliance documents** (ISO, PCI, SOC reports), and the place to review and accept **agreements** with AWS (for example a business associate addendum for health data).
 - **AWS Audit Manager**: continually collects **evidence** that your controls work, for an audit. It is **no longer open to new customers**; existing customers keep using it.
 - **AWS Firewall Manager**: one administrator account applies **WAF, Shield Advanced, security group, network ACL, Network Firewall and Route 53 Resolver DNS Firewall** policies across all accounts, including new ones. It needs **AWS Organizations** and **AWS Config**.
+
+**Artifact vs Audit Manager:** Artifact gives you **AWS's** compliance reports about AWS's own infrastructure; Audit Manager collects evidence about **your** controls in your accounts.
 
 ## Harden by default
 - **EBS encryption by default** is a **per-Region account setting**: new volumes and snapshot copies are encrypted automatically. It doesn't encrypt **existing** volumes (copy a snapshot with encryption and create a new volume).

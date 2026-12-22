@@ -12,6 +12,15 @@ Key types by who manages them:
 - **AWS managed keys** (`aws/s3`, `aws/ebs`): created for you per service; AWS rotates them every year; you can't change their policy.
 - **Customer managed keys**: you create them, control the **key policy**, enable/disable, rotate and schedule deletion. Choose these when the question says "control who can use the key", "audit key use", or "rotate on our schedule".
 
+| | AWS owned key | AWS managed key | Customer managed key |
+|---|---|---|---|
+| Who creates it | AWS, inside the service | AWS, one per service in your account (`aws/s3`) | you |
+| Can you see it in your account? | no | yes | yes |
+| Who controls the key policy | AWS | AWS (you can't change it) | **you** |
+| Rotation | AWS | AWS, every year | you: optional, yearly by default or a custom period |
+| Share across accounts (AMIs, snapshots) | no | no | yes, through the key policy |
+| Pick it when | you don't care about the key | "encrypt it", nothing more | "control", "audit", "share", "disable", "our schedule" |
+
 Facts to know:
 - **Key policy** is the primary access control for a KMS key; every key has one. IAM policies only work if the key policy allows the account to use IAM. **Cross-account use needs both sides**: the key policy (in the key's account) must allow the other account, and principals in the other account also need IAM policies that allow using the key.
 - **Automatic rotation** (optional for customer managed keys) creates new key material every year by default (365 days), or on a custom period. Old material is kept so old data still decrypts; rotation does not re-encrypt data.
@@ -27,6 +36,13 @@ Facts to know:
 ## AWS CloudHSM
 **CloudHSM** gives you **dedicated, single-tenant hardware security modules** in your VPC. You manage users and keys; AWS can't access them. Pick it for "keys in a dedicated HSM under our exclusive control" or strict FIPS requirements. KMS can also use a CloudHSM cluster as a **custom key store**.
 
+| | AWS KMS | AWS CloudHSM |
+|---|---|---|
+| What it is | a managed key service shared by many customers, behind an API | **your own dedicated HSM appliances** in your VPC |
+| Who manages the keys | you set policies; AWS runs the service | you manage HSM users and keys; AWS can't access them |
+| Works with AWS services | natively with most of them (S3, EBS, RDS…) | through your own applications, or as a KMS custom key store |
+| Pick it when | almost always: the default | "dedicated", "single-tenant", "exclusive control", strict FIPS |
+
 ## Encryption in transit: AWS Certificate Manager
 **ACM** issues public TLS certificates and provides **managed renewal** when they are used with integrated services (ELB, CloudFront, API Gateway) — attach the certificate by ARN and terminate TLS there. ACM now also offers **exportable public certificates** for servers such as EC2, but the classic exam design is still TLS on the load balancer or CloudFront.
 - **To use an ACM certificate with CloudFront, request or import it in US East (N. Virginia), `us-east-1`** — whatever Region your origin is in.
@@ -34,6 +50,14 @@ Facts to know:
 ## Secrets: Secrets Manager vs Parameter Store
 - **AWS Secrets Manager** stores database passwords, API keys and tokens, encrypted with KMS, and supports **automatic rotation** (managed rotation for services such as RDS, or rotation by a Lambda function). Pick it when the question says **rotate**. Secrets can also be **replicated to other Regions** for multi-Region apps and DR.
 - **Systems Manager Parameter Store** stores configuration and secrets as `SecureString`. Cheaper (standard parameters have no storage charge) but **no built-in rotation**.
+
+| | Secrets Manager | Parameter Store |
+|---|---|---|
+| Made for | secrets: passwords, API keys, tokens | configuration values, plus secrets as `SecureString` |
+| Automatic rotation | **yes** (managed rotation or a Lambda function) | no |
+| Copies in other Regions | yes, secret replication | not built in |
+| Cost | charged per secret | standard parameters have no storage charge |
+| Pick it when | "rotate", database credentials | configuration and simple secrets, lowest cost |
 
 ## Exam traps
 - "Company must control and audit the key" → customer managed KMS key; "AWS must never be able to access the key" → CloudHSM.

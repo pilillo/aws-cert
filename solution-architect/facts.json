@@ -3024,6 +3024,14 @@
    "in": [
     "Each connection has **two tunnels** for redundancy"
    ]
+  },
+  {
+   "claim": "DAX replicates from primary node to read replicas",
+   "source": "ddb-dax",
+   "quote": "from the primary node to read replicas",
+   "in": [
+    "yes: a primary node and read replicas"
+   ]
   }
  ],
  "manual_sources": {

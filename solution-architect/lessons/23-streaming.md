@@ -27,6 +27,15 @@ Runs **Apache Flink** applications that process streams in real time (windowed a
 ## Amazon Kinesis Video Streams
 Ingests and stores **video** (and audio) from cameras for playback and analysis, e.g. with Rekognition.
 
+## Side by side
+| | Kinesis Data Streams | Data Firehose | Amazon MSK | SQS |
+|---|---|---|---|---|
+| What it is | a stream your own consumers read | a delivery pipe into S3, Redshift, OpenSearch… | managed Apache Kafka | a queue |
+| Speed | real time | near real time (buffers first) | real time | as fast as consumers pull |
+| Replay old data? | yes, within retention (24 h default, up to 365 days) | no | yes, within Kafka retention | no: a message is gone once deleted |
+| Who reads | several consumers, each sees everything | nobody: it writes to the destination | Kafka consumers | one group of workers |
+| You manage | shards (or on-demand mode) | nothing | the cluster (or MSK Serverless) | nothing |
+
 ## Picking an ingestion pattern
 | Requirement | Choice |
 |---|---|

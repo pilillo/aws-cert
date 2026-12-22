@@ -23,6 +23,15 @@ CloudTrail records API calls made through the console, CLI, SDKs and AWS service
 ## AWS Config: configuration and compliance
 Config records the **configuration history** of resources and evaluates them with **Config rules** (managed or custom), run when a configuration changes or periodically. Examples: "every EBS volume is encrypted", "no security group allows 0.0.0.0/0 on port 22". Config doesn't block actions — it detects them. **Remediation** fixes noncompliant resources using **Systems Manager Automation documents**, manually or automatically.
 
+### CloudWatch vs CloudTrail vs Config
+| | CloudWatch | CloudTrail | Config |
+|---|---|---|---|
+| Records | how resources **behave**: metrics and logs | **actions**: every API call, who made it, when, from where | how resources are **configured**, version after version |
+| Answers | "Is it healthy? Is it slow?" | "Who deleted or changed it?" | "What did its settings look like on Tuesday? Is it compliant?" |
+| Can act | alarms trigger SNS, Auto Scaling, EC2 actions | no (EventBridge can react to its events) | remediation with Systems Manager Automation |
+
+Example: someone opens port 22 to the world. **CloudTrail** shows *who* called the API, **Config** shows the security group's rules *before and after* and flags it noncompliant, and a **CloudWatch** alarm would only see it if you turned it into a metric.
+
 ## Amazon EventBridge: reacting
 EventBridge **rules** match events by pattern or run on a schedule. Typical automations: an EC2 state change → Lambda; a CloudTrail-recorded API call (for example someone creating an IAM access key) → SNS alert; a GuardDuty finding → Step Functions. The **schema registry** stores the structure of events so developers can generate code bindings.
 

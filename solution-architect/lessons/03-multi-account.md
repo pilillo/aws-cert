@@ -17,6 +17,8 @@
 ## AWS Control Tower
 **Control Tower** sets up a well-architected multi-account **landing zone** for you on top of Organizations: a log-archive account, an audit account, account factory for new accounts, and **controls** (guardrails) of three kinds: **preventive** (for example SCPs), **detective** (for example AWS Config rules) and **proactive** (checks before resources are deployed). "Quickest way to set up and govern a new multi-account environment" → Control Tower.
 
+**Organizations vs Control Tower:** Organizations is the structure itself (accounts, OUs, SCPs, one bill). Control Tower is an automated setup *built on* Organizations that creates the standard accounts and switches on the controls for you.
+
 ## Cross-account access with roles
 Account B creates a role whose **trust policy** names account A as a principal. A user in A calls `sts:AssumeRole` and works in B with temporary credentials. No duplicate users, and B controls what the role can do. Third parties use an **external ID** in the trust policy to avoid the confused-deputy problem.
 
@@ -31,6 +33,15 @@ Federation means users keep their corporate identity; AWS trusts the identity pr
 For users of **your application** (customers, mobile users), use **Amazon Cognito**:
 - **User pools**: a user directory — sign-up, sign-in, MFA, social and SAML login — that issues JWT tokens. API Gateway and ALB can check these tokens.
 - **Identity pools**: exchange a login (from a user pool, Google, etc., or a guest) for **temporary AWS credentials** so the app can call S3 or DynamoDB directly.
+
+### Who signs in where
+| Who signs in | To what | Use |
+|---|---|---|
+| Employees | AWS accounts (console, CLI) | **IAM Identity Center**, with its own directory, AD or a SAML identity provider |
+| Customers of your app | your application | **Cognito user pools** |
+| Your app's users, to call AWS directly | S3, DynamoDB from a mobile or web app | **Cognito identity pools** (temporary AWS credentials) |
+| Apps that need a real Active Directory in AWS | domain join, Kerberos, trusts | **AWS Managed Microsoft AD** |
+| Keep using the on-premises AD only | sign-in checked against it | **AD Connector** (stores nothing in AWS) |
 
 ## Exam traps
 - SCPs restrict, never grant, and don't apply to the management account.

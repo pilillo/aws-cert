@@ -31,6 +31,12 @@ Rule of thumb: if a managed AI service does the task, it beats training a model 
 - **AWS Local Zones**: AWS infrastructure near large cities for single-digit-millisecond latency.
 - **VMware Cloud on AWS**: run existing VMware workloads on AWS without converting them.
 
+| | Outposts | Local Zones | Wavelength |
+|---|---|---|---|
+| Where the hardware sits | **your** data center | an AWS site in a large city | inside a telecom provider's **5G network** |
+| Who it's close to | your on-premises systems and data | users in that city | mobile devices on that 5G network |
+| Pick it when | data must stay on site, or low latency to on-premises systems | single-digit-millisecond latency for users in a metro area | ultra-low latency for mobile/5G apps |
+
 ## Managed file transfer and app integration
 - **AWS Transfer Family**: managed **SFTP, FTPS, FTP and AS2** endpoints that store files directly in S3 or EFS. "Partners upload files by SFTP; we don't want to run servers" → Transfer Family.
 - **Amazon AppFlow**: move data between SaaS apps (Salesforce, ServiceNow...) and AWS without code.

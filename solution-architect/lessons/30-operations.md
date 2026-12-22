@@ -26,6 +26,13 @@ Beanstalk deploys an application and manages the capacity, load balancing, scali
 - **AWS Well-Architected Tool** reviews a workload against the Well-Architected Framework and tracks improvements.
 - **AWS Health Dashboard** shows AWS events that affect your resources.
 
+| | Trusted Advisor | Well-Architected Tool | Health Dashboard |
+|---|---|---|---|
+| Looks at | your account's resources, automatically | one workload, through questions you answer | AWS's side: events and maintenance |
+| You get | recommendations: cost, security, performance, availability | a review against the framework and an improvement plan | events that affect your resources |
+
+**CloudFormation vs Beanstalk:** with CloudFormation you describe *any* set of resources in a template; with Beanstalk you hand over application code and it builds a standard web or worker environment for you.
+
 ## Exam traps
 - Shell access to private instances with no inbound ports or keys → Session Manager, not a bastion.
 - Patch hundreds of instances on a schedule → Patch Manager with maintenance windows.

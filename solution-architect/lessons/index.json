@@ -36,7 +36,7 @@
   "title": "Organizations, SCPs, Identity Center and Cognito",
   "domain": "secure",
   "topic": "iam",
-  "minutes": 5,
+  "minutes": 6,
   "file": "03-multi-account.md",
   "keys": [
    "scp",
@@ -146,7 +146,7 @@
   "title": "Encryption and secrets: KMS, CloudHSM, ACM, Secrets Manager",
   "domain": "secure",
   "topic": "data",
-  "minutes": 5,
+  "minutes": 6,
   "file": "07-encryption.md",
   "keys": [
    "kms",
@@ -238,7 +238,7 @@
   "title": "Containers: ECS, EKS, Fargate and ECR",
   "domain": "resilient",
   "topic": "serverless",
-  "minutes": 4,
+  "minutes": 5,
   "file": "12-containers.md",
   "keys": [
    "container",
@@ -382,7 +382,7 @@
   "title": "Block and file storage: EBS, EFS, FSx, Storage Gateway",
   "domain": "perform",
   "topic": "storage",
-  "minutes": 5,
+  "minutes": 6,
   "file": "17-block-file.md",
   "keys": [
    "ebs",
@@ -456,7 +456,7 @@
   "title": "Relational databases: RDS, Aurora, replicas, proxies",
   "domain": "perform",
   "topic": "databases",
-  "minutes": 5,
+  "minutes": 6,
   "file": "20-relational.md",
   "keys": [
    "rds",
@@ -536,7 +536,7 @@
   "title": "Streaming data: Kinesis, Firehose, MSK",
   "domain": "perform",
   "topic": "analytics",
-  "minutes": 4,
+  "minutes": 5,
   "file": "23-streaming.md",
   "keys": [
    "kinesis",
@@ -552,7 +552,7 @@
   "title": "Data lakes: Glue, Athena, Lake Formation, EMR, Redshift",
   "domain": "perform",
   "topic": "analytics",
-  "minutes": 5,
+  "minutes": 6,
   "file": "24-data-lakes.md",
   "keys": [
    "athena",
@@ -570,7 +570,7 @@
   "title": "Moving data and apps: DataSync, Snow, DMS, MGN",
   "domain": "perform",
   "topic": "analytics",
-  "minutes": 4,
+  "minutes": 5,
   "file": "25-migration-transfer.md",
   "keys": [
    "datasync",
@@ -643,7 +643,7 @@
   "title": "Security services in practice: detect, investigate, harden, prove",
   "domain": "secure",
   "topic": "data",
-  "minutes": 5,
+  "minutes": 6,
   "file": "33-security-services.md",
   "keys": [
    "guardduty",

@@ -30,6 +30,14 @@ Builds and **secures** data lakes: central **fine-grained permissions** (databas
 - **Amazon Redshift**: columnar **data warehouse** for fast SQL analytics on structured data (provisioned or serverless). **Redshift Spectrum** queries data in S3 without loading it.
 - **Amazon OpenSearch Service**: search and log analytics with dashboards.
 
+## Which engine?
+| | Athena | Redshift | EMR | Glue ETL | OpenSearch Service |
+|---|---|---|---|---|---|
+| What it is | SQL queries directly on files in S3 | a data warehouse: data loaded and stored for fast SQL | managed Spark/Hadoop clusters | serverless Spark jobs that transform data | a search engine with dashboards |
+| Where the data lives | stays in S3 | in Redshift (Spectrum also reads S3) | S3 (or the cluster's HDFS) | read from and written back to S3 | in the OpenSearch domain |
+| Servers | none | provisioned or serverless | clusters on EC2, EKS, or serverless | none | managed domains |
+| Pick it when | ad hoc SQL on S3, occasional queries | frequent BI and dashboards on structured data | open-source frameworks with full control | CSV → Parquet, cleaning, joins | full-text search, log analytics |
+
 ## Visualization
 **Amazon Quick** (Quick Sight is the BI feature; it evolved from **Amazon QuickSight**) builds interactive dashboards on Athena, Redshift, RDS, S3 and more, and embeds them in apps.
 

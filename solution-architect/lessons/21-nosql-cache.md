@@ -18,6 +18,15 @@ A serverless **key-value and document** database with single-digit-millisecond l
 Managed in-memory caches: **Valkey / Redis OSS** (replication, Multi-AZ failover, persistence, rich data structures like sorted sets for leaderboards, pub/sub) and **Memcached** (simple, multithreaded, no replication or persistence). Uses:
 - **Caching** database query results to cut latency and database load.
 - **Session store** so web servers become stateless.
+
+| | ElastiCache Valkey / Redis OSS | ElastiCache Memcached | DAX |
+|---|---|---|---|
+| Sits in front of | any database or app | any database or app | **DynamoDB only** |
+| Replication and failover | yes, Multi-AZ | no | yes: a primary node and read replicas |
+| Data kept after a restart | persistence available | no | not needed: DynamoDB holds the data |
+| Data types | rich: sorted sets, pub/sub… | simple key-value | DynamoDB items |
+| Code changes | you write the caching logic | you write the caching logic | use the DAX client; same DynamoDB calls |
+| Pick it when | sessions, leaderboards, an HA cache | the simplest cache | microsecond DynamoDB reads |
 Strategies: **lazy loading / cache-aside** (fill on a miss; data can be stale — use a TTL) and **write-through** (update the cache on every write; fresh data, more writes).
 
 Security: Valkey/Redis OSS support an **AUTH token** (a password on top of security groups) and **IAM authentication**, plus encryption in transit.

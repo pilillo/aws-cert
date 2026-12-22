@@ -36,6 +36,13 @@ Scale an Auto Scaling group (or ECS service) on the queue's backlog — the `App
 - **Kinesis Data Streams**: ordered stream that several consumers can **replay**; SQS deletes a message once processed.
 - **Amazon MQ**: managed ActiveMQ/RabbitMQ for apps that already use JMS, AMQP, MQTT or STOMP — "migrate without rewriting the messaging code".
 
+| | SQS | SNS | EventBridge | Kinesis Data Streams | Amazon MQ |
+|---|---|---|---|---|---|
+| How it works | a **queue**: consumers **pull** messages | a **topic**: **pushes** each message to all subscribers | an **event bus**: rules route events by content to targets | a **stream**: an ordered log that consumers read | a managed **message broker** (ActiveMQ, RabbitMQ) |
+| What happens to a message | stays until a consumer deletes it | delivered, then gone (nothing to poll later) | delivered to every matching target | stays for the retention period, whoever reads it | as in the broker you already use |
+| Who reads it | one group of workers; each message handled once | every subscriber gets its own copy | the targets of each matching rule | several consumers, each reading everything, and they can **replay** | apps speaking JMS, AMQP, MQTT, STOMP |
+| Pick it when | buffer work, decouple, absorb bursts | fan-out, notifications | react to AWS, app or SaaS events | real-time analytics, ordered replayable data | migrate a broker-based app unchanged |
+
 ## Exam traps
 - Messages processed twice → visibility timeout shorter than the processing time (or a standard queue's at-least-once delivery).
 - Strict order + no duplicates → FIFO, with the right message group ID.
