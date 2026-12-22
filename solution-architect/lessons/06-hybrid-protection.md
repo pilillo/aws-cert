@@ -15,6 +15,22 @@ Setting up a VPN to a virtual private gateway: give AWS the customer gateway's p
 - A single DX connection is a single point of failure. For resilience use **two connections at different DX locations**, or a **VPN as a backup** path for a DX.
 - **Private virtual interface** → your VPCs; **public virtual interface** → AWS public endpoints like S3; **transit virtual interface** → a Transit Gateway.
 
+### VPN vs Direct Connect vs Client VPN, side by side
+The three names sound alike but are very different things:
+
+| | Site-to-Site VPN | Direct Connect | Client VPN |
+|---|---|---|---|
+| **What it physically is** | An encrypted tunnel *across the public internet*, over the internet line you already have | A **dedicated cable** (fiber) from your router to AWS at a Direct Connect location, directly or through a partner; no internet in the path | A VPN app on each **person's device** that connects them to AWS |
+| **Connects** | A whole network (data center, office) to AWS | A whole network to AWS | One user at a time |
+| **On your side** | A customer gateway device: a router or software with a public IP | A circuit to a DX location; a router that speaks BGP, single-mode fiber at 1, 10, 100 or 400 Gbps for a dedicated port | An OpenVPN-based client on the laptop |
+| **Time to set up** | Hours: it's all configuration | Usually weeks: a physical circuit has to be ordered and installed | Hours |
+| **Bandwidth and latency** | Up to 1.25 Gbps per standard tunnel; latency varies with the internet | The speed of the port; consistent latency, because nobody else's internet traffic shares it | Per user |
+| **Encrypted?** | Always (IPsec) | **No** by default: add a VPN over DX or MACsec | Always |
+| **Cost shape** | Low: per connection-hour plus data transfer | Higher fixed cost: port hours (plus the circuit from a provider) and data transfer out | Per hour for each subnet association and each active connection |
+| **Typical pick** | Start quickly, modest traffic, backup for DX | Large steady volumes, predictable performance, "must not cross the internet" | Remote employees |
+
+Rule of thumb: **VPN = fast and encrypted, but internet quality. DX = private and predictable, but slow to get and not encrypted on its own.** Many companies run both: DX for the traffic, VPN as the backup path.
+
 ### More hybrid options
 - **Dedicated connections** are physical ports ordered from AWS; **hosted connections** are provided through an AWS Direct Connect Partner, often at smaller speeds.
 - A **Direct Connect gateway** lets one DX connection reach VPCs in **multiple Regions**, through virtual private gateways or a Transit Gateway.
@@ -35,6 +51,18 @@ WAF can't be attached to a Network Load Balancer. If a design needs **fixed IP a
 - **AWS Firewall Manager**: central management of WAF rules, Shield Advanced, security groups and Network Firewall across all accounts of an Organization.
 - **Amazon GuardDuty**: threat detection that analyses CloudTrail, VPC Flow Logs and DNS logs with machine learning (compromised instances, crypto-mining, unusual API calls). Detects; doesn't block.
 - **Amazon Inspector**: scans EC2, container images and Lambda for software **vulnerabilities**.
+
+### Which one stops what
+| Service | Sits where | Looks at | Blocks, or only reports? | Question words |
+|---|---|---|---|---|
+| Security group | each network interface | port, protocol, source (allow only) | blocks | "only the web tier may reach the DB" |
+| Network ACL | subnet edge | port, protocol, IP (allow and deny) | blocks | "deny this IP range" |
+| AWS WAF | CloudFront, ALB, API Gateway… | HTTP requests: URLs, headers, body | blocks | SQL injection, XSS, rate limit, countries |
+| Shield | AWS edge and load balancers | traffic floods (DDoS) | absorbs attacks | DDoS, response team, cost protection |
+| Network Firewall | in the VPC's traffic path | all traffic in or out of the VPC, any protocol | blocks | intrusion prevention for a whole VPC |
+| GuardDuty | reads logs, not in the path | CloudTrail, Flow Logs, DNS logs | **only reports** | "detect" compromised instances or unusual API calls |
+| Inspector | scans resources | installed software | **only reports** | "vulnerabilities", CVEs |
+| Firewall Manager | management layer over all accounts | your rules, not traffic | applies others' rules | "every account in the Organization" |
 
 ## Exam traps
 - Needs encryption over Direct Connect → add a VPN over DX (or MACsec); DX alone is private, not encrypted.

@@ -22,11 +22,29 @@ A network ACL is a firewall at the **subnet boundary**.
 - The default NACL allows everything; a new custom NACL denies everything until you add rules.
 - Use a NACL to **block a specific IP address or range** — something a security group can't do.
 
+### Security group vs network ACL, side by side
+| | Security group | Network ACL |
+|---|---|---|
+| Protects | one network interface (an instance, a database, a load balancer) | a whole subnet: everything inside it |
+| Rules | allow only | allow **and** deny |
+| Remembers connections? | yes (stateful): replies pass automatically | no (stateless): replies need their own rule |
+| Order | all rules are combined into one set: no order | lowest rule number first, first match wins |
+| Source can be | an IP range or **another security group** | IP ranges only |
+| Use it for | "who may talk to this resource" — your everyday tool | a coarse extra layer, or blocking specific IPs |
+
 ## VPC endpoints: reaching AWS services privately
 Without endpoints, a private instance reaches S3 through a NAT gateway and the public S3 endpoint. Endpoints keep traffic on the AWS network:
 - **Gateway endpoint**: for **S3 and DynamoDB only**. It's a target in your route table. **No additional charge.** Works only for traffic from inside that VPC (not from on-premises over VPN).
 - **Interface endpoint (AWS PrivateLink)**: an ENI with private IPs in your subnet, for most AWS services (and S3 too). Charged per hour and per GB. Reachable from on-premises over VPN/Direct Connect and from peered VPCs.
 - **Endpoint policies** limit which resources can be used through the endpoint; S3 **bucket policies** can require `aws:SourceVpce` so the bucket only accepts requests through your endpoint.
+
+| | Gateway endpoint | Interface endpoint |
+|---|---|---|
+| What it is | an entry in your route table, no IP address of its own | a network interface with a private IP in your subnet |
+| Services | S3 and DynamoDB only | most AWS services (and S3) |
+| Price | no additional charge | per hour and per GB |
+| Reachable from on-premises or peered VPCs? | no | yes |
+| Pick it when | private instances talk to S3/DynamoDB in the same VPC | any other service, or access from outside the VPC |
 
 **PrivateLink** also lets *you* publish a service: put it behind a Network Load Balancer, create an endpoint service, and consumers in other VPCs/accounts connect with interface endpoints — no peering, no overlapping-CIDR problem, one-way access.
 

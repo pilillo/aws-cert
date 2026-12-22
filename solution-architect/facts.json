@@ -357,7 +357,14 @@
   "nat-pricing": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
   "peering-pricing": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
   "interface-endpoint": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html",
-  "eip": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+  "eip": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html",
+  "route-tables": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+  "route-priority": "https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html",
+  "route-concepts": "https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html",
+  "vpc-cidr-blocks": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
+  "dx-vif": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html",
+  "vpn-quotas": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html",
+  "peering-limits": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-connection-quotas.html"
  },
  "facts": [
   {
@@ -2772,6 +2779,250 @@
    "quote": "You are billed for hourly usage and data processing charges",
    "in": [
     "billed for each hour in each AZ plus per GB processed"
+   ]
+  },
+  {
+   "claim": "VPC IPv4 block between /16 and /28",
+   "source": "vpc-cidr-blocks",
+   "quote": "between a /16 netmask (65,536 IP addresses) and /28 netmask (16 IP addresses)",
+   "in": [
+    "must be between /16 (65,536 addresses) and /28 (16 addresses)"
+   ]
+  },
+  {
+   "claim": "Main route table covers unassociated subnets",
+   "source": "route-concepts",
+   "quote": "It controls the routing for all subnets that are not explicitly associated with any other route table",
+   "in": [
+    "It controls the routing for all subnets that are not explicitly associated with any other route table",
+    "The main route table controls the routing for all subnets that are not explicitly associated with any other route table"
+   ]
+  },
+  {
+   "claim": "Local route for communication within the VPC",
+   "source": "route-concepts",
+   "quote": "Local route —A default route for communication within the VPC",
+   "in": [
+    "It's a default route for communication within the VPC"
+   ]
+  },
+  {
+   "claim": "Longest prefix match",
+   "source": "route-priority",
+   "quote": "we direct traffic using the most specific route that matches the traffic. This is known as the longest prefix match",
+   "in": [
+    "AWS uses the most specific route that matches the traffic. This is known as the **longest prefix match**",
+    "AWS uses the most specific route that matches (longest prefix match)"
+   ]
+  },
+  {
+   "claim": "Static beats propagated for identical destination",
+   "source": "route-priority",
+   "quote": "If the destination of a propagated route is identical to the destination of a static route, the static route takes priority",
+   "in": [
+    "has a destination identical to a **static** route, the static route takes priority",
+    "If the destination of a propagated route is identical to the destination of a static route, the static route takes priority"
+   ]
+  },
+  {
+   "claim": "Gateway endpoint route = prefix list; takes precedence",
+   "source": "gw-endpoints",
+   "quote": "The destination is a prefix list for the service owned by AWS and the target is the gateway endpoint",
+   "in": [
+    "whose destination is a prefix list for the service"
+   ]
+  },
+  {
+   "claim": "Prefix lists are Region-specific",
+   "source": "gw-endpoints",
+   "quote": "goes to the internet gateway because prefix lists are specific to a Region",
+   "in": [
+    "Prefix lists are specific to a Region",
+    "Prefix lists are specific to a Region, so the us-east-1 bucket"
+   ]
+  },
+  {
+   "claim": "Lambda in public subnet: no internet, no public IP",
+   "source": "lambda-vpc",
+   "quote": "Connecting a function to a public subnet doesn't give it internet access or a public IP address",
+   "in": [
+    "Connecting a Lambda function to a public subnet doesn't give it internet access or a public IP address"
+   ]
+  },
+  {
+   "claim": "IGW needs public IPv4 or IPv6 address",
+   "source": "igw",
+   "quote": "to the internet if the resource has a public IPv4 address or an IPv6 address",
+   "in": [
+    "only connects resources that have a public IPv4 or IPv6 address"
+   ]
+  },
+  {
+   "claim": "Peering: each owner adds a route",
+   "source": "peering",
+   "quote": "the owner of each VPC in the VPC peering connection must manually add a route",
+   "in": [
+    "each VPC owner must add a route to the other VPC",
+    "The owner of each VPC must add a route to the other VPC"
+   ]
+  },
+  {
+   "claim": "No edge-to-edge routing via peering (VPN)",
+   "source": "peering",
+   "quote": "If VPC A has a VPN connection to a corporate network, resources in VPC B can't use the VPN connection",
+   "in": [
+    "resources in VPC B can't use VPC A's VPN connection"
+   ],
+   "section": "Edge to edge routing through a gateway or private connection"
+  },
+  {
+   "claim": "Peering quota 50 per VPC, up to 125",
+   "source": "peering-limits",
+   "quote": "Active VPC peering connections per VPC 50 Yes (up to 125)",
+   "in": [
+    "limited to 50 active peering connections by default (adjustable up to 125)"
+   ]
+  },
+  {
+   "claim": "Standard VPN tunnel up to 1.25 Gbps",
+   "source": "vpn-quotas",
+   "quote": "Maximum bandwidth per standard VPN tunnel Up to 1.25 Gbps",
+   "in": [
+    "a standard VPN tunnel carries up to 1.25 Gbps",
+    "A standard tunnel carries up to 1.25 Gbps",
+    "Up to 1.25 Gbps per standard tunnel"
+   ]
+  },
+  {
+   "claim": "Large Bandwidth Tunnel up to 5 Gbps on TGW or Cloud WAN",
+   "source": "vpn",
+   "quote": "supports up to 5 Gbps bandwidth per tunnel, compared to the standard 1.25 Gbps. Available for VPN connections attached to Transit Gateway or Cloud WAN",
+   "in": [
+    "supports up to 5 Gbps and is available for VPN connections attached to a Transit Gateway or Cloud WAN"
+   ]
+  },
+  {
+   "claim": "ECMP needs dynamic routing",
+   "source": "vpn-quotas",
+   "quote": "To use ECMP, the VPN connection must be configured for dynamic routing. ECMP is not supported on VPN connections that use static routing",
+   "in": [
+    "the VPN connection must be configured for **dynamic routing (BGP)**. ECMP is not supported on VPN connections that use static routing",
+    "ECMP is not supported on VPN connections that use static routing"
+   ]
+  },
+  {
+   "claim": "VGW attaches to a single VPC",
+   "source": "vpn",
+   "quote": "A virtual private gateway is the VPN endpoint on the Amazon side of your Site-to-Site VPN connection that can be attached to a single VPC",
+   "in": [
+    "the VPN endpoint on the Amazon side that can be attached to a **single VPC**",
+    "A virtual private gateway attaches to a single VPC"
+   ]
+  },
+  {
+   "claim": "TGW: hub for VPCs and on-prem, VPN endpoint",
+   "source": "vpn",
+   "quote": "A transit hub that can be used to interconnect multiple VPCs and on-premises networks, and as a VPN endpoint",
+   "in": [
+    "is a transit hub to interconnect multiple VPCs and on-premises networks",
+    "can be the VPN endpoint and interconnects multiple VPCs and on-premises networks"
+   ]
+  },
+  {
+   "claim": "Private VIF",
+   "source": "dx-vif",
+   "quote": "A private virtual interface should be used to access an Amazon VPC using private IP addresses",
+   "in": [
+    "a VPC using private IP addresses"
+   ]
+  },
+  {
+   "claim": "Public VIF",
+   "source": "dx-vif",
+   "quote": "A public virtual interface can access all AWS public services using public IP addresses",
+   "in": [
+    "all AWS public services (for example S3 public endpoints) using public IP addresses",
+    "A public virtual interface can access all AWS public services using public IP addresses"
+   ]
+  },
+  {
+   "claim": "Transit VIF",
+   "source": "dx-vif",
+   "quote": "A transit virtual interface should be used to access one or more Amazon VPC Transit Gateways associated with Direct Connect gateways",
+   "in": [
+    "one or more Transit Gateways associated with Direct Connect gateways"
+   ]
+  },
+  {
+   "claim": "DX gateway global; associations",
+   "source": "dx-gateway",
+   "quote": "A Direct Connect gateway is a globally available resource",
+   "in": [
+    "A **Direct Connect gateway** is a globally available resource"
+   ]
+  },
+  {
+   "claim": "DX gateway excludes China Regions",
+   "source": "dx-gateway",
+   "quote": "This includes AWS GovCloud (US), but it does not include the AWS China Regions",
+   "in": [
+    "in any Region except the China Regions"
+   ]
+  },
+  {
+   "claim": "DX gateway: no traffic between associated VGWs",
+   "source": "dx-gateway",
+   "quote": "A Direct Connect gateway does not allow gateway associations that are on the same Direct Connect gateway to send traffic to each other",
+   "in": [
+    "It doesn't let two associated virtual private gateways send traffic to each other"
+   ]
+  },
+  {
+   "claim": "TGW attachment associated with exactly one route table",
+   "source": "tgw",
+   "quote": "Each attachment is associated with exactly one route table",
+   "in": [
+    "each attachment is associated with exactly one Transit Gateway route table"
+   ]
+  },
+  {
+   "claim": "DX dedicated port speeds",
+   "source": "dx",
+   "quote": "1000BASE-LX (1310 nm) transceiver for 1 gigabit Ethernet, a 10GBASE-LR (1310 nm) transceiver for 10 gigabit, a 100GBASE-LR4 for 100 gigabit Ethernet, or a 400GBASE-LR4 for 400 Gbps Ethernet",
+   "in": [
+    "single-mode fiber at 1, 10, 100 or 400 Gbps for a dedicated port"
+   ]
+  },
+  {
+   "claim": "Client VPN uses an OpenVPN-based client",
+   "source": "client-vpn",
+   "quote": "using an OpenVPN-based VPN client",
+   "in": [
+    "An OpenVPN-based client on the laptop"
+   ]
+  },
+  {
+   "claim": "SG rules aggregated into a single set",
+   "source": "sg-rules",
+   "quote": "are aggregated to form a single set of rules",
+   "in": [
+    "all rules are combined into one set"
+   ]
+  },
+  {
+   "claim": "NACL stateless",
+   "source": "nacl-basics",
+   "quote": "NACLs are stateless",
+   "in": [
+    "**Network ACLs are stateless**"
+   ]
+  },
+  {
+   "claim": "VPN two tunnels for high availability",
+   "source": "vpn",
+   "quote": "Each VPN connection includes two VPN tunnels which you can simultaneously use for high availability",
+   "in": [
+    "Each connection has **two tunnels** for redundancy"
    ]
   }
  ],

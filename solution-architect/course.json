@@ -4032,6 +4032,164 @@
     "AWS CodeBuild"
    ],
    "Device Farm is an app testing service for Android, iOS and web apps on real, physical phones and tablets. Amplify hosts web apps, AppStream streams desktop apps, and CodeBuild compiles and runs tests on build servers, not on phones."
+  ],
+  [
+   "netsec",
+   "Each AZ needs a subnet that can hold up to 480 instances, and the team wants the smallest block that fits so the rest of the 10.0.0.0/16 VPC stays free. Which prefix should each subnet use?",
+   [
+    "/23",
+    "/24",
+    "/22",
+    "/25"
+   ],
+   "A /23 has 2^9 = 512 addresses; minus the 5 that AWS reserves, 507 are usable, enough for 480. A /24 gives only 251 usable addresses, a /25 even fewer, and a /22 (1,019 usable) fits but wastes half its space."
+  ],
+  [
+   "netsec",
+   "An instance in a subnet with the route table below sends a packet to 10.1.4.20. Where does it go?\n```\nDestination    Target\n10.0.0.0/16    local\n10.1.0.0/16    pcx-0a1b\n0.0.0.0/0      nat-0c2d\n```",
+   [
+    "To the VPC peering connection pcx-0a1b",
+    "To the NAT gateway, as 0.0.0.0/0 matches every address",
+    "Inside the VPC, through the local route",
+    "Nowhere: two matching routes make it ambiguous"
+   ],
+   "AWS uses the most specific route that matches (longest prefix match): 10.1.0.0/16 is more specific than 0.0.0.0/0, so the packet takes the peering connection. The local route covers only 10.0.0.0/16, and overlapping routes are normal, not an error."
+  ],
+  [
+   "netsec",
+   "A team creates a new subnet for databases and doesn't associate it with any route table. Someone earlier added a route 0.0.0.0/0 → internet gateway to the VPC's main route table. Which statement is true?",
+   [
+    "The subnet uses the main route table, so it has a route to the IGW",
+    "The subnet has only the local route until it's associated with a table",
+    "The subnet can't send any traffic until it's associated with a table",
+    "The subnet copies the route table of another subnet in its AZ"
+   ],
+   "The main route table controls the routing for all subnets that are not explicitly associated with any other route table, including its IGW route. That's why the main route table should stay private and public subnets should be associated with a custom table explicitly."
+  ],
+  [
+   "netsec",
+   "An ALB in public subnets 10.0.0.0/24 and 10.0.1.0/24 forwards to app instances on port 8080 in a private subnet. The app security group allows 8080 from the ALB security group, yet the ALB health checks time out. The private subnet's custom network ACL is below. What should be changed?\n```\nInbound:  100 ALLOW TCP 8080       from 10.0.0.0/23\n          *   DENY  all\nOutbound: 100 ALLOW TCP 5432       to   10.0.4.0/24\n          *   DENY  all\n```",
+   [
+    "Add an outbound NACL rule allowing TCP 1024-65535 to 10.0.0.0/23",
+    "Add an inbound app security group rule for the ALB's reply ports",
+    "Add an outbound NACL rule allowing TCP 8080 to 10.0.0.0/23",
+    "Add a route to 10.0.0.0/23 in the private subnet's route table"
+   ],
+   "Network ACLs are stateless: the instance's reply goes from port 8080 to the ALB's ephemeral port, so the NACL must allow outbound 1024-65535 to the ALB subnets. Security groups are stateful (replies are automatic), the local route already covers the VPC, and an outbound 8080 rule matches the wrong destination port."
+  ],
+  [
+   "netsec",
+   "Private-subnet instances in eu-west-1 use a route table with 0.0.0.0/0 → NAT gateway and an S3 gateway endpoint. They read objects from a bucket in eu-west-1 and from a bucket in us-east-1. Which path does each request take?",
+   [
+    "eu-west-1 bucket via the endpoint; us-east-1 bucket via the NAT gateway",
+    "Both buckets through the gateway endpoint, which covers every S3 Region",
+    "Both buckets through the NAT gateway, because static routes always win",
+    "eu-west-1 bucket via the NAT gateway; us-east-1 bucket via the endpoint"
+   ],
+   "The endpoint route's destination is a prefix list of S3 addresses in the current Region; it's more specific than 0.0.0.0/0, so same-Region S3 traffic uses the endpoint. Prefix lists are specific to a Region, so the us-east-1 bucket is reached through the NAT gateway (with NAT processing charges)."
+  ],
+  [
+   "netsec",
+   "A developer attaches a Lambda function to the VPC's public subnets, whose route table sends 0.0.0.0/0 to an internet gateway, so that it can call an external API. The calls time out. What should the architect do?",
+   [
+    "Attach the function to private subnets that route 0.0.0.0/0 to a NAT gateway",
+    "Enable auto-assign public IPv4 addresses on the function's public subnets",
+    "Associate an Elastic IP address with each of the function's network interfaces",
+    "Add an outbound rule for TCP 443 to the function's security group"
+   ],
+   "Connecting a Lambda function to a public subnet doesn't give it internet access or a public IP address; private subnets with a NAT gateway route do. Lambda manages the function's network interfaces, so subnet IP settings and Elastic IPs aren't the fix, and security groups allow all outbound traffic by default."
+  ],
+  [
+   "netsec",
+   "An EC2 instance in a public subnet (route 0.0.0.0/0 → internet gateway, default network ACL) can't be reached over SSH from the office's public IP. Which two missing items could each cause this? (Choose two)",
+   [
+    "A public IPv4 address or Elastic IP address on the instance",
+    "An inbound security group rule for TCP 22 from the office IP",
+    "A NAT gateway in the subnet to accept the inbound sessions",
+    "An outbound security group rule allowing the SSH reply traffic",
+    "A route for the office IP pointing specifically to the IGW"
+   ],
+   "An internet gateway only connects resources that have a public IPv4 or IPv6 address, and the security group must allow port 22 from the office. A NAT gateway is for outbound-only traffic, security groups are stateful so replies are automatic, and 0.0.0.0/0 already covers the office IP.",
+   2
+  ],
+  [
+   "netsec",
+   "With route propagation enabled, a subnet route table holds a static route 172.31.0.0/24 → pcx-11aa (a peering connection) and a propagated route 172.31.0.0/24 → vgw-22bb learned from a Site-to-Site VPN. Where does traffic to 172.31.0.10 go?",
+   [
+    "To the peering connection: the static route wins",
+    "To the VPN: the propagated route wins",
+    "To both: traffic is split with equal-cost multi-path",
+    "Nowhere: identical destinations disable both routes"
+   ],
+   "If the destination of a propagated route is identical to the destination of a static route, the static route takes priority. Propagated routes don't win for being newer, and the two targets don't share the traffic."
+  ],
+  [
+   "edge",
+   "VPC A has a Site-to-Site VPN to the data center. VPC B is peered with VPC A, and B's route table sends the data center's 192.168.0.0/16 to the peering connection. Traffic from B to the data center fails. What should the architect do?",
+   [
+    "Attach both VPCs and the VPN to a Transit Gateway and route through it",
+    "Add a route in VPC A sending 192.168.0.0/16 from the peering to the VPN",
+    "Enable route propagation in VPC B's route table for VPC A's gateway",
+    "Allow the data center's CIDR in VPC A's security groups and NACLs"
+   ],
+   "VPC peering doesn't support edge-to-edge routing: resources in VPC B can't use VPC A's VPN connection, whatever routes or rules are added in A. A Transit Gateway is a hub that routes between all attached VPCs and the VPN."
+  ],
+  [
+   "edge",
+   "Throughput over a Site-to-Site VPN must exceed what one tunnel can carry. The architect will terminate several VPN connections on a Transit Gateway and aggregate them with ECMP. Which configuration is required?",
+   [
+    "Configure the VPN connections for dynamic routing with BGP",
+    "Configure the VPN connections with static routes to the same CIDR",
+    "Attach the VPN connections to a virtual private gateway instead",
+    "Enable route propagation in every VPC's subnet route tables"
+   ],
+   "To use ECMP, the VPN connection must be configured for dynamic routing (BGP); ECMP is not supported on VPN connections that use static routing. A standard tunnel carries up to 1.25 Gbps, and ECMP across tunnels is a Transit Gateway feature, not a virtual private gateway one."
+  ],
+  [
+   "edge",
+   "A company with a Direct Connect connection wants on-premises servers to upload backups to Amazon S3's public endpoints over that connection instead of the internet. Which virtual interface should it create?",
+   [
+    "A public virtual interface",
+    "A private virtual interface to a VPC",
+    "A transit virtual interface to a Transit Gateway",
+    "A private virtual interface plus an S3 gateway endpoint"
+   ],
+   "A public virtual interface can access all AWS public services using public IP addresses. A private VIF reaches a VPC's private addresses and a transit VIF reaches Transit Gateways; a gateway endpoint can't be used from on-premises."
+  ],
+  [
+   "edge",
+   "Forty VPCs, split into production and development, and two data centers need connectivity. Production and development must not reach each other, but both must reach a shared-services VPC and the data centers. Which two choices meet this with the least operational effort? (Choose two)",
+   [
+    "Attach all VPCs and the data-center connections to a Transit Gateway",
+    "Use separate Transit Gateway route tables for production and development",
+    "Create a VPC peering connection between every pair of VPCs that must communicate",
+    "Peer each VPC with the shared-services VPC and route through it",
+    "Connect the VPCs to each other through VPN CloudHub"
+   ],
+   "A Transit Gateway is the hub for many VPCs and on-premises networks, and each attachment is associated with exactly one Transit Gateway route table, so separate tables keep production and development apart. Peering a full mesh is heavy to operate, peering is not transitive, and CloudHub links branch offices, not VPCs.",
+   2
+  ],
+  [
+   "edge",
+   "A company has one VPC with a Site-to-Site VPN to its data center. Within a year it will run 15 VPCs in the same Region, all needing data-center access. Where should the VPN terminate to stay simple as it grows?",
+   [
+    "On a Transit Gateway that all the VPCs attach to",
+    "On a virtual private gateway, with one VPN per new VPC",
+    "On the first VPC's virtual private gateway, peered to the rest",
+    "On a Direct Connect gateway associated with each VPC"
+   ],
+   "A Transit Gateway can be the VPN endpoint and interconnects multiple VPCs and on-premises networks. A virtual private gateway attaches to a single VPC (so 15 VPNs), peered VPCs can't use another VPC's VPN, and a Direct Connect gateway carries Direct Connect virtual interfaces, not Site-to-Site VPNs."
+  ],
+  [
+   "edge",
+   "VPC A (10.0.0.0/16) and VPC B (10.2.0.0/16) have an active peering connection. VPC A's route table sends 10.2.0.0/16 to the peering connection, and both security groups allow the traffic. Instances still can't talk to each other. What is missing?",
+   [
+    "A route in VPC B sending 10.0.0.0/16 to the peering connection",
+    "A Transit Gateway, as peering carries traffic in one direction only",
+    "An internet gateway in each VPC to carry the peered traffic",
+    "A second peering connection requested from VPC B to VPC A"
+   ],
+   "The owner of each VPC must add a route to the other VPC's range; without B's route, replies have no path back. One peering connection carries traffic both ways, and peered traffic never needs an internet gateway."
   ]
  ]
 }

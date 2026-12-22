@@ -4,7 +4,7 @@ A free, single-page study tool for the **AWS Certified Solutions Architect – A
 
 ## How it works
 
-- **Learn first.** 34 illustrated micro-lessons (3–5 minutes each), grouped by the four exam domains. Each has a diagram, the key numbers, common exam traps and a recap, and ends with a quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them on GitHub.
+- **Learn first.** 36 illustrated micro-lessons (3–6 minutes each), grouped by the four exam domains. Each has a diagram, the key numbers, common exam traps and a recap, and ends with a quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them on GitHub.
 - **10-question sprints** with an explanation after every answer.
 - **Spaced repetition.** Right answers come back after growing intervals; misses come back the same day. If you got one right by luck, press **I guessed**.
 - **Mock exam.** 65 questions in 130 minutes, weighted like the real exam (30% secure, 26% resilient, 24% high-performing, 20% cost-optimized), with a score per domain and topic and a review of every miss.
@@ -12,7 +12,7 @@ A free, single-page study tool for the **AWS Certified Solutions Architect – A
 - **Cheat sheets** and **mastery bars** per topic.
 - Progress is saved only in your browser (localStorage). No accounts, no tracking.
 
-The bank has 341 original questions across 15 topics. [SYLLABUS.md](SYLLABUS.md) maps every task statement of the official exam guide to its lessons and lists recent AWS changes that the trainer accounts for.
+The bank has 355 original questions across 15 topics. [SYLLABUS.md](SYLLABUS.md) maps every task statement of the official exam guide to its lessons and lists recent AWS changes that the trainer accounts for.
 
 | Exam domain | Weight | Mock questions | Topics |
 |---|---|---|---|

@@ -30,6 +30,8 @@ Global Accelerator gives you **two static anycast IPv4 addresses** at the edge. 
 - **AWS PrivateLink**: expose one service to many VPCs, one-way, even with overlapping CIDRs.
 - **AWS RAM (Resource Access Manager)**: share subnets, Transit Gateways and other resources with other accounts in your organization (e.g. a central networking account owns a shared VPC).
 
+The next lesson puts these side by side with VPN and Direct Connect, starting from the requirement in the question.
+
 ## IP addressing for growth
 Plan non-overlapping CIDRs across VPCs and on-premises from the start (peering and routing require it). You can add secondary CIDR blocks to a VPC later. Use larger subnets than today's needs, and keep tiers in separate subnets per AZ.
 
