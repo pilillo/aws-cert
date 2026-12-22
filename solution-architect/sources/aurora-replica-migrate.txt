@@ -1,0 +1,316 @@
+# https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.RDSMySQL.Replica.html fetched 2026-12-22
+Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster by using an Aurora read replica - Amazon Aurora
+View a markdown version of this page Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster by using an Aurora read replica - Amazon Aurora Documentation Amazon RDS User Guide for Aurora Creating an Aurora read replica Viewing an Aurora read replica Promoting an Aurora read replica
+§ Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster by using an Aurora read replica
+Aurora uses the binary log replication feature of the MySQL DB engine to create a special type of DB cluster called an
+Aurora read replica for a source RDS for MySQL DB instance. Aurora asynchronously replicates updates made to the source
+RDS for MySQL DB instance to the Aurora read replica. To migrate from an RDS for MySQL DB instance to an Aurora MySQL DB cluster, we recommend that you create an
+Aurora read replica of your source RDS for MySQL DB instance. When the replica lag between the RDS for MySQL DB instance and the
+Aurora read replica is 0, you can direct your client applications to the Aurora read replica and then stop replication to make
+the Aurora read replica a standalone Aurora MySQL DB cluster. The migration can take several hours for each
+tebibyte (TiB) of data. For a list of Regions
+where Aurora is available, see Amazon Aurora in the
+AWS General Reference . When you create an Aurora read replica of an RDS for MySQL DB instance, Amazon RDS creates a DB snapshot of your source RDS for MySQL
+DB instance. Amazon RDS then migrates the data from the DB snapshot to the Aurora
+read replica. After Amazon RDS migrates the data from the DB snapshot to the new Aurora MySQL DB cluster, Amazon RDS starts
+replication between your RDS for MySQL DB instance and the Aurora MySQL DB cluster. If your RDS for MySQL DB instance contains
+tables that use storage engines other than InnoDB, or that use compressed row format, you can create the
+Aurora read replica faster by altering those tables to use the InnoDB storage engine and dynamic row format before you
+create your Aurora read replica. For more information about the process of copying a MySQL DB snapshot to an Aurora MySQL DB
+cluster, see Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster . You can have only one Aurora read replica for an RDS for MySQL DB instance. Note You can't create an Aurora read replica if your RDS for MySQL DB instance is already the source for a cross-Region read
+replica. You can't create an Aurora read replica if Secrets Manager manages the master user password of your
+RDS for MySQL DB instance. Migrate a DB snapshot instead. For more information, see
+Limitations for Secrets Manager integration with Amazon Aurora . You can't migrate to Aurora MySQL version 3.05 and higher from some older RDS for MySQL 8.0 versions, including 8.0.11,
+8.0.13, and 8.0.15. We recommend that you upgrade to RDS for MySQL version 8.0.28 before you migrate. For more information about MySQL read replicas, see
+Working with read replicas of MariaDB, MySQL, and PostgreSQL DB instances .
+§ Creating an Aurora read replica
+You can create an Aurora read replica for an RDS for MySQL DB instance by using the console, the AWS CLI, or the RDS
+API.
+§ To create an Aurora read replica from a source RDS for MySQL DB instance
+Sign in to the AWS Management Console and open the Amazon RDS console at
+https://console.aws.amazon.com/rds/ .
+In the navigation pane, choose Databases .
+Choose the MySQL DB instance that you want to use as the source for your Aurora read replica.
+For Actions , choose Create Aurora read replica .
+Choose the DB cluster specifications that you want to use for the Aurora read replica, as described in the
+following table.
+Option
+Description
+DB instance class
+Choose a DB instance class that defines the processing and memory requirements for
+the primary instance in the DB cluster. For more information about DB instance class
+options, see Amazon AuroraDB instance classes .
+Multi-AZ deployment
+Choose Create Replica in Different Zone to create a standby
+replica of the new DB cluster in another Availability Zone in the target AWS
+Region for failover support. For more information about multiple Availability Zones,
+see Regions and Availability Zones .
+DB instance identifier
+Enter a name for the primary instance in your Aurora read replica DB cluster. Aurora
+uses this identifier in the endpoint address for the primary instance of the new DB
+cluster.
+The DB instance identifier has the following constraints:
+It must contain from 1 to 63 alphanumeric characters or hyphens.
+Its first character must be a letter.
+It can't end with a hyphen or contain two consecutive hyphens.
+It must be unique for all DB instances for each AWS account, for each
+AWS Region.
+Because Aurora creates the Aurora read replica DB cluster from a snapshot of the source
+DB instance, the master username and master password for the Aurora read replica are
+the same as the master username and master password for the source DB
+instance.
+Virtual Private Cloud (VPC)
+Choose the VPC to host the DB cluster. Choose Create new VPC
+to have Aurora create a VPC for you. For more information, see DB cluster prerequisites .
+DB subnet group
+Choose the DB subnet group to use for the DB cluster. Choose Create new
+DB subnet group to have Aurora create a DB subnet group for you. For
+more information, see DB cluster prerequisites .
+Public accessibility
+Choose Yes to give the DB cluster a public IP address. Otherwise,
+choose No . The instances in your DB cluster can be a mix of both public
+and private DB instances. For more information about hiding instances from public
+access, see Hiding a DB cluster in a VPC from the internet .
+Availability zone
+Choose whether to specify a particular Availability Zone. For more
+information about Availability Zones, see Regions and Availability Zones .
+VPC security group (firewall)
+Choose Create new VPC security group to have Aurora create a
+VPC security group for you. Choose Select existing VPC security
+groups to specify one or more VPC security groups to secure network
+access to the DB cluster. For more information, see DB cluster prerequisites .
+Database port
+Specify the port for applications and utilities to use to access the database.
+Aurora MySQL DB clusters use the default MySQL port, 3306, by default. Firewalls at some
+companies block connections to this port. If your company firewall blocks the
+default port, choose another port for the new DB cluster.
+DB parameter group
+Choose a DB parameter group for the Aurora MySQL DB cluster. Aurora has a default DB
+parameter group that you can use, or you can create your own DB parameter group. For more
+information about DB parameter groups, see Parameter groups for Amazon Aurora .
+DB cluster parameter group
+Choose a DB cluster parameter group for the Aurora MySQL DB cluster. Aurora has a
+default DB cluster parameter group that you can use, or you can create your own DB
+cluster parameter group. For more information about DB cluster parameter groups, see
+Parameter groups for Amazon Aurora .
+Encryption
+To keep your new Aurora DB cluster unencrypted, choose Disable
+encryption . To encrypt your new Aurora DB cluster at rest, choose
+Enable encryption . If you choose Enable
+encryption , you must choose a KMS key as the
+AWS KMS key value.
+If your MySQL DB instance isn't encrypted, specify an encryption key to encrypt your
+DB cluster at rest.
+If your MySQL DB instance is encrypted, specify an encryption key to encrypt your DB
+cluster at rest with that key. You can specify the
+encryption key that the MySQL DB instance uses or a different key. You can't
+create an unencrypted DB cluster from an encrypted MySQL DB instance.
+Priority
+Choose a failover priority for the DB cluster. If you don't choose a value, the
+default is tier-1 . This priority determines the order in which
+Aurora promotes Aurora Replicas when it recovers from a primary instance failure. For
+more information, see Fault tolerance for an Aurora DB cluster .
+Backup retention period
+Choose the length of time, from 1 to 35 days, that Aurora retains backup copies of
+the database. You can use backup copies for point-in-time restores (PITR) of your
+database, down to the second.
+Enhanced Monitoring
+Choose Enable enhanced monitoring to gather metrics
+in real time for the operating system that your DB cluster runs on. For more
+information, see Monitoring OS metrics with Enhanced Monitoring .
+Monitoring Role
+This option is available only if Enhanced Monitoring is set to
+Enable enhanced monitoring . Choose the IAM role that you
+created to permit Aurora to communicate with Amazon CloudWatch Logs for you, or choose
+Default to have Aurora create a role for you named
+rds-monitoring-role . For more information, see Monitoring OS metrics with Enhanced Monitoring .
+Granularity
+This option is available only if Enhanced Monitoring is set to
+Enable enhanced monitoring . Set the interval, in seconds,
+between metric collections for your DB cluster.
+Auto minor version upgrade
+This setting doesn't apply to Aurora MySQL DB clusters.
+For more information about engine updates for Aurora MySQL, see Database engine updates for Amazon Aurora MySQL .
+Maintenance window
+Choose Select window and specify the weekly time range during
+which system maintenance can occur. Or choose No preference
+for Aurora to assign a period randomly.
+Choose Create read replica .
+To create an Aurora read replica from a source RDS for MySQL DB instance, use the create-db-cluster and create-db-instance AWS CLI commands to create a new Aurora MySQL DB cluster. When you call
+the create-db-cluster command, include the --replication-source-identifier parameter
+to identify the Amazon Resource Name (ARN) for the source MySQL DB instance. For more information about Amazon RDS
+ARNs, see Amazon Relational Database Service
+(Amazon RDS) . Also include --engine-version with an Aurora MySQL version that's
+compatible with the same or a later MySQL version than the source DB instance. Without it,
+Aurora uses the default version for the AWS Region, which can be older than the source. Don't specify the master username, master password, or database name, because the Aurora read replica uses the same
+master username, master password, and database name as the source MySQL DB instance. If the source DB instance is encrypted, also include --storage-encrypted . Without it,
+the command fails with Migrating an encrypted instance to an unencrypted cluster is not
+supported , even if you specify --kms-key-id . For Linux, macOS, or Unix: aws rds create-db-cluster --db-cluster-identifier sample-replica-cluster --engine aurora-mysql \
+--engine-version 8.0.mysql_aurora.3.14.0 \
+--db-subnet-group-name mysubnetgroup --vpc-security-group-ids sg-c7e5b0d2 \
+--replication-source-identifier arn:aws:rds:us-west-2:123456789012:db:primary-mysql-instance For Windows: aws rds create-db-cluster --db-cluster-identifier sample-replica-cluster --engine aurora-mysql ^
+--engine-version 8.0.mysql_aurora.3.14.0 ^
+--db-subnet-group-name mysubnetgroup --vpc-security-group-ids sg-c7e5b0d2 ^
+--replication-source-identifier arn:aws:rds:us-west-2:123456789012:db:primary-mysql-instance The create-db-cluster command doesn't create the primary (writer) instance of the read
+replica DB cluster. Create it with create-db-instance . The console creates it for you. You can create a primary instance for your DB cluster by using the create-db-instance AWS CLI command with
+the following parameters.
+--db-cluster-identifier
+The name of your DB cluster.
+--db-instance-class
+The name of the DB instance class to use for your primary instance.
+--db-instance-identifier
+The name of your primary instance.
+--engine aurora-mysql
+In this example, you create a primary instance named myreadreplicainstance for the
+DB cluster named myreadreplicacluster , using the DB instance class specified in
+myinstanceclass .
+§ Example
+For Linux, macOS, or Unix: aws rds create-db-instance \
+--db-cluster-identifier myreadreplicacluster \
+--db-instance-class myinstanceclass \
+--db-instance-identifier myreadreplicainstance \
+--engine aurora-mysql For Windows: aws rds create-db-instance ^
+--db-cluster-identifier myreadreplicacluster ^
+--db-instance-class myinstanceclass ^
+--db-instance-identifier myreadreplicainstance ^
+--engine aurora-mysql To create an Aurora read replica from a source RDS for MySQL DB instance, use the CreateDBCluster and CreateDBInstance Amazon RDS API operations to
+create a new Aurora DB cluster and primary instance. Don't specify the master username, master password, or
+database name, because the Aurora read replica uses the same master username, master password, and database name as the
+source RDS for MySQL DB instance. You can create a new Aurora DB cluster for an Aurora read replica from a source RDS for MySQL DB instance by
+using the CreateDBCluster Amazon RDS API
+operation with the following parameters:
+DBClusterIdentifier
+The name of the DB cluster to create.
+DBSubnetGroupName
+The name of the DB subnet group to associate with this DB cluster.
+Engine=aurora-mysql
+KmsKeyId
+The AWS KMS key to optionally encrypt the DB cluster with, depending on whether your MySQL DB
+instance is encrypted.
+If your MySQL DB instance isn't encrypted, specify an encryption key to have your DB cluster
+encrypted at rest. Otherwise, your DB cluster is encrypted at rest using the default encryption
+key for your account.
+If your MySQL DB instance is encrypted, also set StorageEncrypted to
+true , and optionally specify an encryption key to encrypt your DB cluster at rest
+with that key.
+Note You can't create an unencrypted DB cluster from an encrypted MySQL DB
+instance.
+StorageEncrypted=true
+Required if your MySQL DB instance is encrypted. Otherwise, the request fails.
+ReplicationSourceIdentifier
+The Amazon Resource Name (ARN) for the source MySQL DB instance. For more information about Amazon RDS
+ARNs, see Amazon Relational Database Service
+(Amazon RDS) .
+VpcSecurityGroupIds
+The list of EC2 VPC security groups to associate with this DB cluster.
+In this example, you create a DB cluster named myreadreplicacluster from a source
+MySQL DB instance with an ARN set to mysqlprimaryARN , associated with a DB subnet
+group named mysubnetgroup and a VPC security group named
+mysecuritygroup .
+§ Example
+https://rds.us-east-1.amazonaws.com/
+?Action=CreateDBCluster
+&DBClusterIdentifier= myreadreplicacluster
+&DBSubnetGroupName= mysubnetgroup
+&Engine=aurora-mysql
+&ReplicationSourceIdentifier= mysqlprimaryARN
+&SignatureMethod=HmacSHA256
+&SignatureVersion=4
+&Version=2014-10-31
+&VpcSecurityGroupIds= mysecuritygroup
+&X-Amz-Algorithm=AWS4-HMAC-SHA256
+&X-Amz-Credential=AKIADQKE4SARGYLE/20150927/us-east-1/rds/aws4_request
+&X-Amz-Date=20150927T164851Z
+&X-Amz-SignedHeaders=content-type;host;user-agent;x-amz-content-sha256;x-amz-date
+&X-Amz-Signature=6a8f4bd6a98f649c75ea04a6b3929ecc75ac09739588391cd7250f5280e716db The CreateDBCluster operation doesn't create the primary (writer) instance of the read
+replica DB cluster. Create it with CreateDBInstance . The console creates it for you. You can create a primary instance for your DB cluster by using the CreateDBInstance Amazon RDS API operation with
+the following parameters:
+DBClusterIdentifier
+The name of your DB cluster.
+DBInstanceClass
+The name of the DB instance class to use for your primary instance.
+DBInstanceIdentifier
+The name of your primary instance.
+Engine=aurora-mysql
+In this example, you create a primary instance named myreadreplicainstance for the
+DB cluster named myreadreplicacluster , using the DB instance class specified in
+myinstanceclass .
+§ Example
+https://rds.us-east-1.amazonaws.com/
+?Action=CreateDBInstance
+&DBClusterIdentifier= myreadreplicacluster
+&DBInstanceClass= myinstanceclass
+&DBInstanceIdentifier= myreadreplicainstance
+&Engine=aurora-mysql
+&SignatureMethod=HmacSHA256
+&SignatureVersion=4
+&Version=2014-09-01
+&X-Amz-Algorithm=AWS4-HMAC-SHA256
+&X-Amz-Credential=AKIADQKE4SARGYLE/20140424/us-east-1/rds/aws4_request
+&X-Amz-Date=20140424T194844Z
+&X-Amz-SignedHeaders=content-type;host;user-agent;x-amz-content-sha256;x-amz-date
+&X-Amz-Signature=bee4aabc750bf7dad0cd9e22b952bd6089d91e2a16592c2293e532eeaab8bc77
+§ Viewing an Aurora read replica
+You can view the MySQL to Aurora MySQL replication relationships for your Aurora MySQL DB clusters by using the AWS Management Console
+or the AWS CLI.
+§ To view the primary MySQL DB instance for an Aurora read replica
+Sign in to the AWS Management Console and open the Amazon RDS console at
+https://console.aws.amazon.com/rds/ .
+In the navigation pane, choose Databases .
+Choose the DB cluster for the Aurora read replica to display its details. The primary MySQL DB instance
+information is in the Replication source field.
+To view the MySQL to Aurora MySQL replication relationships for your Aurora MySQL DB clusters by using the AWS CLI,
+use the describe-db-clusters and
+describe-db-instances
+commands. To determine which MySQL DB instance is the primary, use the describe-db-clusters command and specify the
+cluster identifier of the Aurora read replica for the --db-cluster-identifier option. Refer to the
+ReplicationSourceIdentifier element in the output for the ARN of the DB instance that is the
+replication primary. To determine which DB cluster is the Aurora read replica, use the describe-db-instances command and specify the
+instance identifier of the MySQL DB instance for the --db-instance-identifier option. Refer to the
+ReadReplicaDBClusterIdentifiers element in the output for the DB cluster identifier of the
+Aurora read replica.
+§ Example
+For Linux, macOS, or Unix: aws rds describe-db-clusters \
+--db-cluster-identifier myreadreplicacluster aws rds describe-db-instances \
+--db-instance-identifier mysqlprimary For Windows: aws rds describe-db-clusters ^
+--db-cluster-identifier myreadreplicacluster aws rds describe-db-instances ^
+--db-instance-identifier mysqlprimary
+§ Promoting an Aurora read replica
+After the migration finishes, you can promote the Aurora read replica to a standalone DB cluster by using the AWS Management Console or the
+AWS CLI.
+Then you can direct your client applications to the endpoint for the Aurora read replica. For more information about the
+Aurora endpoints, see Amazon Aurora endpoint connections . Promotion
+usually finishes quickly, and you can read from and write to the Aurora read replica during promotion. However, you
+can't delete the primary MySQL DB instance or unlink the DB instance and the Aurora read replica during this
+time.
+Before you promote your Aurora read replica, stop all write transactions on the source MySQL DB instance,
+and then wait for the replica lag on the Aurora read replica to reach 0. You can view the replica lag for an Aurora read
+replica by running the SHOW SLAVE STATUS (Aurora MySQL version 2) or SHOW REPLICA STATUS
+(Aurora MySQL version 3) command on your Aurora read replica. Check the Seconds_Behind_Master (version 2) or
+Seconds_Behind_Source (version 3) value.
+You can start writing to the Aurora read replica after write transactions to the primary have stopped and replica lag
+is 0. If you write to the Aurora read replica before this and you modify tables that are also being modified on the MySQL
+primary, you risk breaking replication to Aurora. If this happens, you must delete and recreate your Aurora read
+replica.
+§ To promote an Aurora read replica to an Aurora DB cluster
+Sign in to the AWS Management Console and open the Amazon RDS console at
+https://console.aws.amazon.com/rds/ .
+In the navigation pane, choose Databases .
+Choose the DB cluster for the Aurora read replica.
+For Actions , choose Promote .
+Choose Promote read replica .
+After you promote the Aurora read replica, use the following procedure to confirm that the promotion is complete.
+§ To confirm that the Aurora read replica was promoted
+Sign in to the AWS Management Console and open the Amazon RDS console at
+https://console.aws.amazon.com/rds/ .
+In the navigation pane, choose Events .
+On the Events page, verify that a Promoted Read
+Replica cluster to a stand-alone database cluster event appears for the cluster that you
+promoted.
+After promotion is complete, the primary MySQL DB instance and the Aurora read replica are unlinked, and you
+can safely delete the DB instance if you want. To promote an Aurora read replica to a standalone DB cluster, use the promote-read-replica-db-cluster AWS CLI command.
+§ Example
+For Linux, macOS, or Unix: aws rds promote-read-replica-db-cluster \
+--db-cluster-identifier myreadreplicacluster For Windows: aws rds promote-read-replica-db-cluster ^
+--db-cluster-identifier myreadreplicacluster
+Document Conventions Migrating an RDS for MySQL snapshot to Aurora Logical migration using MySQL Shell Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.

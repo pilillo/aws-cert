@@ -364,7 +364,8 @@
   "vpc-cidr-blocks": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
   "dx-vif": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html",
   "vpn-quotas": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html",
-  "peering-limits": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-connection-quotas.html"
+  "peering-limits": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-connection-quotas.html",
+  "aurora-replica-migrate": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.RDSMySQL.Replica.html"
  },
  "facts": [
   {
@@ -2114,8 +2115,8 @@
   },
   {
    "claim": "Aurora read replica migration",
-   "source": "aurora-mysql-migrate",
-   "quote": "When the replica lag between the MySQL DB instance and the Aurora MySQL read replica is 0",
+   "source": "aurora-replica-migrate",
+   "quote": "When the replica lag between the RDS for MySQL DB instance and the Aurora read replica is 0",
    "in": [
     "when replica lag reaches 0"
    ]

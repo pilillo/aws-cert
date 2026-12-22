@@ -1,75 +1,78 @@
-# https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.html fetched 2026-12-14
+# https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.html fetched 2026-12-22
 Migrating data to an Amazon Aurora MySQL DB cluster - Amazon Aurora
-View a markdown version of this page Migrating data to an Amazon Aurora MySQL DB cluster - Amazon Aurora Documentation Amazon RDS User Guide for Aurora
+View a markdown version of this page Migrating data to an Amazon Aurora MySQL DB cluster - Amazon Aurora Documentation Amazon RDS User Guide for Aurora Choosing a migration path
 § Migrating data to an Amazon Aurora MySQL DB cluster
-You have several options for migrating data from your existing database to an Amazon Aurora
-MySQL DB cluster. Your migration options also depend on the database that you are migrating
-from and the size of the data that you are migrating. There are two different types of migration: physical and logical. Physical migration means that
-physical copies of database files are used to migrate the database. Logical migration means that
-the migration is accomplished by applying logical database changes, such as inserts, updates, and deletes. Physical migration has the following advantages:
-Physical migration is faster than logical migration, especially for large databases.
-Database performance does not suffer when a backup is taken for physical migration.
-Physical migration can migrate everything in the source database, including complex database components.
-Physical migration has the following limitations:
-The innodb_page_size parameter must be set to its default value ( 16KB ).
-The innodb_data_file_path parameter must be configured with only one data file that
-uses the default data file name "ibdata1:12M:autoextend" . Databases with two data files, or
-with a data file with a different name, can't be migrated using this method.
-The following are examples of file names that are not allowed:
-"innodb_data_file_path=ibdata1:50M; ibdata2:50M:autoextend"
-and "innodb_data_file_path=ibdata01:50M:autoextend" .
-The innodb_log_files_in_group parameter must be set to its default value ( 2 ).
-Logical migration has the following advantages:
-You can migrate subsets of the database, such as specific tables or parts of a table.
-The data can be migrated regardless of the physical storage structure.
-Logical migration has the following limitations:
-Logical migration is usually slower than physical migration.
-Complex database components can slow down the logical migration process.
-In some cases, complex database components can even block logical migration.
-The following table describes your options and the type of migration for each option.
-Migrating from
-Migration type
-Solution
-An RDS for MySQL DB instance
-Physical
-You can migrate from an RDS for MySQL DB instance by first creating an Aurora MySQL read replica of a MySQL DB
-instance. When the replica lag between the MySQL DB instance and the Aurora MySQL read replica is 0, you can
-direct your client applications to read from the Aurora read replica and then stop replication to make the
-Aurora MySQL read replica a standalone Aurora MySQL DB cluster for reading and writing. For details, see Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster by using an Aurora read replica .
-An RDS for MySQL DB snapshot
-Physical
-You can migrate data directly from an RDS for MySQL DB snapshot to an Amazon Aurora MySQL DB cluster. For details, see
-Migrating an RDS for MySQL snapshot to Aurora .
-A MySQL database external to Amazon RDS
-Logical
-You can create a dump of your data using the
-mysqldump utility, and then import that data
-into an existing Amazon Aurora MySQL DB cluster. For details, see
-Logical migration from MySQL to Amazon Aurora MySQL by using mysqldump .
-To export metadata for database users during the migration from an external MySQL database, you can also use a
-MySQL Shell command instead of mysqldump . For more information, see Instance Dump Utility, Schema Dump Utility, and Table Dump Utility .
-Note The mysqlpump utility is
-deprecated as of MySQL 8.0.34.
-A MySQL database external to Amazon RDS
-Physical
-You can copy the backup files from your database to an
-Amazon Simple Storage Service (Amazon S3) bucket, and then restore an Amazon Aurora MySQL DB
-cluster from those files. This option can be considerably faster
-than migrating data using mysqldump . For details,
-see Physical migration from MySQL by using Percona XtraBackup and Amazon S3 .
-A MySQL database external to Amazon RDS
-Logical
-You can save data from your database as text files and copy
-those files to an Amazon S3 bucket. You can then load that data into
-an existing Aurora MySQL DB cluster using the LOAD DATA
-FROM S3 MySQL command. For more information, see
-Loading data into an Amazon Aurora MySQL DB cluster from text files in an Amazon S3 bucket .
-A database that isn't MySQL-compatible
-Logical
-You can use AWS Database Migration Service (AWS DMS) to migrate data from a database that isn't MySQL-compatible. For more
-information on AWS DMS, see What is AWS database migration
-service?
-Note If you're migrating a MySQL database external to Amazon RDS, the migration options described in the table are supported only if
-your database supports the InnoDB or MyISAM tablespaces. If the MySQL database you're migrating to Aurora MySQL uses memcached , remove memcached before
-migrating it. You can't migrate to Aurora MySQL version 3.05 and higher from some older MySQL 8.0 versions, including 8.0.11, 8.0.13, and
-8.0.15. We recommend that you upgrade to MySQL version 8.0.28 before migrating. Document Conventions Managing a DB cluster in a domain Migrating from an external MySQL database to Aurora MySQL Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.
+To migrate to Aurora MySQL, you copy the data from your current MySQL database (the
+source ) into a new Aurora MySQL DB cluster. Then you use MySQL binary log (binlog)
+replication to keep the DB cluster up to date with the source until you move your applications to
+it. Every migration follows the same steps, whichever method you use:
+Prepare – Optimize the source so that the
+migration runs faster, and check it for table types, privileges, and settings that the DB cluster
+handles differently. See
+Preparing to migrate to Aurora MySQL . Back up – Take a consistent copy of the source
+at one point in time. Depending on the method, the copy is a DB snapshot, a backup of the data
+files, or an export of the data (a dump ). For information about choosing a method, see
+Choosing a migration path . Restore – Create the DB cluster from the
+snapshot or backup, or load the dump into a new DB cluster. Replicate – Apply the changes that your
+applications make on the source during the backup and restore. Binlog replication applies them to
+the DB cluster until it matches the source. If you can stop writes on the source for the whole
+migration, skip this step. Cut over – Stop writes on the source, confirm
+that the DB cluster has every change, and point your applications at the DB cluster. See
+Replicating and cutting over to Aurora MySQL . The following diagram shows these steps. A physical migration restores a copy of the data files,
+and a logical migration loads an export of the data. Steps 2 and 3 differ for each type:
+In a physical migration, you back up the source as a DB snapshot or a Percona
+XtraBackup backup, and then restore the DB cluster from it. In a logical migration, you dump the data with MySQL Shell, and then load the dump
+into a new DB cluster.
+§ Choosing a migration path
+You can migrate to Aurora MySQL with any of the following methods:
+A DB snapshot of an RDS for MySQL DB instance An Aurora read replica of an RDS for MySQL DB instance A Percona XtraBackup backup in Amazon S3 A logical dump, using a tool such as MySQL Shell or MyDumper LOAD DATA FROM S3 AWS DMS
+Choose a method from the following table. With most methods, the source can stay open for writes
+until you cut over. Replication applies the changes made after the backup. For more information, see
+Replicating and cutting over to Aurora MySQL . To migrate a DB snapshot, stop writes on the source
+before you take the snapshot. If the source is an RDS for MySQL DB instance, an Aurora read replica or a
+DB snapshot is usually the most suitable method.
+Migration paths to Aurora MySQL
+Source Method Why choose it
+RDS for MySQL DB instance
+Create an Aurora read replica, and then promote it.
+See Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster by using an Aurora read replica .
+Amazon RDS creates the DB cluster from the DB instance and sets up the replication for
+you. You don't handle backup files or replication settings.
+RDS for MySQL DB instance or snapshot
+Migrate a DB snapshot.
+See Migrating an RDS for MySQL snapshot to Aurora .
+Amazon RDS creates the DB cluster from a snapshot, so you don't handle backup files. You
+can copy the snapshot to another AWS Region first. Amazon RDS doesn't set up replication from a
+snapshot migration. To have Amazon RDS set up replication, create an Aurora read replica
+instead.
+MySQL 5.7, 8.0, or 8.4 on a host that you manage
+Physical: Percona XtraBackup and Amazon S3.
+See Physical migration from MySQL by using Percona XtraBackup and Amazon S3 .
+A physical migration is often more suitable than a logical migration for databases of several terabytes. The restore uses a copy of
+the data files, so tables arrive with their indexes already built. Percona XtraBackup
+reads the data files directly, so it must run on a host with access to the source's
+data directory.
+MySQL, any location
+Logical: MySQL Shell dump and load.
+See Logical migration to Aurora MySQL by using MySQL Shell .
+Flexible: works from any source location and across MySQL versions. Use a
+multithreaded tool, such as MySQL Shell or MyDumper. Traditional tools such as
+mysqldump also work.
+Text or CSV files in Amazon S3
+LOAD DATA FROM S3 .
+See Loading data into an Amazon Aurora MySQL DB cluster from text files in an Amazon S3 bucket .
+The DB cluster loads the files directly from Amazon S3.
+Any supported database
+AWS DMS. For a MySQL-compatible source, see Homogeneous data migrations . For a source
+on another database engine, such as Oracle or SQL Server, convert the schema with
+DMS Schema Conversion ,
+and then migrate the data with AWS DMS. See also What
+is AWS Database Migration Service? in the AWS Database Migration Service User Guide .
+AWS DMS runs the initial copy and the ongoing replication for you.
+A physical migration keeps the major version of the source. MySQL 5.7 restores to Aurora MySQL
+version 2, MySQL 8.0 to version 3, and MySQL 8.4 to version 8.4. To change the major version as you
+migrate, migrate logically. For version requirements, see
+Prechecks for all migrations .
+If you aren't sure which path is faster for your data, rehearse both on a copy of the source and
+time each step.
+Document Conventions Managing a DB cluster in a domain Preparing to migrate to Aurora MySQL Did this page help you? - Yes Thanks for letting us know we're doing a good job! If you've got a moment, please tell us what we did right so we can do more of it. Did this page help you? - No Thanks for letting us know this page needs work. We're sorry we let you down. If you've got a moment, please tell us how we can make the documentation better.
